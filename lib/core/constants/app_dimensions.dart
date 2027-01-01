@@ -4298,8 +4298,9 @@ class AppDimensions {
   static const double opgUntreatedEnd = 248.0;
 
   // Orga pédagogique ▸ Journal des enseignants
-  static const double tjnPill = 44.0;
-  static const double tjnColWeek = 300.0;
+  static const double tjnPill = 48.0;
+  static const double tjnColWeek = 324.0;
+  static const double tjnColFill = 190.0;
   static const double tjnColFilled = 160.0;
   static const double tjnColProgramme = 140.0;
   static const double tjnRowMin = 620.0;

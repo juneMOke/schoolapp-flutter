@@ -76307,6 +76307,426 @@ abstract class AppLocalizations {
   /// **'Offline. Teachers\' journals are read online: what you see may be out of date.'**
   String get tjnOffline;
 
+  /// No description provided for @tjnErrNotOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait until the day is over to sign it off.'**
+  String get tjnErrNotOver;
+
+  /// No description provided for @tjnErrEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That day has no lesson: there is nothing to sign off.'**
+  String get tjnErrEmpty;
+
+  /// No description provided for @tjnErrTooOld.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot go back more than four weeks.'**
+  String get tjnErrTooOld;
+
+  /// No description provided for @tjnErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Nothing was sent: try again.'**
+  String get tjnErrOffline;
+
+  /// No description provided for @tjnErrServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not answer. Try again in a moment.'**
+  String get tjnErrServer;
+
+  /// No description provided for @tjnReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies'**
+  String get tjnReplies;
+
+  /// No description provided for @tjnRepliesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'to read'**
+  String get tjnRepliesDetail;
+
+  /// No description provided for @tjnRepliesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers\' replies'**
+  String get tjnRepliesTitle;
+
+  /// No description provided for @tjnRepliesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They answer your remarks. All weeks are gathered here.'**
+  String get tjnRepliesHint;
+
+  /// No description provided for @tjnNoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply to read.'**
+  String get tjnNoReply;
+
+  /// No description provided for @tjnMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get tjnMarkRead;
+
+  /// No description provided for @tjnReplyRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply read'**
+  String get tjnReplyRead;
+
+  /// No description provided for @tjnAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get tjnAnswer;
+
+  /// No description provided for @tjnYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get tjnYourAnswer;
+
+  /// No description provided for @tjnSeeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'See the day'**
+  String get tjnSeeDay;
+
+  /// No description provided for @tjnRemarkBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Remark by {name}'**
+  String tjnRemarkBy(String name);
+
+  /// No description provided for @tjnRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get tjnRemind;
+
+  /// No description provided for @tjnRemindAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind all {n}'**
+  String tjnRemindAll(int n);
+
+  /// No description provided for @tjnRemindOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind {name}'**
+  String tjnRemindOne(String name);
+
+  /// No description provided for @tjnRemindMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind {n} teachers'**
+  String tjnRemindMany(int n);
+
+  /// No description provided for @tjnRemindedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded today'**
+  String get tjnRemindedToday;
+
+  /// No description provided for @tjnRemindedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 teacher reminded} other{{n} teachers reminded}}'**
+  String tjnRemindedCount(int n);
+
+  /// No description provided for @tjnRemindedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to send: already reminded today, or everything is filled in'**
+  String get tjnRemindedNone;
+
+  /// No description provided for @tjnReminderText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete your lessons before Saturday.'**
+  String get tjnReminderText;
+
+  /// No description provided for @tjnReminderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one receives the list of their own lessons.'**
+  String get tjnReminderNote;
+
+  /// No description provided for @tjnReadAndSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and sign off'**
+  String get tjnReadAndSign;
+
+  /// No description provided for @tjnOpenJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the journal'**
+  String get tjnOpenJournal;
+
+  /// No description provided for @tjnBack.
+  ///
+  /// In en, this message translates to:
+  /// **'All teachers'**
+  String get tjnBack;
+
+  /// No description provided for @tjnSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 lesson} other{{n} lessons}}'**
+  String tjnSessions(int n);
+
+  /// No description provided for @tjnSeeList.
+  ///
+  /// In en, this message translates to:
+  /// **'See as a list'**
+  String get tjnSeeList;
+
+  /// No description provided for @tjnSeeBook.
+  ///
+  /// In en, this message translates to:
+  /// **'See the book'**
+  String get tjnSeeBook;
+
+  /// No description provided for @tjnNoClassThatDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No lesson that day.'**
+  String get tjnNoClassThatDay;
+
+  /// No description provided for @tjnColCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get tjnColCourse;
+
+  /// No description provided for @tjnSeeSession.
+  ///
+  /// In en, this message translates to:
+  /// **'See the {name} lesson'**
+  String tjnSeeSession(String name);
+
+  /// No description provided for @tjnNotFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher has not filled in this lesson.'**
+  String get tjnNotFilled;
+
+  /// No description provided for @tjnBlankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson not filled in'**
+  String get tjnBlankTitle;
+
+  /// No description provided for @tjnBlankHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher has written nothing for this lesson.'**
+  String get tjnBlankHint;
+
+  /// No description provided for @tjnNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled in yet.'**
+  String get tjnNotYet;
+
+  /// No description provided for @tjnLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n} of {m}'**
+  String tjnLesson(int n, int m);
+
+  /// No description provided for @tjnLessonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n} of {m}, done'**
+  String tjnLessonDone(int n, int m);
+
+  /// No description provided for @tjnRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 remark} other{{n} remarks}}'**
+  String tjnRemarks(int n);
+
+  /// No description provided for @tjnRemarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get tjnRemarksTitle;
+
+  /// No description provided for @tjnNoRemark.
+  ///
+  /// In en, this message translates to:
+  /// **'No remark.'**
+  String get tjnNoRemark;
+
+  /// No description provided for @tjnRemarkDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a remark'**
+  String get tjnRemarkDo;
+
+  /// No description provided for @tjnRemarkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. Remember to note the pupils in remedial work'**
+  String get tjnRemarkHint;
+
+  /// No description provided for @tjnRemarkOnSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your remark on this lesson'**
+  String get tjnRemarkOnSession;
+
+  /// No description provided for @tjnRemarkOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your remark on the day'**
+  String get tjnRemarkOnDay;
+
+  /// No description provided for @tjnRemarkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'sent, not read yet'**
+  String get tjnRemarkSent;
+
+  /// No description provided for @tjnRemarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'read by the teacher'**
+  String get tjnRemarkRead;
+
+  /// No description provided for @tjnDayRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks on the day'**
+  String get tjnDayRemarks;
+
+  /// No description provided for @tjnDayRemarksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher gets them in their journal and can answer.'**
+  String get tjnDayRemarksHint;
+
+  /// No description provided for @tjnSuggestGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Well filled in, thank you'**
+  String get tjnSuggestGood;
+
+  /// No description provided for @tjnSuggestGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Clarify the objective: “Be able to…”'**
+  String get tjnSuggestGoal;
+
+  /// No description provided for @tjnSuggestStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add how the lesson went'**
+  String get tjnSuggestStory;
+
+  /// No description provided for @tjnSuggestPupils.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the pupils to follow up'**
+  String get tjnSuggestPupils;
+
+  /// No description provided for @tjnVisaToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Day to sign off'**
+  String get tjnVisaToDo;
+
+  /// No description provided for @tjnVisaComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Every lesson is filled in.'**
+  String get tjnVisaComplete;
+
+  /// No description provided for @tjnVisaMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 lesson is missing} other{{n} lessons are missing}}. You can sign off anyway, or remind the teacher.'**
+  String tjnVisaMissing(int n);
+
+  /// No description provided for @tjnVisaComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-off later'**
+  String get tjnVisaComing;
+
+  /// No description provided for @tjnVisaComingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This day has not happened yet.'**
+  String get tjnVisaComingHint;
+
+  /// No description provided for @tjnVisaToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait until the day is over to sign it off.'**
+  String get tjnVisaToday;
+
+  /// No description provided for @tjnVisaDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Day signed off'**
+  String get tjnVisaDone;
+
+  /// No description provided for @tjnVisaBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, on {date}'**
+  String tjnVisaBy(String name, String date);
+
+  /// No description provided for @tjnVisaChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'changed since: read it again'**
+  String get tjnVisaChanged;
+
+  /// No description provided for @tjnVisaDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign off the day'**
+  String get tjnVisaDo;
+
+  /// No description provided for @tjnVisaRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the sign-off'**
+  String get tjnVisaRemove;
+
+  /// No description provided for @tjnVisaSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Day signed off'**
+  String get tjnVisaSaved;
+
+  /// No description provided for @tjnVisaRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-off removed'**
+  String get tjnVisaRemoved;
+
+  /// No description provided for @tjnCoursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Their courses in the syllabus'**
+  String get tjnCoursesTitle;
+
+  /// No description provided for @tjnCoursesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the syllabus already covered. The mark shows where the course should be.'**
+  String get tjnCoursesHint;
+
   /// No description provided for @opgEyebrow.
   ///
   /// In en, this message translates to:

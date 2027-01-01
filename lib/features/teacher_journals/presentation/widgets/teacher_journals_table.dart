@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -12,11 +13,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Tous les enseignants : la semaine de chacun, jour par jour.
 class TeacherJournalsTable extends StatelessWidget {
   final List<TeacherJournal> teachers;
-  final ValueChanged<int> onOpen;
+  final ValueChanged<int> onPreview;
+  final void Function(TeacherJournal teacher, [DateTime? day]) onOpen;
 
   const TeacherJournalsTable({
     super.key,
     required this.teachers,
+    required this.onPreview,
     required this.onOpen,
   });
 
@@ -28,10 +31,8 @@ class TeacherJournalsTable extends StatelessWidget {
       final lead = AppDimensions.opgLeadMin * scale;
       final filled = AppDimensions.tjnColFilled * scale;
       final programme = AppDimensions.tjnColProgramme * scale;
-      const fixed =
-          AppDimensions.tjnColWeek +
-          AppDimensions.opgColEye +
-          AppSpacing.lg * 2;
+      final actions = AppDimensions.opgColActions * scale;
+      final fixed = AppDimensions.tjnColWeek + actions + AppSpacing.lg * 2;
       final full = box.maxWidth >= lead + fixed + programme + filled;
       return SuiviTable(
         minWidth: lead + fixed + programme + (full ? filled : 0),
@@ -40,33 +41,32 @@ class TeacherJournalsTable extends StatelessWidget {
           AppDimensions.tjnColWeek,
           if (full) filled,
           programme,
-          AppDimensions.opgColEye,
+          actions,
         ],
         headers: [
           l10n.tjnColTeacher,
           l10n.tjnColWeek,
           if (full) l10n.tjnColFilled,
           l10n.tjnColProgramme,
-          '',
+          l10n.opgColActions,
         ],
         count: teachers.length,
-        onOpen: onOpen,
+        onOpen: onPreview,
         cells: (context, i) => [
           _gap(TeacherLead(teachers[i])),
-          _gap(JournalWeekPills(teachers[i].days)),
+          _gap(_pills(teachers[i])),
           if (full) _gap(TeacherFilled(teachers[i])),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TeacherProgramme(teachers[i]),
           ),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: EteeloRowEyeButton(
-              tooltip: l10n.tjnPreview(
-                TeacherJournalLabels.name(l10n, teachers[i]),
-              ),
-              onPressed: () => onOpen(i),
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            spacing: AppSpacing.xs,
+            children: [
+              Flexible(child: _open(l10n, teachers[i])),
+              _eye(l10n, i),
+            ],
           ),
         ],
         card: (context, i) => Column(
@@ -74,17 +74,43 @@ class TeacherJournalsTable extends StatelessWidget {
           spacing: AppSpacing.md,
           children: [
             TeacherLead(teachers[i]),
-            JournalWeekPills(teachers[i].days),
+            _pills(teachers[i]),
             TeacherFilled(teachers[i]),
             if (teachers[i].lateCourses > 0)
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TeacherProgramme(teachers[i]),
               ),
+            Row(
+              spacing: AppSpacing.sm,
+              children: [
+                Expanded(child: _open(l10n, teachers[i])),
+                _eye(l10n, i),
+              ],
+            ),
           ],
         ),
       );
     },
+  );
+
+  Widget _pills(TeacherJournal teacher) => JournalWeekPills(
+    teacher.days,
+    onOpen: (day) => onOpen(teacher, day.date),
+  );
+
+  Widget _open(AppLocalizations l10n, TeacherJournal teacher) => KubaButton(
+    label: l10n.opgOpen,
+    icon: Icons.menu_book_outlined,
+    tone: KubaButtonTone.secondary,
+    squared: true,
+    dense: true,
+    onPressed: () => onOpen(teacher),
+  );
+
+  Widget _eye(AppLocalizations l10n, int i) => EteeloRowEyeButton(
+    tooltip: l10n.tjnPreview(TeacherJournalLabels.name(l10n, teachers[i])),
+    onPressed: () => onPreview(i),
   );
 
   static Widget _gap(Widget child) => Padding(

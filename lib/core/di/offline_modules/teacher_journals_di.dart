@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/teacher_journals/data/teacher_journals_repository_impl.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/repositories/teacher_journals_repository.dart';
 import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_journals_cubit.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_sheet_cubit.dart';
 
 /// Journal des enseignants : en ligne, sans rien garder sur la tablette.
 void registerTeacherJournals(GetIt getIt) {
@@ -19,5 +20,8 @@ void registerTeacherJournals(GetIt getIt) {
         repository: getIt<TeacherJournalsRepository>(),
         schoolToday: () => SchoolTime.today(DateTime.now()),
       ),
+    )
+    ..registerFactory(
+      () => TeacherSheetCubit(getIt<TeacherJournalsRepository>()),
     );
 }

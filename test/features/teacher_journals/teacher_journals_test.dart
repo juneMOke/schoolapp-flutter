@@ -8,9 +8,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/teacher_journals/data/teacher_journals_repository_impl.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_status.dart';
+import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journal_sheet.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journals_week.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/repositories/teacher_journals_repository.dart';
 import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_journals_cubit.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_sheet_cubit.dart';
 
 class _Repository extends Mock implements TeacherJournalsRepository {}
 
@@ -149,6 +152,120 @@ void main() {
       expect(removed.isRight(), isTrue);
     });
 
+    test('la fiche : séances, leçon, remarques et avancement', () async {
+      server.answer = {
+        'aujourdhui': '2026-10-14',
+        'lundi': '2026-10-12',
+        'enseignant': (_weekJson()['enseignants']! as List).first,
+        'journalEvaluationRequiredFrom': null,
+        'jours': [
+          {
+            'date': '2026-10-12',
+            'etat': 'COMPLETE',
+            'attendues': 1,
+            'remplies': 1,
+            'modifieeDepuisVisa': false,
+            'lignes': [
+              {
+                'coursId': 'c1',
+                'classroomId': 'k1',
+                'branche': 'Mathématiques',
+                'classroomLabel': '8e A',
+                'inTimetable': true,
+                'creneau': {
+                  'id': 's1',
+                  'slotOrder': 1,
+                  'startTime': '07:30:00',
+                  'endTime': '08:20:00',
+                },
+                'chapitreTitre': 'Fractions',
+                'leconTitre': 'Comparer',
+                'leconRang': 2,
+                'leconsDuChapitre': 4,
+                'entry': {
+                  'id': 'e1',
+                  'coursId': 'c1',
+                  'date': '2026-10-12',
+                  'timeSlotId': 's1',
+                  'chapitreId': 'h1',
+                  'leconId': 'l2',
+                  'leconTerminee': true,
+                  'objectif': 'Comparer deux fractions',
+                  'contenu': 'Comparer',
+                },
+              },
+            ],
+            'remarques': [
+              {
+                'id': 'm1',
+                'date': '2026-10-12',
+                'coursId': 'c1',
+                'timeSlotId': 's1',
+                'texte': 'Bien rempli',
+                'par': 'MOKE Junior',
+                'le': '2026-10-13T08:00:00Z',
+                'lueLe': null,
+                'reponses': [
+                  {'id': 'p1', 'texte': 'Merci', 'le': '2026-10-13T09:00:00Z'},
+                ],
+              },
+            ],
+          },
+        ],
+        'avancement': [
+          {
+            'coursId': 'c1',
+            'classroomId': 'k1',
+            'branche': 'Mathématiques',
+            'classe': '8e A',
+            'vu': 20,
+            'attendu': 35,
+            'enRetard': true,
+          },
+        ],
+      };
+      final sheet = (await repository.sheet(
+        't1',
+      )).getOrElse(() => throw StateError('échec'));
+      expect(server.asked.path, '$root/t1');
+      final day = sheet.openingDay!;
+      final line = day.lines.single;
+      expect(line.line.status, JournalStatus.filled);
+      expect(line.rank, (rank: 2, count: 4, done: true));
+      expect(day.remarksOn(line.line).single.replies.single.text, 'Merci');
+      expect(day.dayRemarks, isEmpty);
+      expect(sheet.courses.single.progress.late, isTrue);
+    });
+
+    test('relancer, répondre, marquer lue : ce qui part', () async {
+      server.answer = {
+        'resultats': [
+          {'teacherId': 't1', 'resultat': 'SENT'},
+          {'teacherId': 't2', 'resultat': 'ALREADY_TODAY'},
+        ],
+      };
+      final results = (await repository.remind(
+        id: 'r',
+        monday: DateTime(2026, 10, 12),
+        teacherIds: ['t1', 't2'],
+        message: 'Merci',
+      )).getOrElse(() => throw StateError('échec'));
+      expect(server.asked.path, '$root/relances');
+      expect(server.asked.data, {
+        'id': 'r',
+        'semaine': '2026-10-12',
+        'teacherIds': ['t1', 't2'],
+        'message': 'Merci',
+      });
+      expect(results['t2'], ReminderResult.alreadyToday);
+
+      server
+        ..answer = null
+        ..status = 204;
+      expect((await repository.markRead('p1')).isRight(), isTrue);
+      expect(server.asked.path, '$root/reponses/p1/lue');
+    });
+
     test('une réponse illisible est un échec, pas une semaine vide', () async {
       server.answer = {'lundi': '2026-10-12'};
       expect((await repository.week()).isLeft(), isTrue);
@@ -218,21 +335,84 @@ void main() {
       expect(cubit.state.monday, DateTime(2026, 10, 5));
     });
 
-    test('viser relit la semaine ; un refus la laisse telle quelle', () async {
-      await cubit.load();
+    test('viser relit la fiche ; un refus la laisse telle quelle', () async {
+      final sheet = TeacherJournalSheet(
+        today: monday,
+        monday: monday,
+        teacher: const TeacherJournal(teacherId: 't1', name: 'x'),
+      );
+      when(
+        () => repository.sheet('t1', monday: any(named: 'monday')),
+      ).thenAnswer((_) async => Right(sheet));
+      final fiche = TeacherSheetCubit(repository)..show('t1', null);
+      addTearDown(fiche.close);
+      await pumpEventQueue();
       when(() => repository.sign('t1', monday)).thenAnswer(
         (_) async => Right(JournalGesture(by: 'x', at: DateTime.utc(2026))),
       );
-      expect(await cubit.sign('t1', monday), isNull);
-      await pumpEventQueue();
-      verify(() => repository.week(monday: null)).called(2);
-
+      expect(await fiche.sign(monday), isNull);
+      verify(() => repository.sheet('t1', monday: null)).called(2);
       when(
         () => repository.sign('t1', monday),
       ).thenAnswer((_) async => const Left(NetworkFailure()));
-      expect(await cubit.sign('t1', monday), isA<NetworkFailure>());
-      expect(cubit.state.load, JournalsLoad.ready);
-      verifyNever(() => repository.week(monday: null));
+      expect(await fiche.sign(monday), isA<NetworkFailure>());
+      expect(fiche.state.sheet, sheet);
+      verifyNever(() => repository.sheet('t1', monday: null));
+    });
+
+    test('répondre coupé en route : le même envoi repart', () async {
+      registerFallbackValue((
+        id: '',
+        teacherId: '',
+        date: monday,
+        courseId: null,
+        timeSlotId: null,
+        text: '',
+      ));
+      final reply = UnreadReply(
+        id: 'r1',
+        teacherId: 't1',
+        name: 'x',
+        date: monday,
+        remark: 'a',
+        text: 'b',
+        at: DateTime.utc(2026),
+      );
+      when(() => repository.replies()).thenAnswer((_) async => Right([reply]));
+      when(() => repository.remark(any())).thenAnswer(
+        (_) async => Right(
+          JournalRemark(
+            id: 'n1',
+            date: monday,
+            text: 'c',
+            at: DateTime.utc(2026),
+          ),
+        ),
+      );
+      when(
+        () => repository.markRead('r1'),
+      ).thenAnswer((_) async => const Left(NetworkFailure()));
+      cubit.showView(JournalsView.replies);
+      await pumpEventQueue();
+      expect(await cubit.answer(reply, 'n1', 'c'), isA<NetworkFailure>());
+      expect(cubit.state.replies, [reply]);
+      when(
+        () => repository.markRead('r1'),
+      ).thenAnswer((_) async => const Right(unit));
+      when(() => repository.replies()).thenAnswer((_) async => const Right([]));
+      expect(await cubit.answer(reply, 'n1', 'c'), isNull);
+      expect(cubit.state.replies, isEmpty);
+    });
+
+    test('ouvrir un jour d\'une autre semaine y emmène', () async {
+      await cubit.load();
+      cubit.openTeacher('t1', day: DateTime(2026, 10, 7));
+      await pumpEventQueue();
+      expect(cubit.state.monday, DateTime(2026, 10, 5));
+      expect(cubit.canShow(DateTime(2026, 6, 8)), isFalse);
+      cubit.shiftWeek(1);
+      expect(cubit.state.teacherId, 't1');
+      expect(cubit.state.day, isNull);
     });
   });
 }

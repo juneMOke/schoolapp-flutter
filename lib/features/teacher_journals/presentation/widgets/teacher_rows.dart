@@ -10,6 +10,7 @@ class TeacherRows extends StatelessWidget {
   final int count;
   final Widget Function(BuildContext context, int index) lead;
   final Widget Function(BuildContext context, int index) detail;
+  final Widget Function(BuildContext context, int index) action;
   final ValueChanged<int> onOpen;
 
   const TeacherRows({
@@ -17,6 +18,7 @@ class TeacherRows extends StatelessWidget {
     required this.count,
     required this.lead,
     required this.detail,
+    required this.action,
     required this.onOpen,
   });
 
@@ -48,12 +50,26 @@ class TeacherRows extends StatelessWidget {
                           children: [
                             Expanded(child: lead(context, i)),
                             Expanded(child: detail(context, i)),
+                            // Une largeur à elle : les lignes restent alignées.
+                            SizedBox(
+                              width: MediaQuery.textScalerOf(
+                                context,
+                              ).scale(AppDimensions.opgColActions),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: action(context, i),
+                              ),
+                            ),
                           ],
                         )
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           spacing: AppSpacing.md,
-                          children: [lead(context, i), detail(context, i)],
+                          children: [
+                            lead(context, i),
+                            detail(context, i),
+                            action(context, i),
+                          ],
                         ),
                 ),
               ),

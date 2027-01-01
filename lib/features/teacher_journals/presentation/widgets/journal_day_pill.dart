@@ -55,7 +55,10 @@ class JournalDaySquare extends StatelessWidget {
 class JournalWeekPills extends StatelessWidget {
   final List<TeacherJournalDay> days;
 
-  const JournalWeekPills(this.days, {super.key});
+  /// Ouvre le journal à ce jour.
+  final ValueChanged<TeacherJournalDay> onOpen;
+
+  const JournalWeekPills(this.days, {super.key, required this.onOpen});
 
   @override
   Widget build(BuildContext context) => Row(
@@ -72,32 +75,38 @@ class JournalWeekPills extends StatelessWidget {
       excludeFromSemantics: true,
       child: Semantics(
         label: spoken,
+        button: day.state != JournalDayState.none,
+        onTap: day.state == JournalDayState.none ? null : () => onOpen(day),
         excludeSemantics: true,
-        child: JournalDaySquare(
-          day: day,
-          height: AppDimensions.tjnPill,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  TimetableDates.weekday(context, day.date)[0],
-                  style: style.copyWith(fontWeight: FontWeight.w700),
-                ),
-                switch (day.state) {
-                  JournalDayState.none => const SizedBox.shrink(),
-                  JournalDayState.upcoming => Text(
-                    '${day.expected}',
-                    style: style,
+        child: InkWell(
+          onTap: day.state == JournalDayState.none ? null : () => onOpen(day),
+          borderRadius: AppRadius.brMd,
+          child: JournalDaySquare(
+            day: day,
+            height: AppDimensions.tjnPill,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    TimetableDates.weekday(context, day.date)[0],
+                    style: style.copyWith(fontWeight: FontWeight.w700),
                   ),
-                  _ => Icon(
-                    look.icon,
-                    size: AppDimensions.crsMetaIcon,
-                    color: look.ink,
-                  ),
-                },
-              ],
+                  switch (day.state) {
+                    JournalDayState.none => const SizedBox.shrink(),
+                    JournalDayState.upcoming => Text(
+                      '${day.expected}',
+                      style: style,
+                    ),
+                    _ => Icon(
+                      look.icon,
+                      size: AppDimensions.crsMetaIcon,
+                      color: look.ink,
+                    ),
+                  },
+                ],
+              ),
             ),
           ),
         ),

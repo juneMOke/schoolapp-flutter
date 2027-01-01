@@ -51843,6 +51843,272 @@ class AppLocalizationsEn extends AppLocalizations {
       'Offline. Teachers\' journals are read online: what you see may be out of date.';
 
   @override
+  String get tjnErrNotOver => 'Wait until the day is over to sign it off.';
+
+  @override
+  String get tjnErrEmpty =>
+      'That day has no lesson: there is nothing to sign off.';
+
+  @override
+  String get tjnErrTooOld => 'You cannot go back more than four weeks.';
+
+  @override
+  String get tjnErrOffline => 'No connection. Nothing was sent: try again.';
+
+  @override
+  String get tjnErrServer =>
+      'The server could not answer. Try again in a moment.';
+
+  @override
+  String get tjnReplies => 'Replies';
+
+  @override
+  String get tjnRepliesDetail => 'to read';
+
+  @override
+  String get tjnRepliesTitle => 'Teachers\' replies';
+
+  @override
+  String get tjnRepliesHint =>
+      'They answer your remarks. All weeks are gathered here.';
+
+  @override
+  String get tjnNoReply => 'No reply to read.';
+
+  @override
+  String get tjnMarkRead => 'Mark as read';
+
+  @override
+  String get tjnReplyRead => 'Reply read';
+
+  @override
+  String get tjnAnswer => 'Answer';
+
+  @override
+  String get tjnYourAnswer => 'Your answer';
+
+  @override
+  String get tjnSeeDay => 'See the day';
+
+  @override
+  String tjnRemarkBy(String name) {
+    return 'Remark by $name';
+  }
+
+  @override
+  String get tjnRemind => 'Remind';
+
+  @override
+  String tjnRemindAll(int n) {
+    return 'Remind all $n';
+  }
+
+  @override
+  String tjnRemindOne(String name) {
+    return 'Remind $name';
+  }
+
+  @override
+  String tjnRemindMany(int n) {
+    return 'Remind $n teachers';
+  }
+
+  @override
+  String get tjnRemindedToday => 'Reminded today';
+
+  @override
+  String tjnRemindedCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n teachers reminded',
+      one: '1 teacher reminded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnRemindedNone =>
+      'Nothing to send: already reminded today, or everything is filled in';
+
+  @override
+  String get tjnReminderText => 'Please complete your lessons before Saturday.';
+
+  @override
+  String get tjnReminderNote =>
+      'Each one receives the list of their own lessons.';
+
+  @override
+  String get tjnReadAndSign => 'Read and sign off';
+
+  @override
+  String get tjnOpenJournal => 'Open the journal';
+
+  @override
+  String get tjnBack => 'All teachers';
+
+  @override
+  String tjnSessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnSeeList => 'See as a list';
+
+  @override
+  String get tjnSeeBook => 'See the book';
+
+  @override
+  String get tjnNoClassThatDay => 'No lesson that day.';
+
+  @override
+  String get tjnColCourse => 'Course';
+
+  @override
+  String tjnSeeSession(String name) {
+    return 'See the $name lesson';
+  }
+
+  @override
+  String get tjnNotFilled => 'The teacher has not filled in this lesson.';
+
+  @override
+  String get tjnBlankTitle => 'Lesson not filled in';
+
+  @override
+  String get tjnBlankHint => 'The teacher has written nothing for this lesson.';
+
+  @override
+  String get tjnNotYet => 'Not filled in yet.';
+
+  @override
+  String tjnLesson(int n, int m) {
+    return 'Lesson $n of $m';
+  }
+
+  @override
+  String tjnLessonDone(int n, int m) {
+    return 'Lesson $n of $m, done';
+  }
+
+  @override
+  String tjnRemarks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n remarks',
+      one: '1 remark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnRemarksTitle => 'Remarks';
+
+  @override
+  String get tjnNoRemark => 'No remark.';
+
+  @override
+  String get tjnRemarkDo => 'Make a remark';
+
+  @override
+  String get tjnRemarkHint =>
+      'E.g. Remember to note the pupils in remedial work';
+
+  @override
+  String get tjnRemarkOnSession => 'Your remark on this lesson';
+
+  @override
+  String get tjnRemarkOnDay => 'Your remark on the day';
+
+  @override
+  String get tjnRemarkSent => 'sent, not read yet';
+
+  @override
+  String get tjnRemarkRead => 'read by the teacher';
+
+  @override
+  String get tjnDayRemarks => 'Remarks on the day';
+
+  @override
+  String get tjnDayRemarksHint =>
+      'The teacher gets them in their journal and can answer.';
+
+  @override
+  String get tjnSuggestGood => 'Well filled in, thank you';
+
+  @override
+  String get tjnSuggestGoal => 'Clarify the objective: “Be able to…”';
+
+  @override
+  String get tjnSuggestStory => 'Add how the lesson went';
+
+  @override
+  String get tjnSuggestPupils => 'Name the pupils to follow up';
+
+  @override
+  String get tjnVisaToDo => 'Day to sign off';
+
+  @override
+  String get tjnVisaComplete => 'Every lesson is filled in.';
+
+  @override
+  String tjnVisaMissing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lessons are missing',
+      one: '1 lesson is missing',
+    );
+    return '$_temp0. You can sign off anyway, or remind the teacher.';
+  }
+
+  @override
+  String get tjnVisaComing => 'Sign-off later';
+
+  @override
+  String get tjnVisaComingHint => 'This day has not happened yet.';
+
+  @override
+  String get tjnVisaToday => 'Wait until the day is over to sign it off.';
+
+  @override
+  String get tjnVisaDone => 'Day signed off';
+
+  @override
+  String tjnVisaBy(String name, String date) {
+    return '$name, on $date';
+  }
+
+  @override
+  String get tjnVisaChanged => 'changed since: read it again';
+
+  @override
+  String get tjnVisaDo => 'Sign off the day';
+
+  @override
+  String get tjnVisaRemove => 'Remove the sign-off';
+
+  @override
+  String get tjnVisaSaved => 'Day signed off';
+
+  @override
+  String get tjnVisaRemoved => 'Sign-off removed';
+
+  @override
+  String get tjnCoursesTitle => 'Their courses in the syllabus';
+
+  @override
+  String get tjnCoursesHint =>
+      'Share of the syllabus already covered. The mark shows where the course should be.';
+
+  @override
   String get opgEyebrow => 'One syllabus per subject and level';
 
   @override

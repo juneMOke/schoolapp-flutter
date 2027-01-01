@@ -77,6 +77,13 @@ class TeacherJournalsHero extends StatelessWidget {
                 count: week.toSign,
                 detail: l10n.tjnToSignDetail(week.toSign),
               ),
+              (
+                value: JournalsView.replies,
+                icon: Icons.chat_bubble_outline_rounded,
+                label: l10n.tjnReplies,
+                count: week.unreadReplies,
+                detail: l10n.tjnRepliesDetail,
+              ),
             ],
           ),
       ],

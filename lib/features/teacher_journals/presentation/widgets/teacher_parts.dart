@@ -142,8 +142,9 @@ class TeacherProgramme extends StatelessWidget {
 /// Les séances manquantes, une puce chacune.
 class MissingSessions extends StatelessWidget {
   final List<MissingSession> sessions;
+  final ValueChanged<MissingSession> onOpen;
 
-  const MissingSessions(this.sessions, {super.key});
+  const MissingSessions(this.sessions, {super.key, required this.onOpen});
 
   @override
   Widget build(BuildContext context) => Wrap(
@@ -151,20 +152,18 @@ class MissingSessions extends StatelessWidget {
     runSpacing: AppSpacing.sm,
     children: [
       for (final session in sessions)
-        Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
+        OutlinedButton(
+          onPressed: () => onOpen(session),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.error,
+            backgroundColor: AppColors.crsLowSoft,
+            side: BorderSide(color: AppColors.error.withValues(alpha: 0.2)),
+            shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),
+            textStyle: AppTypography.labelMedium,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            minimumSize: const Size(0, AppDimensions.minTouchTarget),
           ),
-          decoration: BoxDecoration(
-            color: AppColors.crsLowSoft,
-            borderRadius: AppRadius.brMd,
-            border: Border.all(color: AppColors.error.withValues(alpha: 0.2)),
-          ),
-          child: Text(
-            TeacherJournalLabels.session(context, session),
-            style: AppTypography.labelMedium.copyWith(color: AppColors.error),
-          ),
+          child: Text(TeacherJournalLabels.session(context, session)),
         ),
     ],
   );

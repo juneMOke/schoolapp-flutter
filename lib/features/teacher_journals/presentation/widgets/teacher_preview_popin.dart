@@ -18,11 +18,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class TeacherPreviewPopin extends StatefulWidget {
   final List<TeacherJournal> teachers;
   final int index;
+  final ValueChanged<TeacherJournal> onOpen;
 
   const TeacherPreviewPopin({
     super.key,
     required this.teachers,
     required this.index,
+    required this.onOpen,
   });
 
   @override
@@ -94,9 +96,12 @@ class _TeacherPreviewPopinState extends State<TeacherPreviewPopin> {
         onIndex: (i) => setState(() => _index = i),
         previousTooltip: l10n.tjnPreviousTeacher,
         nextTooltip: l10n.tjnNextTeacher,
-        label: l10n.tjnClose,
-        icon: Icons.close_rounded,
-        onOpen: () => Navigator.of(context).pop(),
+        label: l10n.tjnOpenJournal,
+        icon: Icons.menu_book_outlined,
+        onOpen: () {
+          Navigator.of(context).pop();
+          widget.onOpen(teacher);
+        },
       ),
     );
   }

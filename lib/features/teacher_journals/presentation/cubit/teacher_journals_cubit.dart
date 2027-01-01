@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:dartz/dartz.dart' show Either;
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
+import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journal_sheet.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journals_week.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/repositories/teacher_journals_repository.dart';
 
@@ -18,6 +20,7 @@ class TeacherJournalsCubit extends Cubit<TeacherJournalsState> {
   final TeacherJournalsRepository _repository;
   final DateTime Function() _schoolToday;
   int _seq = 0;
+  int _repliesSeq = 0;
 
   TeacherJournalsCubit({
     required TeacherJournalsRepository repository,
@@ -49,7 +52,44 @@ class TeacherJournalsCubit extends Cubit<TeacherJournalsState> {
       DateTime(monday.year, monday.month, monday.day + 7 * weeks);
 
   /// [quiet] : après un geste, l'écran garde ce qu'il montre.
-  Future<void> load({bool quiet = false}) async {
+  Future<void> load({bool quiet = false}) => Future.wait([
+    _loadWeek(quiet: quiet),
+    if (state.view == JournalsView.replies) _loadReplies(quiet: quiet),
+  ]);
+
+  Future<void> _loadReplies({bool quiet = false}) async {
+    final seq = ++_repliesSeq;
+    if (!quiet && state.repliesLoad == JournalsLoad.failure) {
+      _set(
+        state.copyWith(
+          repliesLoad: JournalsLoad.loading,
+          repliesFailure: () => null,
+        ),
+      );
+    }
+    final result = await _repository.replies();
+    if (seq != _repliesSeq) return;
+    result.fold(
+      (failure) {
+        if (quiet) return;
+        _set(
+          state.copyWith(
+            repliesLoad: JournalsLoad.failure,
+            repliesFailure: () => failure,
+          ),
+        );
+      },
+      (replies) => _set(
+        state.copyWith(
+          repliesLoad: JournalsLoad.ready,
+          repliesFailure: () => null,
+          replies: replies,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _loadWeek({required bool quiet}) async {
     final seq = ++_seq;
     if (!quiet && state.load == JournalsLoad.failure) {
       _set(state.copyWith(load: JournalsLoad.loading, failure: () => null));
@@ -75,14 +115,41 @@ class TeacherJournalsCubit extends Cubit<TeacherJournalsState> {
 
   /// L'adresse a changé, ou s'ouvre. Une semaine hors bornes ou en cours se
   /// ramène à la semaine en cours.
-  void follow({DateTime? monday, required JournalsView view}) {
+  void follow({
+    DateTime? monday,
+    required JournalsView view,
+    String? teacherId,
+    DateTime? day,
+  }) {
     showView(view);
+    _set(state.copyWith(teacherId: () => teacherId, day: () => day));
     _enter(_allowed(monday));
   }
 
-  void shiftWeek(int weeks) => _enter(_allowed(_shift(shownMonday, weeks)));
+  void shiftWeek(int weeks) {
+    _set(state.copyWith(day: () => null));
+    _enter(_allowed(_shift(shownMonday, weeks)));
+  }
 
-  void goToday() => _enter(null);
+  void goToday() {
+    _set(state.copyWith(day: () => null));
+    _enter(null);
+  }
+
+  /// Ce jour se lit encore : ni à venir, ni à plus de quatre semaines.
+  bool canShow(DateTime day) =>
+      mondayOf(day) == currentMonday || _allowed(day) != null;
+
+  /// Ouvre un enseignant, à [day] s'il est donné, quelle que soit sa semaine.
+  void openTeacher(String teacherId, {DateTime? day}) {
+    _set(state.copyWith(teacherId: () => teacherId, day: () => day));
+    if (day != null) _enter(_allowed(day));
+  }
+
+  void closeTeacher() =>
+      _set(state.copyWith(teacherId: () => null, day: () => null));
+
+  void showDay(DateTime day) => _set(state.copyWith(day: () => day));
 
   DateTime? _allowed(DateTime? day) {
     if (day == null) return null;
@@ -105,26 +172,55 @@ class TeacherJournalsCubit extends Cubit<TeacherJournalsState> {
     unawaited(load());
   }
 
-  void showView(JournalsView view) => _set(state.copyWith(view: view));
+  void showView(JournalsView view) {
+    if (view == state.view) return;
+    _set(state.copyWith(view: view));
+    if (view == JournalsView.replies) unawaited(_loadReplies());
+  }
 
   void search(String text) => _set(state.copyWith(search: text));
 
-  /// Rend l'échec, ou nul une fois la journée visée et la semaine relue.
-  Future<Failure?> sign(String teacherId, DateTime day) async =>
-      (await _repository.sign(
-        teacherId,
-        day,
-      )).fold((failure) => failure, (_) => _done());
-
-  Future<Failure?> unsign(String teacherId, DateTime day) async =>
-      (await _repository.unsign(
-        teacherId,
-        day,
-      )).fold((failure) => failure, (_) => _done());
-
-  /// Les totaux sont ceux du serveur : on les relit, sans les recompter.
-  Failure? _done() {
-    unawaited(load(quiet: true));
-    return null;
+  Future<Either<Failure, Map<String, ReminderResult>>> remind({
+    required String id,
+    required List<String> teacherIds,
+    required String message,
+  }) async {
+    final result = await _repository.remind(
+      id: id,
+      monday: shownMonday,
+      teacherIds: teacherIds,
+      message: message,
+    );
+    if (result.isRight()) unawaited(load(quiet: true));
+    return result;
   }
+
+  /// Rend l'échec, ou nul une fois la réponse rangée.
+  Future<Failure?> markRead(UnreadReply reply) async =>
+      (await _repository.markRead(reply.id)).fold((failure) => failure, (_) {
+        // Une lecture partie avant le geste la ferait revenir.
+        _repliesSeq++;
+        _set(
+          state.copyWith(
+            replies: [
+              for (final r in state.replies)
+                if (r.id != reply.id) r,
+            ],
+          ),
+        );
+        unawaited(load(quiet: true));
+        return null;
+      });
+
+  /// Répondre : une nouvelle remarque au même endroit, puis la réponse est
+  /// lue. Reprendre avec le même [id] finit ce qui s'est arrêté en route.
+  Future<Failure?> answer(UnreadReply reply, String id, String text) async =>
+      (await _repository.remark((
+        id: id,
+        teacherId: reply.teacherId,
+        date: reply.date,
+        courseId: reply.timeSlotId == null ? null : reply.courseId,
+        timeSlotId: reply.courseId == null ? null : reply.timeSlotId,
+        text: text,
+      ))).fold((failure) async => failure, (_) => markRead(reply));
 }

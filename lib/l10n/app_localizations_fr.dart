@@ -52369,6 +52369,276 @@ class AppLocalizationsFr extends AppLocalizations {
       'Hors connexion. Les journaux des enseignants se lisent en ligne : ce que vous voyez peut dater.';
 
   @override
+  String get tjnErrNotOver => 'Attendez la fin de la journée pour la viser.';
+
+  @override
+  String get tjnErrEmpty =>
+      'Ce jour n’a aucune séance : il n’y a rien à viser.';
+
+  @override
+  String get tjnErrTooOld => 'On ne remonte pas à plus de quatre semaines.';
+
+  @override
+  String get tjnErrOffline =>
+      'Pas de connexion. Rien n’a été envoyé : réessayez.';
+
+  @override
+  String get tjnErrServer =>
+      'Le serveur n’a pas pu répondre. Réessayez dans un instant.';
+
+  @override
+  String get tjnReplies => 'Réponses';
+
+  @override
+  String get tjnRepliesDetail => 'à lire';
+
+  @override
+  String get tjnRepliesTitle => 'Réponses des enseignants';
+
+  @override
+  String get tjnRepliesHint =>
+      'Ils répondent à vos remarques. Toutes les semaines sont réunies ici.';
+
+  @override
+  String get tjnNoReply => 'Aucune réponse à lire.';
+
+  @override
+  String get tjnMarkRead => 'Marquer comme lue';
+
+  @override
+  String get tjnReplyRead => 'Réponse lue';
+
+  @override
+  String get tjnAnswer => 'Répondre';
+
+  @override
+  String get tjnYourAnswer => 'Votre réponse';
+
+  @override
+  String get tjnSeeDay => 'Voir la journée';
+
+  @override
+  String tjnRemarkBy(String name) {
+    return 'Remarque de $name';
+  }
+
+  @override
+  String get tjnRemind => 'Relancer';
+
+  @override
+  String tjnRemindAll(int n) {
+    return 'Relancer les $n';
+  }
+
+  @override
+  String tjnRemindOne(String name) {
+    return 'Relancer $name';
+  }
+
+  @override
+  String tjnRemindMany(int n) {
+    return 'Relancer $n enseignants';
+  }
+
+  @override
+  String get tjnRemindedToday => 'Relancé aujourd’hui';
+
+  @override
+  String tjnRemindedCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n enseignants relancés',
+      one: '$n enseignant relancé',
+      zero: '$n enseignant relancé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnRemindedNone =>
+      'Rien à envoyer : déjà relancé aujourd’hui, ou tout est rempli';
+
+  @override
+  String get tjnReminderText => 'Merci de compléter vos séances avant samedi.';
+
+  @override
+  String get tjnReminderNote =>
+      'Chacun reçoit la liste de ses propres séances.';
+
+  @override
+  String get tjnReadAndSign => 'Lire et viser';
+
+  @override
+  String get tjnOpenJournal => 'Ouvrir le journal';
+
+  @override
+  String get tjnBack => 'Tous les enseignants';
+
+  @override
+  String tjnSessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n séances',
+      one: '$n séance',
+      zero: '$n séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnSeeList => 'Voir en liste';
+
+  @override
+  String get tjnSeeBook => 'Voir le cahier';
+
+  @override
+  String get tjnNoClassThatDay => 'Pas de cours ce jour.';
+
+  @override
+  String get tjnColCourse => 'Cours';
+
+  @override
+  String tjnSeeSession(String name) {
+    return 'Voir la séance de $name';
+  }
+
+  @override
+  String get tjnNotFilled => 'L’enseignant n’a pas rempli cette séance.';
+
+  @override
+  String get tjnBlankTitle => 'Séance non remplie';
+
+  @override
+  String get tjnBlankHint => 'L’enseignant n’a rien écrit pour cette séance.';
+
+  @override
+  String get tjnNotYet => 'Pas encore remplie.';
+
+  @override
+  String tjnLesson(int n, int m) {
+    return 'Leçon $n sur $m';
+  }
+
+  @override
+  String tjnLessonDone(int n, int m) {
+    return 'Leçon $n sur $m, terminée';
+  }
+
+  @override
+  String tjnRemarks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n remarques',
+      one: '$n remarque',
+      zero: '$n remarque',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnRemarksTitle => 'Remarques';
+
+  @override
+  String get tjnNoRemark => 'Aucune remarque.';
+
+  @override
+  String get tjnRemarkDo => 'Faire une remarque';
+
+  @override
+  String get tjnRemarkHint => 'Ex. Pensez à noter les élèves en remédiation';
+
+  @override
+  String get tjnRemarkOnSession => 'Votre remarque sur cette séance';
+
+  @override
+  String get tjnRemarkOnDay => 'Votre remarque sur la journée';
+
+  @override
+  String get tjnRemarkSent => 'envoyée, pas encore lue';
+
+  @override
+  String get tjnRemarkRead => 'lue par l’enseignant';
+
+  @override
+  String get tjnDayRemarks => 'Remarques sur la journée';
+
+  @override
+  String get tjnDayRemarksHint =>
+      'L’enseignant les reçoit dans son journal et peut répondre.';
+
+  @override
+  String get tjnSuggestGood => 'Bien rempli, merci';
+
+  @override
+  String get tjnSuggestGoal => 'Précisez l’objectif : « Être capable de… »';
+
+  @override
+  String get tjnSuggestStory => 'Ajoutez comment la séance s’est passée';
+
+  @override
+  String get tjnSuggestPupils => 'Indiquez les élèves à reprendre';
+
+  @override
+  String get tjnVisaToDo => 'Journée à viser';
+
+  @override
+  String get tjnVisaComplete => 'Toutes les séances sont remplies.';
+
+  @override
+  String tjnVisaMissing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n séances manquent',
+      one: '$n séance manque',
+      zero: '$n séance manque',
+    );
+    return '$_temp0. Vous pouvez viser quand même, ou relancer l’enseignant.';
+  }
+
+  @override
+  String get tjnVisaComing => 'Visa à venir';
+
+  @override
+  String get tjnVisaComingHint => 'Cette journée n’a pas encore eu lieu.';
+
+  @override
+  String get tjnVisaToday => 'Attendez la fin de la journée pour la viser.';
+
+  @override
+  String get tjnVisaDone => 'Journée visée';
+
+  @override
+  String tjnVisaBy(String name, String date) {
+    return '$name, le $date';
+  }
+
+  @override
+  String get tjnVisaChanged => 'modifiée depuis : relisez-la';
+
+  @override
+  String get tjnVisaDo => 'Viser la journée';
+
+  @override
+  String get tjnVisaRemove => 'Retirer le visa';
+
+  @override
+  String get tjnVisaSaved => 'Journée visée';
+
+  @override
+  String get tjnVisaRemoved => 'Visa retiré';
+
+  @override
+  String get tjnCoursesTitle => 'Ses cours dans le programme';
+
+  @override
+  String get tjnCoursesHint =>
+      'Part du programme déjà vue. Le trait marque où le cours devrait en être.';
+
+  @override
   String get opgEyebrow => 'Un programme par branche et par niveau';
 
   @override

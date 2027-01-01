@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/academics/presentation/bloc/course_state.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_dates.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journals_week.dart';
@@ -9,6 +11,21 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 abstract final class TeacherJournalLabels {
   static String name(AppLocalizations l10n, TeacherJournal teacher) =>
       l10n.tjnCivility(teacher.sex ?? '', teacher.name);
+
+  /// Pourquoi un geste n'a pas abouti.
+  static String failure(AppLocalizations l10n, Failure failure) {
+    final code = failure is ApiErrorDetails ? failure.detailCode : null;
+    return switch (code) {
+      'JOURNAL_DAY_NOT_OVER' => l10n.tjnErrNotOver,
+      'JOURNAL_DAY_EMPTY' => l10n.tjnErrEmpty,
+      'JOURNAL_WEEK_OUT_OF_RANGE' => l10n.tjnErrTooOld,
+      _ => switch (CourseErrorType.of(failure)) {
+        CourseErrorType.network => l10n.tjnErrOffline,
+        CourseErrorType.forbidden => l10n.opgErrForbidden,
+        _ => l10n.tjnErrServer,
+      },
+    };
+  }
 
   /// « Lundi 8 juin ».
   static String day(BuildContext context, DateTime date) {
@@ -20,11 +37,17 @@ abstract final class TeacherJournalLabels {
   static String moment(BuildContext context, DateTime at) =>
       TimetableDates.day(context, SchoolTime.today(at));
 
-  /// « Mar 11:10, Mathématiques 8e A ».
-  static String session(BuildContext context, MissingSession session) {
-    final weekday = TimetableDates.weekday(context, session.date);
+  /// « Mar 11:10, Mathématiques 8e A », ou le jour entier, [full].
+  static String session(
+    BuildContext context,
+    MissingSession session, {
+    bool full = false,
+  }) {
+    final weekday = full
+        ? day(context, session.date)
+        : TimetableDates.weekday(context, session.date).substring(0, 3);
     return [
-      [weekday.substring(0, 3), ?session.start].join(' '),
+      [weekday, ?session.start].join(full ? ', ' : ' '),
       [session.subject, session.className].where((s) => s.isNotEmpty).join(' '),
     ].where((s) => s.isNotEmpty).join(', ');
   }

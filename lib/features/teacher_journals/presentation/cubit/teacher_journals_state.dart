@@ -1,7 +1,7 @@
 part of 'teacher_journals_cubit.dart';
 
 /// La tuile allumée.
-enum JournalsView { all, toRemind, toSign }
+enum JournalsView { all, toRemind, toSign, replies }
 
 enum JournalsLoad { loading, ready, failure }
 
@@ -15,6 +15,15 @@ class TeacherJournalsState extends Equatable {
   final TeacherJournalsWeek? week;
   final String search;
 
+  /// L'enseignant ouvert ; nul, la liste.
+  final String? teacherId;
+
+  /// Le jour demandé de sa semaine ; nul, celui que la fiche propose.
+  final DateTime? day;
+  final JournalsLoad repliesLoad;
+  final Failure? repliesFailure;
+  final List<UnreadReply> replies;
+
   const TeacherJournalsState({
     this.load = JournalsLoad.loading,
     this.failure,
@@ -22,6 +31,11 @@ class TeacherJournalsState extends Equatable {
     this.monday,
     this.week,
     this.search = '',
+    this.teacherId,
+    this.day,
+    this.repliesLoad = JournalsLoad.loading,
+    this.repliesFailure,
+    this.replies = const [],
   });
 
   /// Les enseignants cherchés, par nom ou matière : d'abord ceux à qui il
@@ -65,6 +79,11 @@ class TeacherJournalsState extends Equatable {
     DateTime? Function()? monday,
     TeacherJournalsWeek? Function()? week,
     String? search,
+    String? Function()? teacherId,
+    DateTime? Function()? day,
+    JournalsLoad? repliesLoad,
+    Failure? Function()? repliesFailure,
+    List<UnreadReply>? replies,
   }) => TeacherJournalsState(
     load: load ?? this.load,
     failure: failure == null ? this.failure : failure(),
@@ -72,8 +91,27 @@ class TeacherJournalsState extends Equatable {
     monday: monday == null ? this.monday : monday(),
     week: week == null ? this.week : week(),
     search: search ?? this.search,
+    teacherId: teacherId == null ? this.teacherId : teacherId(),
+    day: day == null ? this.day : day(),
+    repliesLoad: repliesLoad ?? this.repliesLoad,
+    repliesFailure: repliesFailure == null
+        ? this.repliesFailure
+        : repliesFailure(),
+    replies: replies ?? this.replies,
   );
 
   @override
-  List<Object?> get props => [load, failure, view, monday, week, search];
+  List<Object?> get props => [
+    load,
+    failure,
+    view,
+    monday,
+    week,
+    search,
+    teacherId,
+    day,
+    repliesLoad,
+    repliesFailure,
+    replies,
+  ];
 }

@@ -1,171 +1,32 @@
-import 'package:bloc_test/bloc_test.dart';
-import 'package:dartz/dartz.dart' show Right;
+import 'package:dartz/dartz.dart' show Left, Right, unit;
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
-import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
+import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journal_sheet.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journals_week.dart';
-import 'package:school_app_flutter/features/teacher_journals/domain/repositories/teacher_journals_repository.dart';
 import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_journals_cubit.dart';
-import 'package:school_app_flutter/features/teacher_journals/presentation/pages/teacher_journals_page.dart';
 
 import '../../helpers/capture_bench.dart';
-
-class _Repository extends Mock implements TeacherJournalsRepository {}
-
-class _Auth extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
-
-final _monday = DateTime(2026, 6, 8);
-final _visa = JournalGesture(by: 'MOKE Junior', at: DateTime.utc(2026, 6, 9));
-
-/// Une lettre par jour : V visée, M modifiée depuis, C complète, I incomplète,
-/// E en cours, A à venir, « - » sans cours.
-List<TeacherJournalDay> _days(String states) => [
-  for (final (i, s) in states.split('').indexed)
-    TeacherJournalDay(
-      date: DateTime(2026, 6, 8 + i),
-      state: switch (s) {
-        'V' || 'M' => JournalDayState.visaed,
-        'C' => JournalDayState.complete,
-        'I' => JournalDayState.incomplete,
-        'E' => JournalDayState.today,
-        'A' => JournalDayState.upcoming,
-        _ => JournalDayState.none,
-      },
-      expected: s == '-' ? 0 : 2,
-      filled: 'VMC'.contains(s) ? 2 : (s == 'I' ? 1 : 0),
-      visa: 'VM'.contains(s) ? _visa : null,
-      changedSinceVisa: s == 'M',
-    ),
-];
-
-MissingSession _missing(int day, String start, String subject) =>
-    MissingSession(
-      courseId: 'c',
-      date: DateTime(2026, 6, day),
-      timeSlotId: 's$day',
-      start: start,
-      subject: subject,
-      className: '8e A',
-    );
-
-final _week = TeacherJournalsWeek(
-  today: DateTime(2026, 6, 10),
-  monday: _monday,
-  teacherCount: 4,
-  toRemind: 2,
-  toSign: 2,
-  filled: 12,
-  due: 15,
-  teachers: [
-    TeacherJournal(
-      teacherId: 't1',
-      name: 'Banza Mujinga',
-      sex: 'F',
-      subjects: const ['Sciences'],
-      courses: 2,
-      filled: 4,
-      due: 4,
-      days: _days('CC-AA-'),
-    ),
-    TeacherJournal(
-      teacherId: 't2',
-      name: 'Mbuyi Kanku',
-      sex: 'M',
-      subjects: const ['Anglais'],
-      courses: 2,
-      lateCourses: 1,
-      filled: 2,
-      due: 3,
-      days: _days('MI-AAA'),
-      missing: [_missing(9, '10:20', 'Anglais')],
-    ),
-    TeacherJournal(
-      teacherId: 't3',
-      name: 'Kashala Ngalula',
-      subjects: const ['Histoire', 'Géographie', 'Éducation civique'],
-      courses: 3,
-      lateCourses: 2,
-      filled: 2,
-      due: 4,
-      days: _days('VIEAAA'),
-      missing: [
-        _missing(9, '11:10', 'Géographie'),
-        _missing(9, '12:00', 'Histoire'),
-      ],
-      reminder: _visa,
-      remindedToday: true,
-    ),
-    TeacherJournal(
-      teacherId: 't4',
-      name: 'Ngoy Kasongo',
-      sex: 'M',
-      subjects: const ['Religion'],
-      days: _days('------'),
-    ),
-  ],
-);
+import 'teacher_journals_fixture.dart';
 
 void main() {
-  late TeacherJournalsCubit cubit;
-  late _Repository repository;
+  final bench = TjBench();
 
-  setUpAll(() => CaptureBench.realFonts = true);
+  setUpAll(TjBench.setUp);
 
-  Future<void> show(
-    WidgetTester tester,
-    TeacherJournalsState state, {
-    Size size = const Size(1280, 1400),
-    double scale = 1,
-    TeacherJournalsWeek? answer,
-  }) async {
-    repository = _Repository();
-    when(
-      () => repository.week(monday: any(named: 'monday')),
-    ).thenAnswer((_) async => Right(answer ?? _week));
-    cubit = _Seeded(repository, state);
-    addTearDown(cubit.close);
-    final auth = _Auth();
-    when(() => auth.state).thenReturn(
-      const AuthState(
-        status: AuthStatus.authenticated,
-        permissions: ['academics.journal.review'],
-      ),
-    );
-    await CaptureBench.pump(
-      tester,
-      MultiBlocProvider(
-        providers: [
-          BlocProvider<AuthBloc>.value(value: auth),
-          BlocProvider<TeacherJournalsCubit>.value(value: cubit),
-        ],
-        child: const TeacherJournalsPage(),
-      ),
-      size: size,
-      textScale: scale,
-    );
-  }
-
-  Future<void> close(WidgetTester tester) =>
-      tester.pumpWidget(const SizedBox());
-
-  Future<void> tap(WidgetTester tester, Finder finder) async {
-    await tester.ensureVisible(finder.first);
-    await tester.tap(finder.first);
-    await tester.pumpAndSettle();
-  }
-
-  final ready = TeacherJournalsState(load: JournalsLoad.ready, week: _week);
+  final ready = tjReady;
   final screens = {
     'tous': ready,
     'relancer': ready.copyWith(view: JournalsView.toRemind),
     'viser': ready.copyWith(view: JournalsView.toSign),
+    'reponses': ready.copyWith(
+      view: JournalsView.replies,
+      repliesLoad: JournalsLoad.ready,
+      replies: [tjReply],
+    ),
     'vide': ready.copyWith(
-      week: () => TeacherJournalsWeek(today: _monday, monday: _monday),
+      week: () => TeacherJournalsWeek(today: tjMonday, monday: tjMonday),
     ),
     'charge': const TeacherJournalsState(),
     'panne': const TeacherJournalsState(
@@ -174,28 +35,18 @@ void main() {
     ),
   };
 
-  for (final (name, size, scale) in const [
-    ('tel', Size(360, 740), 1.0),
-    ('tel13', Size(360, 740), 1.3),
-    ('paysage', Size(740, 360), 1.0),
-    ('t7', Size(600, 960), 1.0),
-    ('t10', Size(800, 1280), 1.0),
-    ('t10l', Size(1280, 800), 1.0),
-    ('poste', Size(1440, 900), 1.0),
-    ('poste13', Size(1440, 900), 1.3),
-    ('grand', Size(1920, 1080), 1.0),
-  ]) {
+  for (final (name, size, scale) in tjFormats) {
     testWidgets('tient en $name', (tester) async {
       for (final MapEntry(:key, :value) in screens.entries) {
-        await show(tester, value, size: size, scale: scale);
+        await bench.show(tester, value, size: size, scale: scale);
         expect(tester.takeException(), isNull, reason: '$name $key');
         await CaptureBench.shoot(tester, 'tj_${name}_$key');
         if (key == 'tous') {
-          await tap(tester, find.text('M. Mbuyi Kanku'));
+          await bench.tap(tester, find.text('M. Mbuyi Kanku'));
           expect(tester.takeException(), isNull, reason: '$name aperçu');
           await CaptureBench.shoot(tester, 'tj_${name}_apercu');
         }
-        await close(tester);
+        await bench.close(tester);
       }
     });
   }
@@ -203,7 +54,7 @@ void main() {
   testWidgets('ceux à qui il manque le plus de séances viennent d\'abord', (
     tester,
   ) async {
-    await show(tester, ready);
+    await bench.show(tester, ready);
     double y(String name) => tester.getTopLeft(find.text(name)).dy;
     expect(y('Kashala Ngalula'), lessThan(y('M. Mbuyi Kanku')));
     expect(y('M. Mbuyi Kanku'), lessThan(y('Mme Banza Mujinga')));
@@ -219,11 +70,11 @@ void main() {
       ),
       findsOneWidget,
     );
-    await close(tester);
+    await bench.close(tester);
   });
 
   testWidgets('chercher par matière, sans les accents', (tester) async {
-    await show(tester, ready);
+    await bench.show(tester, ready);
     await tester.enterText(find.byType(TextField), 'geographie');
     await tester.pumpAndSettle();
     expect(find.text('Kashala Ngalula'), findsOneWidget);
@@ -231,64 +82,116 @@ void main() {
     await tester.enterText(find.byType(TextField), 'chimie');
     await tester.pumpAndSettle();
     expect(find.textContaining('ne correspond'), findsOneWidget);
-    await close(tester);
+    await bench.close(tester);
   });
 
   testWidgets('les tuiles : les séances manquantes, les journées à viser', (
     tester,
   ) async {
-    await show(tester, ready);
-    await tap(tester, find.bySemanticsLabel(RegExp('À relancer. 2')));
+    await bench.show(tester, ready);
+    await bench.tap(tester, find.bySemanticsLabel(RegExp('À relancer. 2')));
     expect(find.text('Mar 10:20, Anglais 8e A'), findsOneWidget);
     expect(find.text('Mme Banza Mujinga'), findsNothing);
-    await tap(tester, find.bySemanticsLabel(RegExp('À viser. 2')));
+    await bench.tap(tester, find.bySemanticsLabel(RegExp('À viser. 2')));
     expect(find.text('Mme Banza Mujinga'), findsNWidgets(2));
     expect(find.text('Lundi 8 juin'), findsOneWidget);
     expect(find.text('Mardi 9 juin'), findsOneWidget);
-    await close(tester);
+    await bench.close(tester);
   });
 
   testWidgets('l\'aperçu dit qui a visé, et passe au suivant', (tester) async {
-    await show(tester, ready);
-    await tap(tester, find.text('Kashala Ngalula'));
+    await bench.show(tester, ready);
+    await bench.tap(tester, find.text('Kashala Ngalula'));
     expect(find.text('2 séances passées ne sont pas remplies'), findsOneWidget);
     expect(
       find.textContaining('visée par MOKE Junior le 9 juin'),
       findsOneWidget,
     );
-    await tap(tester, find.byTooltip('Enseignant suivant'));
+    await bench.tap(tester, find.byTooltip('Enseignant suivant'));
     expect(find.text('1 séance passée n’est pas remplie'), findsOneWidget);
-    await tap(tester, find.text('Fermer'));
-    expect(find.text('Fermer'), findsNothing);
-    await close(tester);
+    await bench.tap(tester, find.text('Ouvrir le journal'));
+    expect(bench.cubit.state.teacherId, 't2');
+    expect(find.text('Tous les enseignants'), findsOneWidget);
+    await bench.close(tester);
   });
 
   testWidgets('la semaine d\'avant, puis retour à celle en cours', (
     tester,
   ) async {
-    await show(tester, ready);
+    await bench.show(tester, ready);
     expect(find.text('Cette semaine'), findsOneWidget);
-    await tap(tester, find.byTooltip('Semaine précédente'));
-    verify(() => repository.week(monday: DateTime(2026, 6))).called(1);
+    await bench.tap(tester, find.byTooltip('Semaine précédente'));
+    verify(() => bench.repository.week(monday: DateTime(2026, 6))).called(1);
     expect(find.textContaining('du 1 au 6 juin'), findsOneWidget);
-    await tap(tester, find.text('Cette semaine'));
+    await bench.tap(tester, find.text('Cette semaine'));
     expect(find.textContaining('du 8 au 13 juin'), findsOneWidget);
-    await close(tester);
+    await bench.close(tester);
   });
-}
 
-/// Un cubit qui part d'un état donné ; sa première lecture ne le change pas.
-class _Seeded extends TeacherJournalsCubit {
-  bool _opened = false;
+  testWidgets('relancer : un seul départ, et un échec se réessaie', (
+    tester,
+  ) async {
+    await bench.show(tester, ready.copyWith(view: JournalsView.toRemind));
+    final ids = <String>[];
+    var fails = true;
+    when(
+      () => bench.repository.remind(
+        id: any(named: 'id'),
+        monday: any(named: 'monday'),
+        teacherIds: any(named: 'teacherIds'),
+        message: any(named: 'message'),
+      ),
+    ).thenAnswer((call) async {
+      ids.add(call.namedArguments[#id] as String);
+      expect(call.namedArguments[#teacherIds], ['t2']);
+      expect(call.namedArguments[#monday], tjMonday);
+      return fails
+          ? const Left(NetworkFailure())
+          : const Right({'t2': ReminderResult.sent});
+    });
+    // L'autre a déjà été relancé aujourd'hui : plus de bouton pour lui.
+    expect(find.text('Relancé aujourd’hui'), findsOneWidget);
+    await bench.tap(tester, find.text('Relancer'));
+    expect(find.text('Relancer M. Mbuyi Kanku'), findsOneWidget);
+    await CaptureBench.shoot(tester, 'tj_relance');
+    await bench.tap(tester, find.text('Relancer').last);
+    expect(find.textContaining('Rien n’a été envoyé'), findsOneWidget);
+    fails = false;
+    await tester.tap(find.text('Relancer').last);
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+    expect(ids, hasLength(2));
+    expect(ids.toSet(), hasLength(1));
+    expect(find.text('Relancer M. Mbuyi Kanku'), findsNothing);
+    await bench.close(tester);
+  });
 
-  _Seeded(TeacherJournalsRepository repository, TeacherJournalsState state)
-    : super(repository: repository, schoolToday: () => DateTime(2026, 6, 10)) {
-    emit(state);
-  }
-
-  @override
-  Future<void> load({bool quiet = false}) async {
-    if (_opened) return super.load(quiet: quiet);
-    _opened = true;
-  }
+  testWidgets('une réponse : la ranger, ou répondre', (tester) async {
+    await bench.show(
+      tester,
+      ready.copyWith(
+        view: JournalsView.replies,
+        repliesLoad: JournalsLoad.ready,
+        replies: [tjReply],
+      ),
+    );
+    when(
+      () => bench.repository.markRead('p'),
+    ).thenAnswer((_) async => const Right(unit));
+    when(() => bench.repository.remark(any())).thenAnswer(
+      (_) async => Right(
+        JournalRemark(id: 'n', date: tjMonday, text: 'x', at: DateTime(2026)),
+      ),
+    );
+    await bench.tap(tester, find.text('Répondre'));
+    await tester.enterText(find.byType(TextField), 'Merci');
+    await tester.pumpAndSettle();
+    await bench.tap(tester, find.text('Répondre'));
+    final draft = verify(
+      () => bench.repository.remark(captureAny()),
+    ).captured.single;
+    expect(draft.text, 'Merci');
+    expect(draft.timeSlotId, 's1');
+    verify(() => bench.repository.markRead('p')).called(1);
+    await bench.close(tester);
+  });
 }

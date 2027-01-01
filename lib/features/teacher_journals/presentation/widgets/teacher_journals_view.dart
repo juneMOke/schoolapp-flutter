@@ -2,7 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_tone_pill.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/widgets/reminder_popin.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/widgets/replies_panel.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/search/eteelo_search_field.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -27,11 +31,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class TeacherJournalsView extends StatefulWidget {
   final TeacherJournalsState state;
   final TeacherJournalsCubit cubit;
+  final bool online;
 
   const TeacherJournalsView({
     super.key,
     required this.state,
     required this.cubit,
+    required this.online,
   });
 
   @override
@@ -50,9 +56,15 @@ class _TeacherJournalsViewState extends State<TeacherJournalsView> {
   void _preview(List<TeacherJournal> teachers, int index) => unawaited(
     showKubaPopin<void>(
       context,
-      TeacherPreviewPopin(teachers: teachers, index: index),
+      TeacherPreviewPopin(teachers: teachers, index: index, onOpen: _open),
     ),
   );
+
+  void _open(TeacherJournal teacher, [DateTime? day]) =>
+      widget.cubit.openTeacher(teacher.teacherId, day: day);
+
+  void _remind(List<TeacherJournal> teachers) =>
+      unawaited(showReminderPopin(context, widget.cubit, teachers));
 
   @override
   Widget build(BuildContext context) => Column(
@@ -99,6 +111,7 @@ class _TeacherJournalsViewState extends State<TeacherJournalsView> {
           l10n.tjnToRemind,
           l10n.tjnToRemindHint,
           _toRemind(l10n, state.toRemind),
+          action: _remindAll(l10n, state.toRemind),
         ),
         JournalsView.toSign => _panel(
           l10n,
@@ -107,6 +120,27 @@ class _TeacherJournalsViewState extends State<TeacherJournalsView> {
           l10n.tjnToSignHint,
           _toSign(l10n, state.toSign),
         ),
+        JournalsView.replies => switch (state.repliesLoad) {
+          JournalsLoad.loading => const ProgrammesSkeleton(),
+          JournalsLoad.failure => ProgrammesResultsErrorState(
+            failure: state.repliesFailure,
+            onRetry: () => unawaited(widget.cubit.load()),
+          ),
+          JournalsLoad.ready => _panel(
+            l10n,
+            Icons.chat_bubble_outline_rounded,
+            l10n.tjnRepliesTitle,
+            l10n.tjnRepliesHint,
+            state.replies.isEmpty
+                ? ProgrammeEmptyLine(l10n.tjnNoReply)
+                : RepliesPanel(
+                    replies: state.replies,
+                    cubit: widget.cubit,
+                    online: widget.online,
+                  ),
+            searchable: false,
+          ),
+        },
       },
     );
   }
@@ -120,21 +154,65 @@ class _TeacherJournalsViewState extends State<TeacherJournalsView> {
           children: [
             TeacherJournalsTable(
               teachers: teachers,
-              onOpen: (i) => _preview(teachers, i),
+              onPreview: (i) => _preview(teachers, i),
+              onOpen: _open,
             ),
             const JournalDayLegend(),
           ],
         );
 
-  Widget _toRemind(AppLocalizations l10n, List<TeacherJournal> teachers) =>
-      teachers.isEmpty
-      ? _none(l10n.tjnNoneToRemind)
-      : TeacherRows(
+  /// Tous d'un coup ; un seul se relance sur sa ligne.
+  Widget? _remindAll(AppLocalizations l10n, List<TeacherJournal> teachers) {
+    final waiting = [
+      for (final t in teachers)
+        if (!t.remindedToday) t,
+    ];
+    return waiting.length < 2
+        ? null
+        : KubaButton(
+            label: l10n.tjnRemindAll(waiting.length),
+            icon: Icons.notifications_none_rounded,
+            tone: KubaButtonTone.secondary,
+            squared: true,
+            onPressed: widget.online ? () => _remind(waiting) : null,
+          );
+  }
+
+  Widget _toRemind(AppLocalizations l10n, List<TeacherJournal> teachers) {
+    if (teachers.isEmpty) return _none(l10n.tjnNoneToRemind);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
+      children: [
+        TeacherRows(
           count: teachers.length,
           onOpen: (i) => _preview(teachers, i),
           lead: (context, i) => TeacherLead(teachers[i]),
-          detail: (context, i) => MissingSessions(teachers[i].missing),
-        );
+          detail: (context, i) => MissingSessions(
+            teachers[i].missing,
+            onOpen: (session) => _open(teachers[i], session.date),
+          ),
+          action: (context, i) => teachers[i].remindedToday
+              ? EteeloTonePill(
+                  icon: Icons.check_rounded,
+                  label: l10n.tjnRemindedToday,
+                  ink: AppColors.warningInk,
+                  soft: AppColors.crsTodoSoft,
+                )
+              : KubaButton(
+                  label: l10n.tjnRemind,
+                  icon: Icons.notifications_none_rounded,
+                  tone: KubaButtonTone.secondary,
+                  squared: true,
+                  dense: true,
+                  onPressed: widget.online
+                      ? () => _remind([teachers[i]])
+                      : null,
+                ),
+        ),
+      ],
+    );
+  }
 
   Widget _toSign(
     AppLocalizations l10n,
@@ -144,8 +222,15 @@ class _TeacherJournalsViewState extends State<TeacherJournalsView> {
     final teachers = [for (final (teacher, _) in days) teacher];
     return TeacherRows(
       count: days.length,
-      // Un enseignant a parfois plusieurs journées : on n'en feuillette qu'un.
-      onOpen: (i) => _preview([teachers[i]], 0),
+      onOpen: (i) => _open(teachers[i], days[i].$2.date),
+      action: (context, i) => KubaButton(
+        label: l10n.tjnReadAndSign,
+        icon: Icons.visibility_outlined,
+        tone: KubaButtonTone.secondary,
+        squared: true,
+        dense: true,
+        onPressed: () => _open(teachers[i], days[i].$2.date),
+      ),
       lead: (context, i) => TeacherLead(teachers[i]),
       detail: (context, i) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,8 +263,11 @@ class _TeacherJournalsViewState extends State<TeacherJournalsView> {
     IconData icon,
     String title,
     String hint,
-    Widget child,
-  ) => ResultsPanel(
+    Widget child, {
+    bool searchable = true,
+    Widget? action,
+  }) => ResultsPanel(
+    action: action,
     icon: icon,
     tone: AppColors.bleuArdoise,
     toneSoft: AppColors.bleuArdoiseSoft,
@@ -189,20 +277,21 @@ class _TeacherJournalsViewState extends State<TeacherJournalsView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.md,
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppDimensions.tjnSearch,
-            ),
-            child: EteeloSearchField(
-              controller: _search,
-              hint: l10n.tjnSearch,
-              clearLabel: l10n.tjnSearchClear,
-              onChanged: widget.cubit.search,
+        if (searchable)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.tjnSearch,
+              ),
+              child: EteeloSearchField(
+                controller: _search,
+                hint: l10n.tjnSearch,
+                clearLabel: l10n.tjnSearchClear,
+                onChanged: widget.cubit.search,
+              ),
             ),
           ),
-        ),
         child,
       ],
     ),
