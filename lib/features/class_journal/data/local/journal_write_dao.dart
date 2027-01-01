@@ -38,6 +38,7 @@ class JournalWriteDao {
     final columns = {
       ...JournalRowMapper.fieldColumns(
         chapitreId: entry.chapitreId,
+        lesson: entry.lesson,
         fields: entry.fields,
       ),
       'client_updated_at': entry.clientUpdatedAt?.toUtc().toIso8601String(),

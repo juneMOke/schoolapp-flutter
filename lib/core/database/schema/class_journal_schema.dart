@@ -8,6 +8,8 @@ import 'package:school_app_flutter/core/database/table_schema.dart';
 /// - `date_seance` : jour civil `AAAA-MM-JJ`, jamais un instant.
 /// - `time_slot_id` : créneau du module emploi du temps, sans clé étrangère.
 /// - `chapitre_id` nul : séance hors programme.
+/// - `lecon_id` : la leçon du programme vue à cette séance (v221), et
+///   `lecon_terminee` si elle s'y achève — seul le journal fait une leçon.
 /// - Une ligne ne se supprime pas : vider une séance écrit ses sept champs
 ///   vides. Elle part avec son cours (éviction, cours retiré).
 const TableSchema journalSeanceTable = TableSchema(
@@ -19,6 +21,8 @@ const TableSchema journalSeanceTable = TableSchema(
       date_seance TEXT NOT NULL,
       time_slot_id TEXT NOT NULL,
       chapitre_id TEXT,
+      lecon_id TEXT,
+      lecon_terminee INTEGER NOT NULL DEFAULT 0,
       cb TEXT NOT NULL DEFAULT '',
       objectif TEXT NOT NULL DEFAULT '',
       contenu TEXT NOT NULL DEFAULT '',

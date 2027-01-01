@@ -76,6 +76,7 @@ import 'package:school_app_flutter/features/configuration/domain/repositories/pr
 import 'package:school_app_flutter/core/di/offline_modules/class_presence_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/attendance_justification_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_journal_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/teacher_courses_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/fin_fees_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/first_enrollment_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/finance_cashier_di.dart';
@@ -393,6 +394,7 @@ void registerOfflineModules(GetIt getIt) {
   registerCourseProgramme(getIt); // Programme de cours — après academics
   registerSchoolProgrammes(getIt); // Orga pédagogique ▸ Programmes
   registerClassJournal(getIt); // Journal de classe — après le programme
+  registerTeacherCourses(getIt); // Mes cours v2 — après le journal
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
   registerStudentPhoto(getIt); // Photo de l'élève — après l'inscription
   registerEnrollmentSuspension(getIt); // Désactivation — après les classes

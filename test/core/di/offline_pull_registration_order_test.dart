@@ -59,6 +59,7 @@ import 'package:school_app_flutter/features/attendances/data/remote/offline/atte
 import 'package:school_app_flutter/features/attendances/data/remote/offline/justification/attendance_justification_pull_handler.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/sync/enrollment_suspension_puller.dart';
 import 'package:school_app_flutter/features/student_photo/data/sync/student_photo_puller.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_pull_handlers.dart';
 
 /// `PullCoordinator` qui **retient l'ordre d'enregistrement**.
 ///
@@ -287,11 +288,11 @@ void main() {
   group('le registre lui-même', () {
     // Le compte fige la surface : un flux ajouté sans arête déclarée fait
     // rougir ici, ce qui force à trancher sa place plutôt qu'à la subir.
-    test('cinquante-sept handlers, aucune ressource enregistrée deux fois', () {
-      expect(coordinator.registered, hasLength(57));
+    test('soixante et un handlers, aucune ressource enregistrée deux fois', () {
+      expect(coordinator.registered, hasLength(61));
       expect(
         order().toSet(),
-        hasLength(57),
+        hasLength(61),
         reason: 'Doublon de ressource : ${order()}',
       );
     });
@@ -325,7 +326,7 @@ void main() {
     // assertion, le test ci-dessus passerait aussi si le drapeau avait disparu
     // du contrat et rendait `false` partout.
     test(
-      'les cinquante-cinq autres flux déclarent tous une exigence de lecture',
+      'les cinquante-neuf autres flux déclarent tous une exigence de lecture',
       () {
         final sansExigence = coordinator.registered
             .where((h) => !h.isBaseline && h.requiredPermissions.isEmpty)
@@ -337,7 +338,7 @@ void main() {
         expect(sansExigence, isEmpty);
         expect(
           coordinator.registered.where((h) => !h.isBaseline),
-          hasLength(55),
+          hasLength(59),
         );
       },
     );
@@ -366,7 +367,7 @@ void main() {
   // handlers, tous les tests ci-dessus deviendraient verts par vacuité pour les
   // arêtes qu'ils ne trouveraient plus. On vérifie donc que les
   // ressources attendues sont là, nommément.
-  test('les cinquante-sept ressources attendues sont toutes enregistrées', () {
+  test('les soixante et une ressources attendues sont toutes enregistrées', () {
     expect(order().toSet(), {
       kTombstonesResource,
       kStudentDocumentsResource,
@@ -395,6 +396,10 @@ void main() {
       kAcademicsNotesResourcePrefix,
       kAcademicsChapitresResourcePrefix,
       kAcademicsJournalResourcePrefix,
+      kTeacherProgrammesResource,
+      kPreparationsResource,
+      kLeconVersionsResource,
+      kLeconSuivisResourcePrefix,
       kEditiqueDocumentsResource,
       kBoutiqueSalesResource,
       kBoutiqueStockLevelsResource,

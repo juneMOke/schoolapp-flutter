@@ -1321,7 +1321,11 @@ class AppConstants {
   // v220 (2026-12-31) : programme de cours — les chapitres rédigés et les
   // ressources que le serveur refusait (casse des types) repartent, avec les
   // séances du journal refusées à cause d'eux. Palier d'école.
-  static const int offlineDbSchemaVersion = 220;
+  //
+  // v221 (2027-01-01) : Cours v2, vague 2 — programmes par matière, leçons,
+  // suivi, préparations et versions ; le journal porte sa leçon et se re-tire.
+  // Palier d'école.
+  static const int offlineDbSchemaVersion = 221;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2176,6 +2180,24 @@ class AppConstants {
   /// 200 avec la fiche retenue et son verdict, 410 si supprimé entre-temps.
   static const String syncAcademicsChapitresEndpoint =
       '/api/v1/sync/academics/chapitres';
+
+  /// Les programmes de l'enseignant, entiers, sous ETag (Cours v2).
+  static const String syncTeacherProgrammesEndpoint =
+      '/api/v1/sync/academics/programmes';
+
+  /// Ses préparations, puis le contenu de ses leçons (un seul curseur chacun).
+  static const String syncPreparationsEndpoint =
+      '/api/v1/sync/academics/preparations';
+  static const String syncLeconVersionsEndpoint =
+      '/api/v1/sync/academics/lecon-versions';
+
+  /// Les leçons non traitées et leur réponse, cours par cours.
+  static const String syncLeconSuivisEndpoint =
+      '/api/v1/sync/academics/lecon-suivis';
+
+  /// **POST** = un chapitre ajouté par l'enseignant, entier.
+  static const String syncProgrammeChapitresEndpoint =
+      '/api/v1/sync/academics/programme-chapitres';
 
   /// **DELETE** = supprimer un chapitre (204, rejouable).
   static const String syncAcademicsChapitreEndpoint =

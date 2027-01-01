@@ -250,6 +250,7 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
       'DELETE FROM chapitre_ressource WHERE cours_id = ?',
       'DELETE FROM chapitre WHERE cours_id = ?',
       'DELETE FROM journal_seance WHERE cours_id = ?',
+      'DELETE FROM lecon_suivi WHERE cours_id = ?',
       'DELETE FROM ref_cote_cours WHERE cours_id = ?',
     ],
     // Sans cette purge, un cours réaffecté PUIS rendu reprendrait un curseur
@@ -261,6 +262,7 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
       'academics_cotes',
       'academics_chapitres',
       'academics_journal',
+      'academics_lecon_suivis',
     ],
   ),
   // Les cotes saisies, en lecture seule ici. `cote_saisie`, la file de l'écran

@@ -20,6 +20,9 @@ class JournalEntryPayload {
         'date': DateOnlyJsonHelper.toJson(e.date),
         'timeSlotId': e.timeSlotId,
         'chapitreId': e.chapitreId,
+        // Toujours dits : leur absence voudrait dire « inchangé ».
+        'leconId': e.lesson?.id,
+        'leconTerminee': e.lesson?.done ?? false,
         'cb': e.fields.cb,
         'objectif': e.fields.objectif,
         'contenu': e.fields.contenu,
@@ -36,10 +39,16 @@ class JournalEntryPayload {
   /// ligne locale.
   String? get clientUpdatedAt => _string(entry['clientUpdatedAt']);
 
-  /// La même entrée, sans chapitre : celui qu'elle citait a quitté la
+  /// La même entrée, sans chapitre ni leçon : celui qu'elle citait a quitté la
   /// tablette, le serveur le détacherait de toute façon.
-  JournalEntryPayload detached() =>
-      JournalEntryPayload._(entryId, coursId, {...entry, 'chapitreId': null});
+  JournalEntryPayload detached() => JournalEntryPayload._(entryId, coursId, {
+    ...entry,
+    'chapitreId': null,
+    if (entry.containsKey('leconId')) ...{
+      'leconId': null,
+      'leconTerminee': false,
+    },
+  });
 
   Map<String, Object?> toJson() => {
     'entryId': entryId,

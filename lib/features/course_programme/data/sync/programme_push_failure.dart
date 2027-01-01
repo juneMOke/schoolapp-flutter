@@ -5,6 +5,9 @@ import 'package:school_app_flutter/features/academics/data/datasources/offline/e
     show kChapitreNotYetSyncedCode;
 import 'package:school_app_flutter/features/academics/data/repositories/offline/cours_keyset_cycle.dart';
 
+/// La leçon citée n'est pas encore arrivée au serveur (Cours v2).
+const String kLeconNotYetSyncedCode = 'LECON_NOT_YET_SYNCED';
+
 /// Lecture d'un échec de remontée du programme, partagée par ses handlers.
 ///
 /// Le transport, les 5xx et 401/408/429 se rejouent ; un 409 sans code aussi
@@ -51,6 +54,9 @@ class ProgrammePushFailure {
 
   bool get awaitsChapitre =>
       status == 409 && detailCode == kChapitreNotYetSyncedCode;
+
+  /// Une séance citant une leçon que le serveur ne connaît pas encore.
+  bool get awaitsLecon => status == 409 && detailCode == kLeconNotYetSyncedCode;
 
   /// L'objet a été supprimé côté serveur.
   ///

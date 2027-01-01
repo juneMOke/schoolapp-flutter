@@ -105,6 +105,30 @@ Future<void> _resendRefusedProgramme(DatabaseExecutor db) async {
   }
 }
 
+/// v221 — les programmes par matière de l'enseignant, et la leçon d'une
+/// séance. Une version antérieure a pu recevoir une séance sans lire sa
+/// leçon : le journal oublie ses curseurs et se re-tire en entier. Une saisie
+/// en attente n'est pas touchée, la descente ne la remplace que par plus
+/// récente qu'elle.
+Future<void> _teacherProgrammes(DatabaseExecutor db) async {
+  await _createTables(db, teacherProgrammeTables);
+  await _addColumnIfTable(db, 'journal_seance', 'lecon_id');
+  await _addColumnIfTable(
+    db,
+    'journal_seance',
+    'lecon_terminee',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isEmpty) return;
+  await db.execute(
+    'UPDATE sync_meta SET cursor = NULL '
+    "WHERE resource LIKE 'academics\\_journal%' ESCAPE '\\'",
+  );
+}
+
 Map<String, dynamic>? _jsonObject(Object? raw) {
   if (raw is! String) return null;
   try {

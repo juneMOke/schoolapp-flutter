@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/academic_year/domain/entities/academ
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/class_journal/domain/repositories/journal_repository.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_calendar.dart';
@@ -69,6 +70,7 @@ class MemoryJournal extends Fake implements JournalRepository {
     JournalSeanceKey key, {
     required JournalFields fields,
     String? chapitreId,
+    JournalLesson? lesson,
   }) async {
     if (refusal case final failure?) return Left(failure);
     final entry = JournalEntry(
@@ -77,6 +79,7 @@ class MemoryJournal extends Fake implements JournalRepository {
       date: key.date,
       timeSlotId: key.timeSlotId,
       chapitreId: chapitreId,
+      lesson: lesson,
       fields: fields,
       syncState: RecordSyncState.pending,
       clientUpdatedAt: DateTime.utc(2026, 10, 14, 10, 0, saved.length),

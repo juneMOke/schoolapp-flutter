@@ -2,6 +2,7 @@ import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 
 /// La table locale du journal et la forme de ses lignes.
 abstract final class JournalTables {
@@ -10,12 +11,15 @@ abstract final class JournalTables {
 
 /// Lignes `journal_seance` ↔ entités.
 abstract final class JournalRowMapper {
-  /// Les colonnes de la saisie : chapitre et sept champs.
+  /// Les colonnes de la saisie : chapitre, leçon et sept champs.
   static Map<String, Object?> fieldColumns({
     required String? chapitreId,
+    required JournalLesson? lesson,
     required JournalFields fields,
   }) => {
     'chapitre_id': chapitreId,
+    'lecon_id': lesson?.id,
+    'lecon_terminee': (lesson?.done ?? false) ? 1 : 0,
     'cb': fields.cb,
     'objectif': fields.objectif,
     'contenu': fields.contenu,
@@ -31,6 +35,10 @@ abstract final class JournalRowMapper {
     date: DateOnlyJsonHelper.fromJson(row['date_seance'] as String),
     timeSlotId: row['time_slot_id'] as String,
     chapitreId: row['chapitre_id'] as String?,
+    lesson: switch (row['lecon_id']) {
+      final String id => JournalLesson(id, done: row['lecon_terminee'] == 1),
+      _ => null,
+    },
     fields: JournalFields(
       cb: _text(row['cb']),
       objectif: _text(row['objectif']),

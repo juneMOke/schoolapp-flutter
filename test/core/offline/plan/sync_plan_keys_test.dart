@@ -85,6 +85,10 @@ const List<String> _kDeclaredPlanKeys = [
   SyncPlanKeys.academicsCotes,
   SyncPlanKeys.academicsChapitres,
   SyncPlanKeys.academicsJournal,
+  SyncPlanKeys.academicsProgrammes,
+  SyncPlanKeys.academicsPreparations,
+  SyncPlanKeys.academicsLeconVersions,
+  SyncPlanKeys.academicsLeconSuivis,
   SyncPlanKeys.editiqueDocuments,
   SyncPlanKeys.expenseExpenses,
   SyncPlanKeys.hrStaffMembers,
@@ -139,6 +143,10 @@ const Set<String> _kSuffixedCursorResources = {
   'academics_cotes',
   'academics_chapitres',
   'academics_journal',
+  'academics_programmes',
+  'academics_preparations',
+  'academics_lecon_versions',
+  'academics_lecon_suivis',
   'academics_grades_referential',
   'schedule_sessions',
   'editique_documents',
@@ -305,7 +313,7 @@ void main() {
 
   // ── Le compte : vingt et une clés, vingt-deux ressources ──────────────────
 
-  test('cinquante-six clés de plan pour cinquante-sept ressources de handler', () {
+  test('soixante clés de plan pour soixante et une ressources de handler', () {
     // Vingt et une depuis le registre des disparitions (V121), second flux de
     // socle : sans lui, une base locale garde indéfiniment ce que le serveur a
     // retiré. Vingt-deux avec le registre des dépenses (`expense.expenses`).
@@ -325,14 +333,15 @@ void main() {
     // cinquante-trois avec les remboursements à faire (Finances v2),
     // cinquante-quatre avec le stock de la boutique (Boutique v2),
     // cinquante-cinq avec les pièces jointes des justifications (RH · Présences v2),
-    // cinquante-six avec l'historique des répartitions (Classes v2).
-    expect(kSyncPlanAliases.length, 56);
-    expect(registeredResources.length, 57);
+    // cinquante-six avec l'historique des répartitions (Classes v2),
+    // soixante avec les programmes de l'enseignant (Cours v2).
+    expect(kSyncPlanAliases.length, 60);
+    expect(registeredResources.length, 61);
 
     final aliased = [
       for (final resources in kSyncPlanAliases.values) ...resources,
     ];
-    expect(aliased.length, 57);
+    expect(aliased.length, 61);
     // Vingt et une ressources aliasées ET autant de handlers : les deux
     // ensembles coïncident donc exactement (F-I1a + F-I1b + ce compte).
     expect(aliased.toSet(), registeredResources.toSet());
@@ -350,12 +359,12 @@ void main() {
   });
 
   test(
-    'les cinquante-six constantes déclarées sont exactement les clés de la table',
+    'les soixante constantes déclarées sont exactement les clés de la table',
     () {
-      expect(_kDeclaredPlanKeys.length, 56);
+      expect(_kDeclaredPlanKeys.length, 60);
       expect(
         _kDeclaredPlanKeys.toSet().length,
-        56,
+        60,
         reason: 'deux constantes de SyncPlanKeys portent la même chaîne',
       );
       expect(_kDeclaredPlanKeys.toSet(), kSyncPlanAliases.keys.toSet());

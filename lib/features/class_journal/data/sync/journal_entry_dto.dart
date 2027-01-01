@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/helpers/json_fields.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 
 /// Une entrée du journal telle qu'elle descend (flux, ou entrée retenue
 /// rendue par un envoi).
@@ -14,6 +15,7 @@ class JournalEntryDto {
   final String date;
   final String timeSlotId;
   final String? chapitreId;
+  final JournalLesson? lesson;
   final JournalFields fields;
   final String? clientUpdatedAt;
   final String? serverUpdatedAt;
@@ -25,6 +27,7 @@ class JournalEntryDto {
     required this.timeSlotId,
     required this.fields,
     this.chapitreId,
+    this.lesson,
     this.clientUpdatedAt,
     this.serverUpdatedAt,
   });
@@ -50,6 +53,13 @@ class JournalEntryDto {
       date: date,
       timeSlotId: timeSlotId,
       chapitreId: raw.text('chapitreId'),
+      lesson: switch (raw.text('leconId')) {
+        final id? => JournalLesson(
+          id,
+          done: raw.flag('leconTerminee') ?? false,
+        ),
+        null => null,
+      },
       fields: JournalFields(
         cb: field('cb'),
         objectif: field('objectif'),
@@ -72,6 +82,7 @@ class JournalEntryDto {
     date: DateOnlyJsonHelper.fromJson(date),
     timeSlotId: timeSlotId,
     chapitreId: chapitreId,
+    lesson: lesson,
     fields: fields,
     clientUpdatedAt: switch (clientUpdatedAt) {
       final String iso => DateTime.tryParse(iso),
