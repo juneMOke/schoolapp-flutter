@@ -113,7 +113,7 @@ Map<String, dynamic> cePage({int students = 18}) => {
       ],
     ),
     _course('c2', 'Français', average: 64, delta: 1, flagged: 1),
-    _course('c3', "Éducation civique et morale", graded: 0),
+    _course('c3', 'Éducation civique et morale', graded: 0),
     _course('c4', 'Latin', average: 71, stopped: '2027-01-05T08:00:00Z'),
   ],
   'eleves': [
@@ -205,68 +205,71 @@ Map<String, dynamic> ceCoursePage() => {
   ],
 };
 
-Map<String, dynamic> ceSheetPage({bool graded = true}) => {
-  ..._line(
-    graded ? 'e2' : 'e9',
-    'DEVOIR',
-    graded ? 'Devoir 1' : 'Devoir 2',
-    graded ? '2027-01-08' : '2027-01-14',
-  ),
-  'version': 4,
-  'coursId': 'c1',
-  'branche': 'Algèbre',
-  'classe': _room(6),
-  'enseignant': {'id': 't1', 'nom': 'Ilunga Mpiana', 'sexe': 'M'},
-  'dureeMinutes': 30,
-  'periode': 'Période 2',
-  'chapitres': [
-    {'id': 'h1', 'titre': 'Équations'},
-  ],
-  'programme': ['Équations du premier degré'],
-  'consignes': 'Calculatrice interdite.',
-  'questions': [
-    if (graded)
-      {
-        'id': 'q1',
-        'ordre': 1,
-        'enonce': 'Résoudre 2x + 3 = 7.',
-        'points': 5,
-        'reponseAttendue': 'x = 2',
+Map<String, dynamic> ceSheetPage({bool graded = true, bool published = true}) =>
+    {
+      ..._line(
+          graded ? 'e2' : 'e9',
+          'DEVOIR',
+          graded ? 'Devoir 1' : 'Devoir 2',
+          graded ? '2027-01-08' : '2027-01-14',
+        )
+        ..remove('notes')
+        ..remove('notesPubliees'),
+      'version': 4,
+      'coursId': 'c1',
+      'branche': 'Algèbre',
+      'classe': _room(6),
+      'enseignant': {'id': 't1', 'nom': 'Ilunga Mpiana', 'sexe': 'M'},
+      'dureeMinutes': 30,
+      'periode': 'Période 2',
+      'chapitres': [
+        {'id': 'h1', 'titre': 'Équations'},
+      ],
+      'programme': ['Équations du premier degré'],
+      'consignes': 'Calculatrice interdite.',
+      'questions': [
+        if (graded)
+          {
+            'id': 'q1',
+            'ordre': 1,
+            'enonce': 'Résoudre 2x + 3 = 7.',
+            'points': 5,
+            'reponseAttendue': 'x = 2',
+          },
+      ],
+      'publication': {
+        'sujet': null,
+        'corrige': null,
+        'notes': graded && published ? '2027-01-09T09:00:00Z' : null,
       },
-  ],
-  'publication': {
-    'sujet': null,
-    'corrige': null,
-    'notes': graded ? '2027-01-09T09:00:00Z' : null,
-  },
-  'resultats': graded
-      ? {
-          'notes': 5,
-          'moyenne': 48.0,
-          'min': 22.0,
-          'max': 100.0,
-          'sous50': 3,
-          'de50a69': 1,
-          'des70': 1,
-          'tranches': [0, 0, 1, 1, 1, 1, 0, 0, 0, 1],
-        }
-      : null,
-  'comparaison': graded ? {'id': 'e1', 'titre': 'Interrogation 2'} : null,
-  'eleves': [
-    for (final (i, name) in _names.indexed)
-      {
-        'id': 's${i + 1}',
-        'nom': name,
-        'sexe': 'M',
-        'points': graded && i < 5 ? 4.4 + i * 3.9 : null,
-        'pourcentage': graded && i < 5 ? 22 + i * 19.5 : null,
-        'statut': graded ? (i < 5 ? 'NOTEE' : 'ABSENT_JUSTIFIE') : null,
-        'ecart': graded && i < 5 ? i * 4.0 - 8 : null,
-      },
-  ],
-  'precedente': graded ? 'e1' : 'e2',
-  'suivante': graded ? 'e9' : null,
-};
+      'resultats': graded
+          ? {
+              'notes': 5,
+              'moyenne': 48.0,
+              'min': 22.0,
+              'max': 100.0,
+              'sous50': 3,
+              'de50a69': 1,
+              'des70': 1,
+              'tranches': [0, 0, 1, 1, 1, 1, 0, 0, 0, 1],
+            }
+          : null,
+      'comparaison': graded ? {'id': 'e1', 'titre': 'Interrogation 2'} : null,
+      'eleves': [
+        for (final (i, name) in _names.indexed)
+          {
+            'id': 's${i + 1}',
+            'nom': name,
+            'sexe': 'M',
+            'points': graded && i < 5 ? 4.4 + i * 3.9 : null,
+            'pourcentage': graded && i < 5 ? 22 + i * 19.5 : null,
+            'statut': graded ? (i < 5 ? 'NOTEE' : 'ABSENT_JUSTIFIE') : null,
+            'ecart': graded && i < 5 ? i * 4.0 - 8 : null,
+          },
+      ],
+      'precedente': graded ? 'e1' : 'e2',
+      'suivante': graded ? 'e9' : null,
+    };
 
 /// La page sur un serveur simulé, le 12 janvier 2027.
 class CeBench {

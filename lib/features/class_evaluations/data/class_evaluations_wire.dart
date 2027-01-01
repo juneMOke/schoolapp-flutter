@@ -189,6 +189,7 @@ abstract final class ClassEvaluationsWire {
     final date = DateTime.tryParse(json.day('date') ?? '');
     if (id == null || date == null) return null;
     final publication = json['publication'];
+    final results = json['resultats'];
     return EvaluationLine(
       id: id,
       type: TypeEvaluationX.fromApiValue(json.text('type')),
@@ -196,7 +197,11 @@ abstract final class ClassEvaluationsWire {
       date: date,
       maxPoints: json.decimal('maxPoints'),
       weight: json.integer('poids') ?? 1,
-      marks: json.integer('notes') ?? 0,
+      // Une évaluation ouverte les compte dans ses résultats.
+      marks:
+          json.integer('notes') ??
+          (results is Map ? results.integer('notes') : null) ??
+          0,
       average: json.decimal('moyenne'),
       draft: json.flag('brouillon') ?? false,
       marksPublished:

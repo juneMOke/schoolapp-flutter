@@ -11,8 +11,6 @@ import 'package:school_app_flutter/features/academics/domain/entities/notation/t
 import 'package:school_app_flutter/features/class_evaluations/data/class_evaluations_repository_impl.dart';
 import 'package:school_app_flutter/features/class_evaluations/data/class_evaluations_wire.dart';
 import 'package:school_app_flutter/features/class_evaluations/domain/entities/class_evaluations.dart';
-import 'package:school_app_flutter/features/class_evaluations/domain/entities/course_evaluations.dart';
-import 'package:school_app_flutter/features/class_evaluations/domain/entities/evaluation_sheet.dart';
 import 'package:school_app_flutter/features/class_evaluations/domain/repositories/class_evaluations_repository.dart';
 import 'package:school_app_flutter/features/class_evaluations/presentation/cubit/class_evaluations_cubit.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';

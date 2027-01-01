@@ -1,8 +1,9 @@
-import 'package:dartz/dartz.dart' show Left;
+import 'package:dartz/dartz.dart' show Left, Right;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/class_evaluations/data/class_evaluations_wire.dart';
 import 'package:school_app_flutter/features/class_evaluations/presentation/cubit/class_evaluations_cubit.dart';
 import 'package:school_app_flutter/features/class_evaluations/presentation/widgets/course/trend_chart.dart';
 
@@ -78,6 +79,20 @@ void main() {
     expect(find.text('Absence justifiée'), findsOneWidget);
     await bench.tap(tester, find.text('Moins de 50\u00a0% (2)'));
     expect(find.text('Nsimba Lukoki Esther'), findsNothing);
+    await bench.close(tester);
+  });
+
+  testWidgets('des notes saisies ne sont plus attendues', (tester) async {
+    bench.serve();
+    when(() => bench.repository.evaluation('e2')).thenAnswer(
+      (_) async =>
+          Right(ClassEvaluationsWire.evaluation(ceSheetPage(published: false))),
+    );
+    await bench.show(tester);
+    bench.cubit.openEvaluation('e2', courseId: 'c1');
+    await tester.pumpAndSettle();
+    expect(find.text('Notes non publiées'), findsOneWidget);
+    expect(find.text('Notes attendues'), findsNothing);
     await bench.close(tester);
   });
 
