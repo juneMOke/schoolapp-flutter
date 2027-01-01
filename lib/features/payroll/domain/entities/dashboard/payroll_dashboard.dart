@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_circuit.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_advance.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_arrears.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_currency.dart';
@@ -7,6 +8,7 @@ import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/pa
 
 export 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_advance.dart';
 export 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_arrears.dart';
+export 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_circuit.dart';
 export 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_currency.dart';
 export 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_filter.dart';
 export 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard_forecast.dart';
@@ -43,6 +45,14 @@ class PayrollDashboard extends Equatable {
   final List<PayrollDashboardAdvance> advances;
   final List<PayrollDashboardArrears> arrears;
 
+  /// `null` : le serveur est plus ancien que la Paie v2.
+  final PayrollDashboardCircuit? circuit;
+  final List<PayrollDashboardPayments> payments;
+  final List<PayrollDashboardOverDeducted> overDeducted;
+
+  /// La dernière réponse gardée sur la tablette, montrée sans réseau.
+  final bool fromCache;
+
   const PayrollDashboard({
     required this.month,
     required this.status,
@@ -54,7 +64,29 @@ class PayrollDashboard extends Equatable {
     this.months = const [],
     this.advances = const [],
     this.arrears = const [],
+    this.circuit,
+    this.payments = const [],
+    this.overDeducted = const [],
+    this.fromCache = false,
   });
+
+  /// La même réponse, relue sur la tablette.
+  PayrollDashboard cached() => PayrollDashboard(
+    month: month,
+    status: status,
+    situationAt: situationAt,
+    validatedAt: validatedAt,
+    provisional: provisional,
+    tracked: tracked,
+    currencies: currencies,
+    months: months,
+    advances: advances,
+    arrears: arrears,
+    circuit: circuit,
+    payments: payments,
+    overDeducted: overDeducted,
+    fromCache: true,
+  );
 
   bool get isValidated => status == PayrollMonthStatus.validated;
 
@@ -64,7 +96,7 @@ class PayrollDashboard extends Equatable {
   bool get isEmpty =>
       status == PayrollMonthStatus.none &&
       currencies.every((section) => section.forecast.grossInCents == 0) &&
-      arrears.every((agent) => agent.dues.isEmpty) &&
+      arrears.every((agent) => agent.isEmpty) &&
       advances.isEmpty;
 
   /// La section d'une devise, ou la première.
@@ -87,5 +119,9 @@ class PayrollDashboard extends Equatable {
     months,
     advances,
     arrears,
+    circuit,
+    payments,
+    overDeducted,
+    fromCache,
   ];
 }

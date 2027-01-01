@@ -77,6 +77,9 @@ void main() {
     pin('réglages, catalogue des retenues', kPayrollManageAccess, {
       'hr.pay.manage',
     });
+    pin('déclarations et preuves de la paie', kPayrollDeclareAccess, {
+      'hr.pay.declare',
+    });
     pin('gestes de direction de la paie', kPayrollDirectionGesturePushAccess, {
       'hr.pay.write',
       'hr.pay.manage',

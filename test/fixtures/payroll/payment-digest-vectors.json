@@ -1,0 +1,49 @@
+{
+  "description": "Contrat §3.6 : SHA-256 hexadécimal de la forme canonique, en UTF-8.",
+  "cases": [
+    {
+      "name": "salaires, lignes envoyées dans le désordre",
+      "currency": "USD",
+      "items": [
+        {
+          "staffMemberId": "b0000000-0000-4000-8000-000000000001",
+          "source": "PAYROLL",
+          "key": "2026-09",
+          "dueInCents": 24800,
+          "amountInCents": 14800
+        },
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "source": "PAYROLL",
+          "key": "2026-09",
+          "dueInCents": 49550,
+          "amountInCents": 29700
+        }
+      ],
+      "canonical": "a0000000-0000-4000-8000-000000000001|USD|PAYROLL|2026-09|49550|29700\nb0000000-0000-4000-8000-000000000001|USD|PAYROLL|2026-09|24800|14800",
+      "expected": "38be6a73c4f92930a102f2f924ef15a3d0a29a8a350feb22a323af1b9c677f87"
+    },
+    {
+      "name": "arriérés, deux origines pour un agent",
+      "currency": "USD",
+      "items": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "source": "PAYROLL",
+          "key": "2026-07",
+          "dueInCents": 29730,
+          "amountInCents": 29730
+        },
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "source": "MANUAL",
+          "key": "c0000000-0000-4000-8000-0000000000aa",
+          "dueInCents": 12000,
+          "amountInCents": 5000
+        }
+      ],
+      "canonical": "a0000000-0000-4000-8000-000000000001|USD|MANUAL|c0000000-0000-4000-8000-0000000000aa|12000|5000\na0000000-0000-4000-8000-000000000001|USD|PAYROLL|2026-07|29730|29730",
+      "expected": "3f15ba3105ce420092671fc45866699f247e7f110df8b31febf96649cf0382af"
+    }
+  ]
+}

@@ -50,6 +50,9 @@ class CashPendingProbeSql implements CashPendingProbe {
       _cashDeclarationCancellations,
       _cashPayroll,
       _cashPayrollCancellations,
+      _cashManualArrears,
+      _cashManualArrearCancellations,
+      _cashPayrollDeclarationCancellations,
       _cashAdvances,
       _cashAdvanceCancellations,
     ]) {
@@ -171,13 +174,14 @@ class CashPendingProbeSql implements CashPendingProbe {
 
   /// (e) Versements de salaire en espèces encore à envoyer. Leur agrégat est
   /// la ligne de paie (`payroll-line:…`), pas le versement : on joint par
-  /// l'identifiant d'entrée.
+  /// l'identifiant d'entrée — la sienne, ou celle du paiement ou de la
+  /// déclaration qui le porte avec d'autres (Paie v2).
   static String get _cashPayroll =>
       '''
       SELECT COUNT(*) AS c
       FROM payroll_disbursements d
       WHERE d.mode = 'CASH' AND d.currency = ?
-        AND ${_entryPending("'${PayrollOutbox.disbursement}:' || d.id")}
+        AND ${_entryPending("COALESCE(d.push_entry_id, '${PayrollOutbox.disbursement}:' || d.id)")}
       ''';
 
   /// (f) Annulations de versements de salaire en espèces : l'argent revient
@@ -189,6 +193,45 @@ class CashPendingProbeSql implements CashPendingProbe {
       WHERE d.mode = 'CASH' AND d.currency = ?
         AND d.cancellation_id IS NOT NULL
         AND ${_entryPending("'${PayrollOutbox.disbursementCancellation}:' || d.cancellation_id")}
+      ''';
+
+  /// (f') Versements en espèces d'arriérés créés à la main encore à envoyer,
+  /// et leurs annulations : une table à part, la même caisse.
+  static String get _cashManualArrears =>
+      '''
+      SELECT COUNT(*) AS c
+      FROM payroll_manual_arrear_disbursements d
+      WHERE d.mode = 'CASH' AND d.currency = ?
+        AND ${_entryPending('d.push_entry_id')}
+      ''';
+
+  static String get _cashManualArrearCancellations =>
+      '''
+      SELECT COUNT(*) AS c
+      FROM payroll_manual_arrear_disbursements d
+      WHERE d.mode = 'CASH' AND d.currency = ?
+        AND d.cancellation_id IS NOT NULL
+        AND ${_entryPending("'${PayrollOutbox.manualDisbursementCancellation}:' || d.cancellation_id")}
+      ''';
+
+  /// (f'') Annulations de déclarations de paie encore à envoyer : le serveur
+  /// annulera tous leurs versements, l'argent revient au tiroir.
+  static String get _cashPayrollDeclarationCancellations =>
+      '''
+      SELECT COUNT(*) AS c
+      FROM payroll_payment_gestures g
+      JOIN payroll_payments p ON p.id = g.owner_id
+      WHERE g.kind = 'CANCEL_DECLARATION' AND g.owner_kind = 'PAYMENT'
+        AND p.currency = ?1
+        AND ${_entryPending("'${PayrollOutbox.paymentGesture}:' || g.id")}
+        AND (
+          EXISTS (SELECT 1 FROM payroll_disbursements d
+            WHERE d.payment_id = p.id AND d.mode = 'CASH'
+              AND d.cancelled_at IS NULL)
+          OR EXISTS (SELECT 1 FROM payroll_manual_arrear_disbursements d
+            WHERE d.payment_id = p.id AND d.mode = 'CASH'
+              AND d.cancelled_at IS NULL)
+        )
       ''';
 
   /// (g) Avances sur salaire en espèces : le serveur en fait une dépense,

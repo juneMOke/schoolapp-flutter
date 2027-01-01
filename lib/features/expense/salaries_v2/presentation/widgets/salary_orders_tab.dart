@@ -37,7 +37,7 @@ class SalaryOrdersTab extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (var i = 0; i < view.orders.length; i += columns) ...[
+              for (var i = 0; i < view.cards.length; i += columns) ...[
                 if (i > 0) const SizedBox(height: gap),
                 IntrinsicHeight(
                   child: Row(
@@ -46,16 +46,16 @@ class SalaryOrdersTab extends StatelessWidget {
                       for (var j = i; j < i + columns; j++) ...[
                         if (j > i) const SizedBox(width: gap),
                         Expanded(
-                          child: j >= view.orders.length
+                          child: j >= view.cards.length
                               ? const SizedBox.shrink()
                               : EtRiseIn(
-                                  key: ValueKey(view.orders[j].month),
+                                  key: ValueKey(view.cards[j].month),
                                   delay: AppMotion.groupStagger * j,
                                   duration: AppMotion.emphasis,
                                   child: SalaryOrderCard(
-                                    order: view.orders[j],
+                                    order: view.cards[j],
                                     canPay: canPay,
-                                    onOpen: () => onOpen(view.orders[j]),
+                                    onOpen: () => onOpen(view.cards[j]),
                                   ),
                                 ),
                         ),

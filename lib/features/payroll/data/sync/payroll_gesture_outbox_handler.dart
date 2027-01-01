@@ -80,14 +80,20 @@ class PayrollGestureOutboxHandler
   @override
   Set<String> waitsForAnyOf(PayrollGestureRequestDto request) =>
       PayrollGestureKind.fromWire(request.kind)?.carriesFingerprint ?? false
-      ? _calculationInputs
+      ? calculationInputs
       : const {};
 
-  static const Set<String> _calculationInputs = {
-    PayrollOutbox.advance,
-    PayrollOutbox.advanceCancellation,
+  /// Les contrats, posés ou corrigés.
+  static const Set<String> contractInputs = {
     StaffContractWriteDao.contractAggregateType,
     StaffContractWriteDao.correctionAggregateType,
+  };
+
+  /// Partagé avec les paiements qui verrouillent le mois (Paie v2).
+  static const Set<String> calculationInputs = {
+    PayrollOutbox.advance,
+    PayrollOutbox.advanceCancellation,
+    ...contractInputs,
     PayrollOutbox.settings,
     PayrollOutbox.deductionType,
     PayrollOutbox.profile,

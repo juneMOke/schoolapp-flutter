@@ -60,7 +60,8 @@ import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_a
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_arrears_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_dashboard_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
+import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_records_page.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/pages/payroll_payments_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
@@ -191,8 +192,10 @@ class ShellScreen extends StatelessWidget {
         return const ClassTimetablePage();
       case MenuConstants.hrPayrollDashboardId:
         return const PayrollDashboardPage();
-      case MenuConstants.hrPayrollId:
-        return const PayrollPage();
+      case MenuConstants.hrPayrollPaymentsId:
+        return const PayrollPaymentsPage();
+      case MenuConstants.hrPayrollRecordsId:
+        return const PayrollRecordsPage();
       case MenuConstants.hrPayrollAdvancesId:
         return const PayrollAdvancesPage();
       case MenuConstants.hrPayrollArrearsId:

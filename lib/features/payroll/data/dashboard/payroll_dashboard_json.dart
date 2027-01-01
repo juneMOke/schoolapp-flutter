@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 
 typedef _Json = Map<String, dynamic>;
@@ -27,6 +28,28 @@ abstract final class PayrollDashboardJson {
         ],
         arrears: [
           for (final raw in _list(json['arrears'])) _arrears(raw as _Json),
+        ],
+        // Paie v2 : absents, le serveur est plus ancien.
+        circuit: switch (json['circuit']) {
+          final _Json raw => PayrollDashboardCircuit(
+            attendanceClosedAt: raw['attendanceClosedAt'] as String?,
+            submittedAt: raw['submittedAt'] as String?,
+            validatedAt: raw['validatedAt'] as String?,
+            settledAt: raw['settledAt'] as String?,
+          ),
+          _ => null,
+        },
+        payments: [
+          for (final raw in _list(json['payments'])) _payments(raw as _Json),
+        ],
+        overDeducted: [
+          for (final raw in _list(json['overDeducted']))
+            PayrollDashboardOverDeducted(
+              staffMemberId: (raw as _Json)['staffMemberId'] as String,
+              fullName: raw['fullName'] as String,
+              currency: raw['currency'] as String,
+              excessInCents: _cents(raw, 'excessInCents'),
+            ),
         ],
       );
 
@@ -119,6 +142,23 @@ abstract final class PayrollDashboardJson {
         remainingInCents: _cents(json, 'remainingInCents'),
         takenThisMonthInCents: _cents(json, 'takenThisMonthInCents'),
         phase: PayrollAdvancePhase.fromWire(json['phase'] as String?),
+        schedule: [
+          for (final raw in _list(json['schedule']))
+            PayrollDashboardInstallment(
+              month: (raw as _Json)['month'] as String,
+              amountInCents: _cents(raw, 'amountInCents'),
+              state: PayrollInstallmentState.fromWire(raw['state'] as String?),
+            ),
+        ],
+      );
+
+  static PayrollDashboardPayments _payments(_Json json) =>
+      PayrollDashboardPayments(
+        currency: json['currency'] as String,
+        status: PayrollPaymentStatus.fromWire(json['status'] as String?),
+        count: _cents(json, 'count'),
+        amountInCents: _cents(json, 'amountInCents'),
+        paidInCents: _cents(json, 'paidInCents'),
       );
 
   static PayrollDashboardArrears _arrears(_Json json) =>
@@ -132,6 +172,16 @@ abstract final class PayrollDashboardJson {
               currency: raw['currency'] as String,
               dueInCents: _cents(raw, 'dueInCents'),
               prioritized: raw['prioritized'] as bool? ?? false,
+            ),
+        ],
+        manualDues: [
+          for (final raw in _list(json['manualDues']))
+            PayrollDashboardManualDue(
+              arrearId: (raw as _Json)['arrearId'] as String,
+              nature: ManualArrearNature.fromWire(raw['nature'] as String?),
+              originMonth: raw['originMonth'] as String,
+              currency: raw['currency'] as String,
+              dueInCents: _cents(raw, 'dueInCents'),
             ),
         ],
       );

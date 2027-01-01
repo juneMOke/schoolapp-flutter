@@ -30,4 +30,8 @@ abstract class PayslipRepository {
     required String filter,
     String? query,
   });
+
+  /// La reconnaissance de dette d'une avance ou d'un prêt, dès sa demande
+  /// approuvée ; [expenseId] est la dépense dont elle naît.
+  Future<Either<Failure, Uint8List>> debtAcknowledgment(String expenseId);
 }

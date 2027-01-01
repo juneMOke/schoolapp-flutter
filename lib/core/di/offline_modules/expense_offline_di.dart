@@ -5,6 +5,7 @@ import 'package:school_app_flutter/features/expense/dashboard_v2/data/expense_ov
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview_repository.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/bloc/expense_overview_cubit.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_pull_repository.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
@@ -187,6 +188,7 @@ void registerExpenseOffline(GetIt getIt) {
   getIt.registerFactory<SalariesCubit>(
     () => SalariesCubit(
       load: getIt<LoadPayrollUseCase>(),
+      payments: getIt<LoadPayrollPaymentsUseCase>(),
       disburse: getIt<DisbursePayrollUseCase>(),
       signals: StaffSyncSignals(
         pulls: SyncStaffPullsUseCase(

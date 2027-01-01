@@ -713,6 +713,9 @@ class AppColors {
   // statuts et ses graphiques prennent les sens partagés (`DashboardSense`,
   // `PayrollTone`, `PayrollChartTones`).
   static const payrollValidated = boutiqueActesAccent;
+
+  /// Une colonne de versements pas encore figée (tableau de bord v2).
+  static const payrollNotYet = Color(0xFFC9C2B4);
   static const payrollValidatedSoft = Color(0xFFF2EDF4);
   static const payrollValidatedBorder = Color(0xFFD7C9DF);
   static const payrollValidatedInk = boutiqueActesAccent;

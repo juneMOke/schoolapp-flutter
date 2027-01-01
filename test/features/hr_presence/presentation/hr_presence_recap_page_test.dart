@@ -357,7 +357,7 @@ void main() {
       await press(tester, button('Clôturer et transmettre'));
       expect(said('20 h de vacation · 368 \$'), findsOneWidget);
       expect(said('11 absences non justifiées'), findsOneWidget);
-      expect(said('de 1 agent dans le Livre de paie'), findsOneWidget);
+      expect(said('de 1 agent dans la paie'), findsOneWidget);
       expect(find.byType(CheckboxListTile), findsNothing);
       await press(tester, button('Annuler'));
       verifyNever(() => h.commands.closeMonth(any()));

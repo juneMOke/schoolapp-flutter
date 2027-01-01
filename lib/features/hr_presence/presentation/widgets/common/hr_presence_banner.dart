@@ -15,6 +15,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class HrPresenceBanner extends StatelessWidget {
   final String title;
 
+  /// Le surtitre ; `null` : « RH · Présences ».
+  final String? eyebrow;
+
   /// La phrase sous le titre ; `null` : aucune.
   final String? intro;
 
@@ -35,6 +38,7 @@ class HrPresenceBanner extends StatelessWidget {
     super.key,
     required this.title,
     required this.width,
+    this.eyebrow,
     this.intro,
     this.actions = const [],
     this.children = const [],
@@ -81,7 +85,9 @@ class HrPresenceBanner extends StatelessWidget {
     final texts = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        KubaBannerOvertitle(AppLocalizations.of(context)!.hrPresenceEyebrow),
+        KubaBannerOvertitle(
+          eyebrow ?? AppLocalizations.of(context)!.hrPresenceEyebrow,
+        ),
         const SizedBox(height: AppSpacing.xs),
         Semantics(
           header: true,

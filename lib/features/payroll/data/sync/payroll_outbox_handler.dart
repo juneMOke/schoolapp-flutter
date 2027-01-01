@@ -54,6 +54,10 @@ abstract class PayrollOutboxHandler<R>
   /// doit laisser partir d'abord. Vide : aucune.
   Set<String> waitsForAnyOf(R request) => const {};
 
+  /// D'autres agrégats à laisser partir d'abord : leur clé, et les types qui
+  /// comptent. Une entrée plus récente ou refusée ne retient jamais.
+  Future<Map<String, Set<String>>> waitsForOthers(R request) async => const {};
+
   /// Une garde propre au handler, après celle de l'ordre ; `null` = partir.
   Future<OutboxDispatchResult?> hold(R request, String schoolId) async => null;
 
@@ -96,6 +100,30 @@ abstract class PayrollOutboxHandler<R>
     }
   }
 
+  Future<bool> _waitsForOthers(OutboxEntry entry, R request) async {
+    final others = await waitsForOthers(request);
+    if (others.isEmpty) return false;
+    // Une requête d'abord, tous agrégats confondus : la file est presque
+    // toujours vide de ces types, et une paie compte des dizaines de lignes.
+    if (!await _outbox.hasOlderPending(
+      entryId: entry.id,
+      aggregateId: null,
+      types: {for (final types in others.values) ...types},
+    )) {
+      return false;
+    }
+    for (final other in others.entries) {
+      if (await _outbox.hasOlderPending(
+        entryId: entry.id,
+        aggregateId: other.key,
+        types: other.value,
+      )) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   @override
   Future<OutboxDispatchResult> dispatch(OutboxEntry entry) async {
     final request = StaffOutboxDispatch.decode(entry.payload, parse);
@@ -124,6 +152,11 @@ abstract class PayrollOutboxHandler<R>
     )) {
       return const OutboxDispatchResult.blocked(
         'Une écriture dont dépend le calcul attend',
+      );
+    }
+    if (await _waitsForOthers(entry, request)) {
+      return const OutboxDispatchResult.blocked(
+        'Une écriture liée au paiement attend',
       );
     }
     final held = await hold(request, schoolId);

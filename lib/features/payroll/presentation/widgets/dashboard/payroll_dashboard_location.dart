@@ -4,52 +4,50 @@ import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_cubit.dart';
 
-/// Le mois, le filtre et la devise du tableau de bord dans l'adresse :
-/// `?mois=2026-09&filtre=reste&devise=USD` (la première devise servie
-/// laisse la clé absente). F5 rouvre le même écran — et la même
-/// requête, donc le même PDF. La recherche n'y va pas : chaque frappe serait
-/// une entrée d'historique.
+typedef _Values = (String?, String?, String?, String?);
+
+/// Le mois, le filtre, la recherche et la devise du tableau de bord dans
+/// l'adresse : `?mois=2026-09&filtre=reste&q=kal&devise=USD` (une valeur par
+/// défaut laisse sa clé absente). F5 rouvre le même écran — et la même
+/// requête, donc le même PDF. La recherche **remplace** l'entrée
+/// d'historique : Précédent ne rejoue pas chaque mot.
 class PayrollDashboardLocation extends StatelessWidget {
   static const monthParam = 'mois';
   static const filterParam = 'filtre';
+  static const searchParam = 'q';
   static const currencyParam = 'devise';
 
   final Widget child;
 
   const PayrollDashboardLocation({super.key, required this.child});
 
-  static (String?, String?, String?) _values(PayrollDashboardState state) => (
-    state.isCurrentMonth ? null : state.month,
-    state.filter.address,
-    _currencyOf(state),
-  );
-
-  /// Les clés de [state] hors valeurs par défaut — ce que l'adresse du
-  /// tableau de bord porte, devise comprise. Une fiche ouverte par-dessus
-  /// les garde : après un F5 sur la fiche, le retour retrouve le même écran.
-  static Map<String, String> queryOf(PayrollDashboardState state) {
-    final (month, filter, currency) = _values(state);
-    return {monthParam: ?month, filterParam: ?filter, currencyParam: ?currency};
+  static _Values _values(PayrollDashboardState state) {
+    final search = state.askedSearch.trim();
+    return (
+      state.isCurrentMonth ? null : state.month,
+      state.filter.address,
+      search.isEmpty ? null : search,
+      _currencyOf(state),
+    );
   }
 
   @override
   Widget build(BuildContext context) =>
-      BlocSelector<
-        PayrollDashboardCubit,
-        PayrollDashboardState,
-        (String?, String?, String?)
-      >(
+      BlocSelector<PayrollDashboardCubit, PayrollDashboardState, _Values>(
         selector: _values,
         builder: (context, values) => LocationParamsSync(
           current: {
             monthParam: values.$1,
             filterParam: values.$2,
-            currencyParam: values.$3,
+            searchParam: values.$3,
+            currencyParam: values.$4,
           },
+          quietKeys: const {searchParam},
           onLocation: (read) =>
               context.read<PayrollDashboardCubit>().applyLocation(
                 month: read[monthParam],
                 filter: PayrollDashboardFilter.fromAddress(read[filterParam]),
+                search: read[searchParam] ?? '',
                 currency: read[currencyParam],
               ),
           child: child,

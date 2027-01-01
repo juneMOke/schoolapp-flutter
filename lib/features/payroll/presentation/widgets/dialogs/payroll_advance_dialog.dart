@@ -5,7 +5,9 @@ import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_drafts.dart';
@@ -17,7 +19,7 @@ import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_tone.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/common/payroll_choice_chips.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_advance_preview.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_advance_kind_picker.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_rule_failure.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_advance_request_use_cases.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -45,7 +47,7 @@ class PayrollAdvanceDialog extends StatefulWidget {
   static Future<SalaryAdvanceDraft?> show(
     BuildContext context,
     PayrollAdvanceDialog dialog,
-  ) => EteeloFormDialog.show<SalaryAdvanceDraft>(context, dialog);
+  ) => showKubaPopin<SalaryAdvanceDraft>(context, dialog);
 
   @override
   State<PayrollAdvanceDialog> createState() => _PayrollAdvanceDialogState();
@@ -130,7 +132,6 @@ class _PayrollAdvanceDialogState extends State<PayrollAdvanceDialog> {
     final l10n = AppLocalizations.of(context)!;
     final draft = _draft;
     final refusal = draft == null ? null : _refusalOf(draft);
-    final currentMonth = widget.today.substring(0, 7);
     final members = [
       for (final member in widget.snapshot.members)
         if (PayrollAdvanceRules.contractFor(
@@ -141,16 +142,35 @@ class _PayrollAdvanceDialogState extends State<PayrollAdvanceDialog> {
             null)
           member,
     ];
-    return EteeloFormDialog(
+    final loan = _installments > 1;
+    final max = PayrollAdvanceRules.maxInstallmentsOf(widget.snapshot);
+    final min = widget.snapshot.settings.minInstallments;
+    return KubaPopin(
       onSubmit: _submit,
-      eyebrow: widget.asRequest ? l10n.payrollAdvanceRequestEyebrow : null,
-      title: l10n.payrollAdvanceTitle,
+      width: AppDimensions.payrollDialogWidth,
+      overtitle: widget.asRequest
+          ? l10n.payrollAdvanceRequestEyebrow
+          : l10n.menuHrPayroll,
+      title: !widget.asRequest
+          ? l10n.payrollAdvanceTitle
+          : loan
+          ? l10n.payrollLoansRequestLoan
+          : l10n.payrollLoansRequestAdvance,
+      unsaved: _memberId != null || _amount.text.trim().isNotEmpty,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.md,
         children: [
+          PayrollAdvanceKindPicker(
+            loan: loan,
+            maxMonths: max,
+            // Ce que l'école a coupé ne se propose pas.
+            canAdvance: min == 1,
+            canLoan: max > 1,
+            onLoan: (value) => setState(() => _installments = value ? 2 : 1),
+          ),
           EteeloSelectInput<String>(
-            label: l10n.payrollAdvanceAgent,
+            label: l10n.payrollLoansAgent,
             required: true,
             value: _memberId,
             items: [
@@ -159,88 +179,62 @@ class _PayrollAdvanceDialogState extends State<PayrollAdvanceDialog> {
             ],
             onChanged: (id) => setState(() => _memberId = id),
           ),
-          const SizedBox(height: AppSpacing.md),
           EteeloTextInput(
             controller: _amount,
             label: _currency == null
-                ? l10n.payrollAdvanceAmount
-                : l10n.payrollAdvanceAmountIn(MoneyFormat.symbolOf(_currency!)),
+                ? l10n.payrollLoansAmount
+                : l10n.payrollLoansAmountIn(MoneyFormat.symbolOf(_currency!)),
             keyboardType: EteeloTextInputType.number,
             capitalization: EteeloTextCapitalization.none,
             required: true,
             onChanged: (_) => setState(() {}),
           ),
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.payrollAdvanceMode, style: AppTypography.labelLarge),
-          const SizedBox(height: AppSpacing.xs),
-          PayrollChoiceChips<PayoutMode>(
-            values: const [PayoutMode.cash, PayoutMode.mobileMoney],
-            selected: _mode,
-            label: (mode) => PayrollLabels.mode(l10n, mode),
-            onSelected: (mode) => setState(() => _mode = mode),
+          _labelled(
+            widget.asRequest
+                ? l10n.payrollLoansDesiredMode
+                : l10n.payrollAdvanceMode,
+            PayrollChoiceChips<PayoutMode>(
+              // Le virement ne se propose qu'à une demande : la caisse en
+              // donnera la référence au décaissement.
+              values: widget.asRequest
+                  ? PayoutMode.values
+                  : const [PayoutMode.cash, PayoutMode.mobileMoney],
+              selected: _mode,
+              label: (mode) => PayrollLabels.mode(l10n, mode),
+              onSelected: (mode) => setState(() => _mode = mode),
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          Text(l10n.payrollAdvanceReason, style: AppTypography.labelLarge),
-          const SizedBox(height: AppSpacing.xs),
-          PayrollChoiceChips<SalaryAdvanceReason>(
-            values: SalaryAdvanceReason.values,
-            selected: _reason,
-            label: (reason) => PayrollLabels.reason(l10n, reason),
-            onSelected: (reason) => setState(() => _reason = reason),
+          _labelled(
+            l10n.payrollAdvanceReason,
+            PayrollChoiceChips<SalaryAdvanceReason>(
+              values: SalaryAdvanceReason.values,
+              selected: _reason,
+              label: (reason) => PayrollLabels.reason(l10n, reason),
+              onSelected: (reason) => setState(() => _reason = reason),
+            ),
           ),
-          if (_reason == SalaryAdvanceReason.other) ...[
-            const SizedBox(height: AppSpacing.sm),
+          if (_reason == SalaryAdvanceReason.other)
             EteeloTextInput(
               controller: _detail,
               label: l10n.payrollAdvanceReasonDetail,
             ),
-          ],
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            l10n.payrollAdvanceInstallments,
-            style: AppTypography.labelLarge,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          PayrollChoiceChips<int>(
-            values: [
-              for (
-                var n = widget.snapshot.settings.minInstallments;
-                n <= PayrollAdvanceRules.maxInstallmentsOf(widget.snapshot);
-                n++
-              )
-                n,
-            ],
-            selected: _installments,
-            label: (n) =>
-                n == 1 ? l10n.payrollAdvanceOnce : l10n.payrollAdvanceOver(n),
-            onSelected: (n) => setState(() => _installments = n),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          if (widget.asRequest)
-            PayrollTone.validated.notice(l10n.payrollAdvanceRequestNote)
-          else ...[
-            Text(
-              l10n.payrollAdvanceFirstMonth(
-                PayrollLabels.month(context, _firstMonth),
-              ),
-              style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+          if (loan)
+            _labelled(
+              l10n.payrollAdvanceInstallments,
+              PayrollChoiceChips<int>(
+                values: [for (var n = 2; n <= max; n++) n],
+                selected: _installments,
+                label: l10n.payrollAdvanceOver,
+                onSelected: (n) => setState(() => _installments = n),
               ),
             ),
-            if (_firstMonth != currentMonth)
-              Text(
-                l10n.payrollAdvanceFirstMonthNext(
-                  PayrollLabels.month(context, currentMonth),
-                ),
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textMutedAa,
-                ),
-              ),
-          ],
+          if (widget.asRequest)
+            PayrollTone.validated.notice(l10n.payrollAdvanceRequestNote)
+          else
+            _firstInstallment(l10n),
           if (draft != null)
             PayrollAdvancePreview(snapshot: widget.snapshot, draft: draft),
-          if (_tried && (draft == null || refusal != null)) ...[
-            const SizedBox(height: AppSpacing.md),
+          if (_tried && (draft == null || refusal != null))
             PayrollTone.alert.notice(
               refusal != null
                   ? PayrollLabels.rule(l10n, refusal)
@@ -251,22 +245,58 @@ class _PayrollAdvanceDialogState extends State<PayrollAdvanceDialog> {
                   : l10n.payrollRuleInvalidAmount,
               icon: Icons.error_outline,
             ),
-          ],
         ],
       ),
       actions: [
-        EteeloButton.ghost(
+        KubaButton(
+          tone: KubaButtonTone.outline,
           label: l10n.payrollCancel,
-          onPressed: () => Navigator.of(context).pop(),
-          fullWidth: false,
+          onPressed: () => Navigator.of(context).maybePop(),
         ),
-        EteeloButton.primary(
+        KubaButton(
           label: widget.asRequest
               ? l10n.payrollAdvanceRequestSubmit
               : l10n.payrollAdvanceTitle,
+          icon: Icons.send_outlined,
           onPressed: _submit,
-          fullWidth: false,
         ),
+      ],
+    );
+  }
+
+  Widget _labelled(String label, Widget child) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.xs,
+    children: [
+      Text(label, style: AppTypography.labelLarge),
+      child,
+    ],
+  );
+
+  /// La première échéance d'une avance accordée en direct ; une demande la
+  /// choisit au décaissement.
+  Widget _firstInstallment(AppLocalizations l10n) {
+    final currentMonth = widget.today.substring(0, 7);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.payrollAdvanceFirstMonth(
+            PayrollLabels.month(context, _firstMonth),
+          ),
+          style: AppTypography.bodyMedium.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
+        if (_firstMonth != currentMonth)
+          Text(
+            l10n.payrollAdvanceFirstMonthNext(
+              PayrollLabels.month(context, currentMonth),
+            ),
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textMutedAa,
+            ),
+          ),
       ],
     );
   }

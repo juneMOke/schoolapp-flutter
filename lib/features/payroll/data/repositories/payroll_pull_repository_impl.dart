@@ -8,7 +8,9 @@ import 'package:school_app_flutter/features/payroll/data/local/payroll_dao.dart'
 import 'package:school_app_flutter/features/payroll/data/local/payroll_disbursement_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/local/salary_advance_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/local/staff_pay_profile_dao.dart';
+import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_api.dart';
 import 'package:school_app_flutter/features/payroll/data/repositories/payroll_disbursement_regularizer.dart';
+import 'package:school_app_flutter/features/payroll/data/repositories/payroll_payment_repository_impl.dart';
 import 'package:school_app_flutter/features/payroll/data/sync/payroll_sync_api.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_pull_repository.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_pull_repository_impl.dart';
@@ -27,6 +29,10 @@ class PayrollPullRepositoryImpl implements PayrollPullRepository {
   final CurrentUserContext _currentUser;
   final Map<String, dynamic> _requiredAuth;
 
+  /// Paie v2 : les paiements et les arriérés créés à la main.
+  final PayrollPaymentApi _paymentApi;
+  final PayrollPaymentLocal _payments;
+
   /// Après chaque descente des paies : la régularisation automatique (N2).
   final PayrollDisbursementRegularizer? _regularizer;
 
@@ -40,9 +46,13 @@ class PayrollPullRepositoryImpl implements PayrollPullRepository {
     required PayrollDisbursementDao disbursements,
     required CurrentUserContext currentUser,
     required Map<String, dynamic> requiredAuth,
+    required PayrollPaymentApi paymentApi,
+    required PayrollPaymentLocal payments,
     PayrollDisbursementRegularizer? regularizer,
     PayrollArrearsPriorityDao? priorities,
   }) : _api = api,
+       _paymentApi = paymentApi,
+       _payments = payments,
        _priorities = priorities,
        _regularizer = regularizer,
        _runner = runner,
@@ -124,6 +134,36 @@ class PayrollPullRepositoryImpl implements PayrollPullRepository {
           nowMs: nowMs,
         ) ??
         0,
+  );
+
+  @override
+  Future<Either<Failure, KeysetPullResult>> syncPayments() => _run(
+    kPayrollPaymentsResource,
+    fetch: (cursor) =>
+        _paymentApi.pullPayments(_requiredAuth, cursor, pageLimit),
+    apply: (items, schoolId, nowMs) =>
+        _payments.payments.applyPulled(items, schoolId: schoolId, nowMs: nowMs),
+  );
+
+  @override
+  Future<Either<Failure, KeysetPullResult>> syncManualArrears() => _run(
+    kPayrollManualArrearsResource,
+    fetch: (cursor) =>
+        _paymentApi.pullManualArrears(_requiredAuth, cursor, pageLimit),
+    apply: (items, schoolId, nowMs) =>
+        _payments.arrears.applyPulled(items, schoolId: schoolId, nowMs: nowMs),
+  );
+
+  @override
+  Future<Either<Failure, KeysetPullResult>> syncManualDisbursements() => _run(
+    kPayrollManualDisbursementsResource,
+    fetch: (cursor) =>
+        _paymentApi.pullManualDisbursements(_requiredAuth, cursor, pageLimit),
+    apply: (items, schoolId, nowMs) => _payments.money.applyManualPulled(
+      items,
+      schoolId: schoolId,
+      nowMs: nowMs,
+    ),
   );
 
   Future<Either<Failure, KeysetPullResult>> _run<I>(

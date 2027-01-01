@@ -13,6 +13,9 @@ enum PayrollRule {
   previousNotValidated,
   attendanceOpen,
   hasDisbursements,
+
+  /// Un paiement soumis ou approuvé touche ce mois : il ne se rouvre pas.
+  hasActivePayment,
   reasonRequired,
 
   /// Un vacataire n'a pas d'heures supplémentaires.
@@ -117,6 +120,7 @@ extension PayrollBlockerRule on PayrollBlocker {
     PayrollBlocker.previousNotValidated => PayrollRule.previousNotValidated,
     PayrollBlocker.attendanceOpen => PayrollRule.attendanceOpen,
     PayrollBlocker.hasDisbursements => PayrollRule.hasDisbursements,
+    PayrollBlocker.hasActivePayment => PayrollRule.hasActivePayment,
     PayrollBlocker.deductionCurrency => PayrollRule.deductionCurrencyMismatch,
     PayrollBlocker.deductionTypeUnknown => PayrollRule.deductionTypeUnknown,
     PayrollBlocker.deductionTypeRefused => PayrollRule.deductionTypeRefused,
@@ -129,6 +133,7 @@ PayrollRule? payrollRuleOfServerCode(String? code) => switch (code) {
   'PREVIOUS_PAYROLL_NOT_VALIDATED' => PayrollRule.previousNotValidated,
   'ATTENDANCE_MONTH_NOT_CLOSED' => PayrollRule.attendanceOpen,
   'PAYROLL_HAS_DISBURSEMENTS' => PayrollRule.hasDisbursements,
+  'PAYROLL_HAS_ACTIVE_PAYMENT' => PayrollRule.hasActivePayment,
   'GESTURE_NOT_APPLICABLE' => PayrollRule.wrongPhase,
   'REASON_REQUIRED' => PayrollRule.reasonRequired,
   'PAYROLL_NOT_DRAFT' => PayrollRule.notEditable,

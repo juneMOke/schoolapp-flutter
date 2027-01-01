@@ -2,6 +2,7 @@ import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_disbursement.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
@@ -49,10 +50,16 @@ class SalaryFlow extends Equatable {
 
   /// Les sorties vivantes, la plus récente d'abord. Un versement annulé ou
   /// refusé n'en est pas une.
-  static List<SalaryFlow> of(PayrollSnapshot snapshot) =>
+  static List<SalaryFlow> of(
+    PayrollSnapshot snapshot, [
+    PayrollPaymentBook book = PayrollPaymentBook.empty,
+  ]) =>
       [
         for (final d in snapshot.disbursements)
           if (d.isLive) SalaryFlow.salary(d),
+        // Un arriéré créé à la main sort de la même caisse.
+        for (final m in book.manualDisbursements)
+          if (m.disbursement.isLive) SalaryFlow.salary(m.disbursement),
         for (final a in snapshot.advances)
           if (a.isLive) SalaryFlow.advance(a),
       ]..sort((a, b) {

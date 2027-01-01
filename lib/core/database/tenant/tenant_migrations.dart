@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
@@ -29,6 +30,7 @@ import 'package:school_app_flutter/core/database/schema/editique_offline_schema.
 import 'package:school_app_flutter/core/database/schema/enrollment_level_correction_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_suspension_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payment_corrections_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_payments_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payroll_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_attendance_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_offline_schema.dart';
@@ -426,6 +428,13 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(219)) {
     await _coursesV2(db);
+  }
+  if (upTo(220)) {
+    await _payrollPayments(db);
+  }
+  if (upTo(221)) {
+    // Paie v2 : les dernières réponses du tableau de bord, datées.
+    await _createTables(db, payrollDashboardCacheTables);
   }
 }
 
