@@ -8946,6 +8946,7 @@
   "programmeDeleteConfirm": "Delete",
   "programmeChapitreDeleted": "Chapter deleted",
   "programmeWriteFailed": "Saving failed on this device.",
+  "syncAggregatePreparation": "Chapter preparation",
   "syncAggregateChapitre": "Programme chapter",
   "clsListEyebrow": "Classes",
   "clsListTitle": "Student lists",

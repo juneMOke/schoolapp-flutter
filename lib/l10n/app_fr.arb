@@ -9305,6 +9305,7 @@
   "programmeDeleteConfirm": "Supprimer",
   "programmeChapitreDeleted": "Chapitre supprimé",
   "programmeWriteFailed": "L'enregistrement a échoué sur la tablette.",
+  "syncAggregatePreparation": "Préparation de chapitre",
   "syncAggregateChapitre": "Chapitre du programme",
   "clsListEyebrow": "Classes",
   "clsListTitle": "Listes d'élèves",

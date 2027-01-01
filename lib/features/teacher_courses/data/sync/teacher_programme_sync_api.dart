@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_dto.dart';
 
-/// Les descentes des programmes de l'enseignant. Un `304` est une
+/// Les échanges des programmes de l'enseignant. Un `304` est une
 /// [DioException], comme pour les autres flux.
 class TeacherProgrammeSyncApi {
   final Dio _dio;
@@ -51,6 +51,30 @@ class TeacherProgrammeSyncApi {
     LeconVersionPageDto.fromJson,
     {'cursor': ?cursor, 'limit': limit},
   );
+
+  /// Enregistre un chapitre de l'enseignant ; rend la version retenue.
+  Future<ProgrammeChapitreDto> saveChapter(Map<String, Object?> body) async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      AppConstants.syncProgrammeChapitresEndpoint,
+      data: body,
+      options: Options(extra: _extras),
+    );
+    return ProgrammeChapitreDto.parse(response.data?['chapitre']);
+  }
+
+  /// Enregistre la préparation d'un chapitre commun ; rend la version
+  /// retenue, nulle si l'accusé ne la porte pas.
+  Future<PreparationDto?> savePreparation(
+    String chapterId,
+    Map<String, Object?> body,
+  ) async {
+    final response = await _dio.put<Map<String, dynamic>>(
+      '${AppConstants.syncPreparationsEndpoint}/$chapterId',
+      data: body,
+      options: Options(extra: _extras),
+    );
+    return PreparationDto.tryParse(response.data?['preparation']);
+  }
 
   Future<T> _page<T>(
     String path,

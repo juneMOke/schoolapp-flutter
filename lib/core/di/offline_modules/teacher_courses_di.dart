@@ -12,6 +12,20 @@ import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_p
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_dto.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_pull_handlers.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_sync_api.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/features/course_programme/data/local/programme_blobs.dart';
+import 'package:school_app_flutter/features/course_programme/domain/repositories/chapitre_children_repository.dart';
+import 'package:school_app_flutter/features/schedule/domain/repositories/schedule_repository.dart';
+import 'package:school_app_flutter/features/school_calendar/data/local/school_closed_day_reader.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_chapter_dao.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_courses_reader.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/repositories/teacher_courses_repository_impl.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_chapter_outbox_handlers.dart';
+import 'package:school_app_flutter/features/teacher_courses/domain/repositories/teacher_courses_repository.dart';
+import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/teacher_courses_change_source.dart';
+import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/teacher_courses_cubit.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Cours ▸ Mes cours v2 : les programmes de l'enseignant, lus sur la tablette.
@@ -28,9 +42,68 @@ void registerTeacherCourses(GetIt getIt) {
         extras: getIt<Map<String, dynamic>>(),
       ),
     );
+  getIt
+    ..registerLazySingleton<TeacherChapterDao>(
+      () => TeacherChapterDao(
+        db: getIt<Database>(),
+        blobs: getIt<ProgrammeBlobs>(),
+      ),
+    )
+    ..registerLazySingleton<TeacherCoursesRepository>(
+      () => TeacherCoursesRepositoryImpl(
+        reader: TeacherCoursesReader(
+          getIt<Database>(),
+          uid: () => getIt<CurrentUserContext>().uid,
+        ),
+        dao: getIt<TeacherChapterDao>(),
+        resources: getIt<ChapitreChildrenRepository>(),
+        timetable: (yearId) =>
+            getIt<ScheduleRepository>().getMyTimetable(yearId),
+        closedDays: SchoolClosedDayReader(
+          getIt<Database>(),
+          schoolId: () => getIt<CurrentUserContext>().schoolId,
+        ).closedDays,
+        currentUser: getIt<CurrentUserContext>(),
+        newId: () => getIt<IdGenerator>().newId(),
+        syncEngine: getIt<SyncEngine>(),
+      ),
+    )
+    ..registerLazySingleton<TeacherCoursesChangeSource>(
+      () => TeacherCoursesChangeSource(
+        bus: getIt<PullCompletionBus>(),
+        engine: getIt<SyncEngine>(),
+        pull: () async {
+          await getIt<PullCoordinator>().pullSubset(
+            TeacherCoursesChangeSource.watchedResources,
+          );
+        },
+      ),
+    )
+    ..registerFactory(
+      () => TeacherCoursesCubit(
+        repository: getIt<TeacherCoursesRepository>(),
+        source: getIt<TeacherCoursesChangeSource>(),
+        newId: () => getIt<IdGenerator>().newId(),
+      ),
+    );
   final api = getIt<TeacherProgrammeSyncApi>();
   final writer = getIt<TeacherProgrammePullWriter>();
   final currentUser = getIt<CurrentUserContext>();
+  getIt<SyncEngine>()
+    ..registerHandler(
+      TeacherChapterOutboxHandler(
+        api: api,
+        dao: getIt<TeacherChapterDao>(),
+        currentUser: currentUser,
+      ),
+    )
+    ..registerHandler(
+      PreparationOutboxHandler(
+        api: api,
+        dao: getIt<TeacherChapterDao>(),
+        currentUser: currentUser,
+      ),
+    );
   final runner = KeysetPullRunner(getIt<SyncMetaDao>());
 
   // Un cours réaffecté emporte le suivi de ses leçons. Le programme, lui, est

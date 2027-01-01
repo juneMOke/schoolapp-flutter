@@ -16246,6 +16246,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'enregistrement a échoué sur la tablette.';
 
   @override
+  String get syncAggregatePreparation => 'Préparation de chapitre';
+
+  @override
   String get syncAggregateChapitre => 'Chapitre du programme';
 
   @override

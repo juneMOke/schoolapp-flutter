@@ -24847,6 +24847,12 @@ abstract class AppLocalizations {
   /// **'Saving failed on this device.'**
   String get programmeWriteFailed;
 
+  /// No description provided for @syncAggregatePreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter preparation'**
+  String get syncAggregatePreparation;
+
   /// No description provided for @syncAggregateChapitre.
   ///
   /// In en, this message translates to:

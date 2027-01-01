@@ -44,7 +44,10 @@ String syncAggregateLabel(AppLocalizations l10n, String aggregateType) {
     case 'CLASSROOM_MOVEMENT':
       return l10n.syncAggregateClassroomMovement;
     case 'CHAPITRE':
+    case 'PROGRAMME_CHAPITRE':
       return l10n.syncAggregateChapitre;
+    case 'CHAPITRE_PREPARATION':
+      return l10n.syncAggregatePreparation;
     case 'CHAPITRE_ORDRE':
       return l10n.syncAggregateChapitreOrdre;
     case 'CHAPITRE_NOTE':

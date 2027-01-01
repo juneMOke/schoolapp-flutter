@@ -16150,6 +16150,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get programmeWriteFailed => 'Saving failed on this device.';
 
   @override
+  String get syncAggregatePreparation => 'Chapter preparation';
+
+  @override
   String get syncAggregateChapitre => 'Programme chapter';
 
   @override
