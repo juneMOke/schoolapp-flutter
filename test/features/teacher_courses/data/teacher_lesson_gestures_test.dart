@@ -133,6 +133,25 @@ void main() {
     expect(await w.db.query(OutboxDao.table), hasLength(1));
   });
 
+  test('la reprise demandée par la direction se lit, et se tait une fois la '
+      'leçon reprise', () async {
+    await skip();
+    await w.db.update('lecon_suivi', {
+      'decision': 'REPRISE_DEMANDEE',
+      'decision_message': 'Le matériel est là',
+    });
+    expect((await sheet()).redo, [
+      (lessonId: l1, classroomId: 'ca', message: 'Le matériel est là'),
+    ]);
+
+    // Le même motif redit ne change rien à la réponse reçue.
+    await skip('Manque de temps', 2000);
+    expect((await sheet()).redo, hasLength(1));
+
+    await skip(null, 3000);
+    expect((await sheet()).redo, isEmpty);
+  });
+
   test('l’envoi pose l’état entier à son adresse, avec son auteur', () async {
     await skip();
     answer(const {});

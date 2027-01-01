@@ -83,8 +83,12 @@ def apercu(a):
     montre(a, *LECONS, "Ouvrir le chapitre")
     a.capture("cours-m4-chapitre")
     a.toucher("Ouvrir le chapitre", -1)
-    montre(a, "Calculer l'aire d'une figure simple", "Exposé magistral")
-    a.capture("cours-m4-fiche-v1")
+    montre(a, LECONS[0], "Ne pas traiter", "Partir d'un plan type")
+    a.toucher("Suivi des classes")
+    montre(a, "Calculer l'aire d'une figure simple")
+    a.toucher("Préparation", -1)
+    montre(a, "Exposé magistral")
+    a.capture("cours-m4-preparation")
 
 
 @scenario("M5 Au journal : la leçon se choisit, se termine, et la classe avance", "class-journal", "enseignant", ecrit=True, ordre=84)
@@ -99,6 +103,7 @@ def lecon_au_journal(a):
     if any("Écrire librement" in t for t in lit(a)):
         a.toucher("Écrire librement")
     montre(a, "Chapitre du programme")
+    pause(2)  # la fenêtre propose le chapitre prévu juste après s'être ouverte
     vus = lit(a)
     a.toucher(vus[vus.index("Chapitre du programme") + 1], -1)  # le choix du moment
     a.toucher(AIRES, -1)
@@ -127,7 +132,7 @@ def avancement(a):
     ouvrir_cours(a, AIRES)
     a.toucher(AIRES, -1)
     a.toucher("Ouvrir le chapitre", -1)
-    montre(a, "Calculer l'aire d'une figure simple")
+    montre(a, "Partir d'un plan type")
     a.ne_voit_plus("se télécharge")
 
 

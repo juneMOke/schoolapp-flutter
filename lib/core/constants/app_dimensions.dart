@@ -4317,6 +4317,6 @@ class AppDimensions {
   static const double crsChClassCardMin = 220.0;
   static const double crsChCell = 150.0;
   static const double crsChCellCompact = 54.0;
-  static const double crsChLeadMin = 110.0;
+  static const double crsChLeadMin = 104.0;
   static const double crsChFractionPart = 0.78;
 }
