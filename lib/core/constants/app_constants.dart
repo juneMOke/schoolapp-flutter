@@ -2311,6 +2311,11 @@ class AppConstants {
   static const String academicsProgrammesEndpoint =
       '/api/v1/academics/programmes';
 
+  /// Les journaux de classe de tous les enseignants, suivis par la direction
+  /// (`academics.journal.review`), en ligne.
+  static const String academicsTeacherJournalsEndpoint =
+      '/api/v1/academics/journaux';
+
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';
 

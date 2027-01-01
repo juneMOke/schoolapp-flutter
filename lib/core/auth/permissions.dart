@@ -267,6 +267,9 @@ enum Perm {
   // Fixer le programme de l'école (chapitres, ordre, leçons laissées de côté) :
   // la direction et le conseiller pédagogique, en ligne.
   academicsProgrammeManage('academics.programme.manage'),
+  // Journal des enseignants : lire la semaine de tous, viser, remarquer,
+  // relancer. La direction et le conseiller pédagogique, en ligne.
+  academicsJournalReview('academics.journal.review'),
   // Publier aux parents le sujet, le corrigé ou les notes d'une évaluation
   // (WhatsApp) : l'enseignant pour son cours ; `academics.publication.manage`
   // pour la direction, sur tout cours de l'école (sans garde de propriété).

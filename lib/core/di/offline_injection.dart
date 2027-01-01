@@ -29,6 +29,7 @@ import 'package:school_app_flutter/core/di/offline_modules/school_calendar_di.da
 import 'package:school_app_flutter/core/di/offline_modules/cotes_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/communication_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/school_programmes_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/teacher_journals_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/treasury_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_finance_offline_di.dart';
 import 'package:school_app_flutter/core/database/database_key_service.dart';
@@ -393,6 +394,7 @@ void registerOfflineModules(GetIt getIt) {
   registerAcademicsOffline(getIt); // Notes / Cours (academics + schedule)
   registerCourseProgramme(getIt); // Programme de cours — après academics
   registerSchoolProgrammes(getIt); // Orga pédagogique ▸ Programmes
+  registerTeacherJournals(getIt); // Journal des enseignants (direction)
   registerClassJournal(getIt); // Journal de classe — après le programme
   registerTeacherCourses(getIt); // Mes cours v2 — après le journal
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
