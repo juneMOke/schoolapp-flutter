@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/direction_touch.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_note.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/type_evaluation.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_marks.dart';
@@ -60,6 +61,9 @@ class TrackedEvaluation extends Equatable {
   /// Son cours est arrêté : plus rien n'est à faire ni à venir.
   final bool coursArrete;
 
+  /// Le dernier geste de la direction dessus ; nul si elle n'y a pas touché.
+  final DirectionTouch? direction;
+
   const TrackedEvaluation({
     required this.id,
     required this.coursId,
@@ -83,6 +87,7 @@ class TrackedEvaluation extends Equatable {
     this.cadreRejectionCode,
     this.annonceRejectionCode,
     this.coursArrete = false,
+    this.direction,
   });
 
   /// Une note saisie sur un brouillon l'annonce : le serveur fait de même.
@@ -152,6 +157,7 @@ class TrackedEvaluation extends Equatable {
     cadreRejectionCode,
     annonceRejectionCode,
     coursArrete,
+    direction,
   ];
 }
 

@@ -95,6 +95,7 @@ class NotationOfflineRepositoryImpl implements NotationRepository {
           pointsObtenus: request.pointsObtenus,
           commentaire: request.commentaire,
           motifCorrection: request.motifCorrection,
+          maxPoints: request.maxPoints,
         ),
       ],
     );

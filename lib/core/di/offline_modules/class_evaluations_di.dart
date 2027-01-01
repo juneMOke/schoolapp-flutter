@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
@@ -26,6 +27,7 @@ void registerClassEvaluations(GetIt getIt) {
     ..registerFactory(
       () => ClassEvaluationsCubit(
         repository: getIt<ClassEvaluationsRepository>(),
+        newId: getIt<IdGenerator>().newId,
         classes: ClassTimetableReader(
           getIt<Database>(),
           getIt<SyncMetaDao>(),

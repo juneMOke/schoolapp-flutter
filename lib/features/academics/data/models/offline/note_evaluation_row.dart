@@ -38,6 +38,10 @@ class NoteEvaluationRow extends Equatable {
   /// s'efface : l'historique vit au serveur.
   final String? motifCorrection;
 
+  /// Le maximum affiché à la saisie ; nul d'une note tirée du serveur ou
+  /// saisie par une version d'avant.
+  final double? maxPoints;
+
   const NoteEvaluationRow({
     required this.id,
     required this.evaluationId,
@@ -51,6 +55,7 @@ class NoteEvaluationRow extends Equatable {
     this.rejectionReason,
     this.commentaire,
     this.motifCorrection,
+    this.maxPoints,
   });
 
   static int? _asIntOrNull(Object? v) {
@@ -81,6 +86,7 @@ class NoteEvaluationRow extends Equatable {
         rejectionReason: map['rejection_reason'] as String?,
         commentaire: map['commentaire'] as String?,
         motifCorrection: map['motif_correction'] as String?,
+        maxPoints: _asDoubleOrNull(map['max_points']),
       );
 
   Map<String, Object?> toMap() => <String, Object?>{
@@ -96,6 +102,7 @@ class NoteEvaluationRow extends Equatable {
     'rejection_reason': rejectionReason,
     'commentaire': commentaire,
     'motif_correction': motifCorrection,
+    'max_points': maxPoints,
   };
 
   SyncState get syncState => SyncState.fromDbValue(syncStatus);
@@ -114,5 +121,6 @@ class NoteEvaluationRow extends Equatable {
     rejectionReason,
     commentaire,
     motifCorrection,
+    maxPoints,
   ];
 }

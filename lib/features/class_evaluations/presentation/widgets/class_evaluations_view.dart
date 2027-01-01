@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/class_evaluations/presentation/widgets/writes/direction_gestures.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
@@ -20,19 +21,29 @@ class ClassEvaluationsView extends StatelessWidget {
   final ClassEvaluationsCubit cubit;
   final DateTime today;
 
+  /// Les gestes s'écrivent en ligne.
+  final bool online;
+
   const ClassEvaluationsView({
     super.key,
     required this.state,
     required this.cubit,
     required this.today,
+    this.online = true,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final gestures = DirectionGestures.of(context, cubit, online: online);
     final (hero, body) = state.evaluationId != null
         ? (
-            SheetHero(state: state, cubit: cubit, today: today),
+            SheetHero(
+              state: state,
+              cubit: cubit,
+              today: today,
+              gestures: gestures,
+            ),
             _level(
               state.sheetLevel,
               (data) => SheetBody(
@@ -47,7 +58,7 @@ class ClassEvaluationsView extends StatelessWidget {
           )
         : state.courseId != null
         ? (
-            CourseLevelHero(state: state, cubit: cubit),
+            CourseLevelHero(state: state, cubit: cubit, gestures: gestures),
             _level(
               state.courseLevel,
               (data) => CourseLevelBody(

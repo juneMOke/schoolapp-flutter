@@ -237,6 +237,8 @@ class AcademicsLocalDataSource {
             if (note.commentaire != null) 'commentaire': note.commentaire,
             // Un motif pas encore envoyé survit à une nouvelle retouche.
             'motif_correction': ?note.motifCorrection,
+            // Un commentaire seul garde le maximum vu avec les points.
+            'max_points': ?note.maxPoints,
             'updated_at': effectiveUpdatedAt,
             'sync_status': SyncState.pendingSync.dbValue,
             'synced_at': null,

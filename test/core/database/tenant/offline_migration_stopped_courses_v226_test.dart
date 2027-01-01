@@ -14,7 +14,9 @@ void main() {
     await db.execute(
       'CREATE TABLE ref_cours (id TEXT PRIMARY KEY, sans_examen TEXT)',
     );
-    await db.execute('CREATE TABLE sync_meta (resource TEXT PRIMARY KEY)');
+    await db.execute(
+      'CREATE TABLE sync_meta (resource TEXT PRIMARY KEY, cursor TEXT)',
+    );
     for (final r in const [
       'academics_cours',
       'academics_cours@u1',

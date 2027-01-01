@@ -2140,7 +2140,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get evalRejectionExamNotAllowed => 'Rejetée : examen non autorisé';
 
   @override
-  String get evalRejectionMaxReached => 'Rejetée : plafond atteint';
+  String get evalRejectionMaxReached =>
+      'Rejetée : ce cours a déjà son examen sur ce semestre';
 
   @override
   String get evalRejectionGeneric => 'Rejetée par le serveur';
@@ -51150,10 +51151,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get crsNwDateMissing => 'Choisissez le jour de l\'épreuve.';
 
   @override
-  String get crsNwDayFull =>
-      'Cette classe a déjà son maximum d\'évaluations ce jour-là.';
-
-  @override
   String get crsNwExamTaken => 'L\'examen de cette classe existe déjà.';
 
   @override
@@ -51727,8 +51724,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'ce cours n\'a pas d\'examen sur cette période.';
 
   @override
-  String get crsEdReasonMax =>
-      'le maximum d\'épreuves est atteint pour ce jour ou cette période.';
+  String get crsEdReasonMax => 'ce cours a déjà son examen sur ce semestre.';
 
   @override
   String get crsEdReasonChapter => 'un chapitre n\'appartient pas à ce cours.';
@@ -54739,4 +54735,110 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get oevOffline =>
       'Hors connexion. Les évaluations se lisent en ligne.';
+
+  @override
+  String crsEdMarkToRetype(String points) {
+    return 'Le maximum a changé : $points à ressaisir';
+  }
+
+  @override
+  String crsEdMarksToRetype(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count notes n\'ont pas été prises : la direction a changé le maximum. Ressaisissez-les.',
+      one:
+          '$count note n\'a pas été prise : la direction a changé le maximum. Ressaisissez-la.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteRejectionMaxChanged =>
+      'Le maximum a changé : ressaisissez la note';
+
+  @override
+  String get crsDirPill => 'Par la direction';
+
+  @override
+  String get crsDirSomeone => 'La direction';
+
+  @override
+  String crsDirCreated(String by, String date) {
+    return '$by a créé cette évaluation le $date.';
+  }
+
+  @override
+  String crsDirModified(String by, String date) {
+    return '$by a modifié cette évaluation le $date.';
+  }
+
+  @override
+  String crsDirAnnounced(String by, String date) {
+    return '$by a annoncé cette évaluation aux parents le $date.';
+  }
+
+  @override
+  String crsDirDrafted(String by, String date) {
+    return '$by a repassé cette évaluation en brouillon le $date.';
+  }
+
+  @override
+  String crsDirNextDays(String classe) {
+    return 'Prochains jours de ce cours avec la $classe';
+  }
+
+  @override
+  String get crsDirEdit => 'Modifier';
+
+  @override
+  String get crsDirBackToDraft => 'Repasser en brouillon';
+
+  @override
+  String get crsDirBackToDraftDone =>
+      'Évaluation repassée en brouillon : les parents ne la voient plus.';
+
+  @override
+  String get crsDirNeedsSubject =>
+      'Complétez d\'abord le sujet, puis annoncez.';
+
+  @override
+  String get crsDirNotReady =>
+      'L\'assistant ne s\'est pas ouvert. Vérifiez votre connexion, puis réessayez.';
+
+  @override
+  String get crsDirNoAnswer =>
+      'Pas de réponse du serveur : on ne sait pas si c\'est enregistré. Réessayez, rien ne sera créé deux fois.';
+
+  @override
+  String get crsDirNoRight =>
+      'Vous n\'avez pas le droit de modifier les évaluations.';
+
+  @override
+  String get crsDirRetry => 'Réessayer';
+
+  @override
+  String get crsDirReasonExamTaken =>
+      'ce cours a déjà son examen sur ce semestre, peut-être encore en brouillon chez l\'enseignant.';
+
+  @override
+  String get crsDirGone => 'Cette évaluation ou ce cours n\'existe plus.';
+
+  @override
+  String crsDirRefused(String reason) {
+    return 'Refusé : $reason';
+  }
+
+  @override
+  String crsDirRefusedFor(String classe, String reason) {
+    return 'Refusé pour $classe : $reason';
+  }
+
+  @override
+  String get crsDirReasonChanged =>
+      'l\'évaluation a changé entre-temps. Fermez, relisez-la, puis recommencez.';
+
+  @override
+  String get crsDirReasonPast => 'la date est déjà passée.';
 }

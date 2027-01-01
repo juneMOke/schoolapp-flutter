@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dartz/dartz.dart' show Either;
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/class_evaluations/domain/entities/evaluation_writes.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/resource_sync_signals.dart';
 import 'package:school_app_flutter/features/class_evaluations/domain/entities/class_evaluations.dart';
@@ -19,12 +20,16 @@ class ClassEvaluationsCubit extends Cubit<ClassEvaluationsState> {
   final ClassEvaluationsRepository _repository;
   final Future<List<TimetableClassOption>> Function() _classes;
   final ResourceSyncSignals? _source;
+
+  /// Les ids de ce que la direction crée viennent de l'appareil.
+  final String Function() newId;
   void Function()? _unwatch;
   int _seq = 0;
 
   ClassEvaluationsCubit({
     required ClassEvaluationsRepository repository,
     required Future<List<TimetableClassOption>> Function() classes,
+    required this.newId,
     ResourceSyncSignals? source,
   }) : _repository = repository,
        _classes = classes,
@@ -173,6 +178,71 @@ class ClassEvaluationsCubit extends Cubit<ClassEvaluationsState> {
       ),
     );
     unawaited(load());
+  }
+
+  /// Ce que l'assistant doit savoir. Les examens de l'année, clos compris,
+  /// disent combien elle compte de semestres.
+  Future<Either<Failure, EvaluationPreparation>> prepare(String courseId) {
+    final course = state.courseLevel.data;
+    final exams = course?.courseId == courseId
+        ? course!.periods.where((p) => p.exam).length
+        : 0;
+    return _repository.preparation(courseId, semesters: exams < 2 ? 2 : exams);
+  }
+
+  /// Une seule classe : son évaluation s'ouvre. Plusieurs : le cours d'où l'on
+  /// vient se relit.
+  Future<Either<Failure, List<EvaluationSheet>>> create(
+    List<NewEvaluation> evaluations,
+  ) async {
+    final result = await _repository.create(evaluations);
+    if (result.isRight()) {
+      if (evaluations.length == 1) {
+        openEvaluation(
+          evaluations.single.id,
+          courseId: evaluations.single.courseId,
+        );
+      } else {
+        unawaited(load());
+      }
+    }
+    return result;
+  }
+
+  Future<Either<Failure, EvaluationSheet>> save(
+    EvaluationSheet sheet,
+    EvaluationChange change,
+  ) async => _written(sheet, await _repository.save(sheet, change));
+
+  Future<Either<Failure, EvaluationSheet>> announce(
+    EvaluationSheet sheet, {
+    required bool announced,
+  }) async =>
+      _written(sheet, await _repository.announce(sheet, announced: announced));
+
+  /// Ce que le serveur rend remplace l'écran. Dépassé par un autre geste,
+  /// l'écran se relit : le bouton porterait une version périmée.
+  Either<Failure, EvaluationSheet> _written(
+    EvaluationSheet before,
+    Either<Failure, EvaluationSheet> result,
+  ) {
+    if (isClosed || state.evaluationId != before.line.id) return result;
+    result.fold(
+      (failure) {
+        if (DirectionRefusal.codeOf(failure) != null) unawaited(load());
+      },
+      (sheet) {
+        final seq = ++_seq;
+        _set(
+          state.copyWith(
+            sheetLevel: Level.ready(sheet),
+            courseLevel: const Level(),
+          ),
+        );
+        unawaited(_readYear(seq));
+      },
+    );
+    return result;
   }
 
   /// D'une évaluation à son cours, d'un cours à la classe.

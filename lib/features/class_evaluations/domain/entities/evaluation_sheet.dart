@@ -1,4 +1,6 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/sujet/remise_devoir.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/direction_touch.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_note.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/sujet_question.dart';
 import 'package:school_app_flutter/features/class_evaluations/domain/entities/class_evaluations.dart';
@@ -41,6 +43,18 @@ class EvaluationSheet extends Equatable {
   final String? period;
   final int? minutes;
   final List<String> chapters;
+  final List<String> chapterIds;
+
+  /// Une sous-période, ou une période scolaire pour un examen : jamais les deux.
+  final String? periodId;
+  final String? semesterId;
+
+  /// La remise d'un devoir ; nulle pour les autres épreuves.
+  final RemiseDevoir? delivery;
+
+  /// Sans note, sans publication ni copie, à venir ou du jour.
+  final bool editable;
+  final DirectionTouch? direction;
   final List<String> programme;
   final String? instructions;
   final List<SujetQuestion> questions;
@@ -63,6 +77,12 @@ class EvaluationSheet extends Equatable {
     this.period,
     this.minutes,
     this.chapters = const [],
+    this.chapterIds = const [],
+    this.periodId,
+    this.semesterId,
+    this.delivery,
+    this.editable = false,
+    this.direction,
     this.programme = const [],
     this.instructions,
     this.questions = const [],
@@ -83,6 +103,8 @@ class EvaluationSheet extends Equatable {
     line,
     version,
     courseId,
+    editable,
+    direction,
     subjectPublished,
     answersPublished,
     marksPublished,

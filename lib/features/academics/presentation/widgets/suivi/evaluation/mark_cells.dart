@@ -347,18 +347,23 @@ class MarkStudent extends StatelessWidget {
                   ),
                 ),
               ),
+              // Écrit, pas en infobulle : une tablette n'a pas de survol.
+              if (student.rejectionReason case final reason?)
+                Text(
+                  switch (student.pointsObtenus) {
+                    final points? when student.toRetype =>
+                      l10n.crsEdMarkToRetype(
+                        SuiviLabels.points(context, points),
+                      ),
+                    _ => noteRejectionLabel(l10n, reason),
+                  },
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.error,
+                  ),
+                ),
             ],
           ),
         ),
-        if (student.rejectionReason case final reason?)
-          Tooltip(
-            message: noteRejectionLabel(l10n, reason),
-            child: const Icon(
-              Icons.error_outline_rounded,
-              size: AppDimensions.agendaActionIcon,
-              color: AppColors.error,
-            ),
-          ),
       ],
     );
   }

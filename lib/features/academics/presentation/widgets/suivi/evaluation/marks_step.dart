@@ -84,6 +84,7 @@ class MarksStep extends StatelessWidget {
     }
     final published = eval.publications.notes;
     final open = eval.canGradeOn(today);
+    final toRetype = state.rows.where((row) => row.note.toRetype).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.lg,
@@ -92,6 +93,7 @@ class MarksStep extends StatelessWidget {
           EteeloNotice.warning(
             l10n.crsEdNotYet(SuiviLabels.date(context, eval.date)),
           ),
+        if (toRetype > 0) EteeloNotice.error(l10n.crsEdMarksToRetype(toRetype)),
         ListenableBuilder(
           listenable: draft,
           builder: (context, _) {

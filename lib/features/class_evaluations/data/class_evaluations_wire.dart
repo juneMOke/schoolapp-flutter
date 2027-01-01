@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/academics/domain/entities/sujet/remise_devoir.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/direction_touch.dart';
 import 'package:school_app_flutter/core/helpers/json_fields.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/sujet/sujet_codecs.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_note.dart';
@@ -84,6 +86,14 @@ abstract final class ClassEvaluationsWire {
       period: json.text('periode'),
       minutes: json.integer('dureeMinutes'),
       chapters: _all(json['chapitres'], (c) => c.text('titre')),
+      chapterIds: _all(json['chapitres'], (c) => c.text('id')),
+      periodId: json.text('sousPeriodeId'),
+      semesterId: json.text('periodeScolaireId'),
+      delivery: json['type'] == 'DEVOIR'
+          ? RemiseDevoir.fromJson(json.cast<String, dynamic>())
+          : null,
+      editable: json.flag('modifiable') ?? false,
+      direction: DirectionTouch.fromJson(json['direction']),
       programme: json.texts('programme'),
       instructions: json.text('consignes'),
       questions: SujetCodecs.questionsFromJson(json['questions']),

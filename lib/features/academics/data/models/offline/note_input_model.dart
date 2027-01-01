@@ -22,6 +22,9 @@ class NoteInputModel extends Equatable {
   /// Motif d'une note corrigée après publication.
   final String? motifCorrection;
 
+  /// Le maximum affiché à la saisie ; omis quand on ne le connaît pas.
+  final double? maxPoints;
+
   const NoteInputModel({
     required this.evaluationId,
     required this.studentId,
@@ -30,6 +33,7 @@ class NoteInputModel extends Equatable {
     required this.updatedAt,
     this.commentaire,
     this.motifCorrection,
+    this.maxPoints,
   });
 
   /// `updatedAt` local (epoch ms) → ISO.
@@ -41,6 +45,7 @@ class NoteInputModel extends Equatable {
     updatedAt: EpochIsoHelper.toIso(row.updatedAt),
     commentaire: row.commentaire,
     motifCorrection: row.motifCorrection,
+    maxPoints: row.maxPoints,
   );
 
   factory NoteInputModel.fromJson(Map<String, dynamic> json) => NoteInputModel(
@@ -51,6 +56,7 @@ class NoteInputModel extends Equatable {
     updatedAt: json['updatedAt'] as String,
     commentaire: json['commentaire'] as String?,
     motifCorrection: json['motifCorrection'] as String?,
+    maxPoints: (json['maxPoints'] as num?)?.toDouble(),
   );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -63,6 +69,7 @@ class NoteInputModel extends Equatable {
     // Omis plutôt que `null` : le serveur garde alors le commentaire.
     'commentaire': ?commentaire,
     'motifCorrection': ?motifCorrection,
+    'maxPoints': ?maxPoints,
   };
 
   /// `updatedAt` (ISO) reconstruit en epoch ms — la valeur POUSSÉE, base de la
@@ -78,5 +85,6 @@ class NoteInputModel extends Equatable {
     updatedAt,
     commentaire,
     motifCorrection,
+    maxPoints,
   ];
 }

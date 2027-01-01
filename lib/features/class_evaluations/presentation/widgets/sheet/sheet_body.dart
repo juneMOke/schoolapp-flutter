@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluation/direction_notice.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_cadre.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_sujet.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluation/subject_panel.dart';
@@ -28,7 +29,19 @@ class SheetBody extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => switch (tab) {
+  Widget build(BuildContext context) {
+    final touch = data.marksPublished == null ? data.direction : null;
+    if (touch == null) return _tab();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DirectionNotice(touch: touch),
+        _tab(),
+      ],
+    );
+  }
+
+  Widget _tab() => switch (tab) {
     SheetTab.subject => SubjectPanel(
       sujet: EvaluationSujet(
         cadre: EvaluationCadre(

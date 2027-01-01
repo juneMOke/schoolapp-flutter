@@ -3,6 +3,7 @@
 // keyset par cours, curseurs INDÉPENDANTS. Réponses serveur → lignes locales
 // SYNCED à l'application (le DAO skippe les lignes PENDING_SYNC).
 
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/direction_touch.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/evaluation_row.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/note_evaluation_row.dart';
 import 'package:school_app_flutter/core/helpers/json_fields.dart';
@@ -106,6 +107,7 @@ class EvaluationDeltaDto {
   final String? cadreClientUpdatedAt;
   final String? sourceEvaluationId;
   final bool variante;
+  final DirectionTouch? direction;
 
   const EvaluationDeltaDto({
     required this.id,
@@ -134,6 +136,7 @@ class EvaluationDeltaDto {
     this.cadreClientUpdatedAt,
     this.sourceEvaluationId,
     this.variante = false,
+    this.direction,
   });
 
   factory EvaluationDeltaDto.fromJson(Map<String, dynamic> j) =>
@@ -175,6 +178,7 @@ class EvaluationDeltaDto {
         cadreClientUpdatedAt: j.text('cadreClientUpdatedAt'),
         sourceEvaluationId: j.text('sourceEvaluationId'),
         variante: j.flag('variante') ?? false,
+        direction: DirectionTouch.fromJson(j['direction']),
       );
 
   EvaluationRow toLocalRow(int syncedAt) {
@@ -198,6 +202,7 @@ class EvaluationDeltaDto {
       annonceLe: _isoToMs(annonceLe),
       sourceEvaluationId: sourceEvaluationId,
       variante: variante,
+      direction: direction,
     );
   }
 

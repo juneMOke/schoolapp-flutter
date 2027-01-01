@@ -125,7 +125,11 @@ void main() {
         '/api/v1/academics/evaluations/e/suivi': ceSheetBody(),
       };
       when(
-        () => dio.get<Object?>(any(), options: any(named: 'options')),
+        () => dio.request<Object?>(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+        ),
       ).thenAnswer((call) async {
         final path = call.positionalArguments.first as String;
         return Response(
@@ -168,6 +172,7 @@ void main() {
       final cubit = ClassEvaluationsCubit(
         repository: repository,
         classes: () async => classes,
+        newId: () => 'n',
         source: source,
       );
       addTearDown(cubit.close);

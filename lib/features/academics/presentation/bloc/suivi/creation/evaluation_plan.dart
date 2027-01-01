@@ -16,7 +16,7 @@ import 'package:school_app_flutter/features/academics/presentation/widgets/eval/
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce qui empêche de donner l'épreuve à une classe, ce jour-là.
-enum ClassIssue { dateMissing, dayFull, examTaken, examNone }
+enum ClassIssue { dateMissing, examTaken, examNone }
 
 /// L'épreuve en préparation : son type, ses classes et leurs dates, son
 /// barème, sa période, son programme et son sujet.
@@ -41,6 +41,7 @@ class EvaluationPlan extends ChangeNotifier {
     required this.today,
     required String Function() newId,
     CoursePeriod? period,
+    this.byDirection = false,
   }) : courses = [course, ...all.where(course.isParallelTo)],
        sujet = SujetDraftController(
          initial: EvaluationSujet(
@@ -78,6 +79,7 @@ class EvaluationPlan extends ChangeNotifier {
     required String Function() newId,
     CourseTracking? target,
     this.variante = false,
+    this.byDirection = false,
   }) : courses = [course, ?target],
        original = eval,
        sujet = SujetDraftController(
@@ -106,6 +108,9 @@ class EvaluationPlan extends ChangeNotifier {
 
   /// L'évaluation de départ ; nulle à la création.
   final TrackedEvaluation? original;
+
+  /// La direction écrit sur le cours d'un enseignant : jamais un jour passé.
+  final bool byDirection;
 
   /// Le sujet donné ailleurs a changé d'ordre.
   bool variante;
@@ -189,8 +194,7 @@ class EvaluationPlan extends ChangeNotifier {
       return ClassIssue.examNone;
     }
     if (dateOf(c) == null) return ClassIssue.dateMissing;
-    if (!rules.isPlafondReached) return null;
-    return isExam ? ClassIssue.examTaken : ClassIssue.dayFull;
+    return rules.isExamTaken ? ClassIssue.examTaken : null;
   }
 
   /// L'épreuve garde sa place : elle ne se compte pas contre elle-même.
@@ -207,6 +211,9 @@ class EvaluationPlan extends ChangeNotifier {
         dateOf(c) != null &&
         (isExam || dateOf(c) == from.date);
   }
+
+  /// Le premier jour qu'on peut choisir.
+  DateTime get firstDay => byDirection ? today : DateTime(today.year - 1);
 
   bool get periodReady => _period != null && !_period!.closed;
 

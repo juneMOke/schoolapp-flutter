@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/class_evaluations/presentation/widgets/writes/direction_gestures.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/banner/cours_hero.dart';
@@ -13,7 +14,14 @@ class CourseLevelHero extends StatelessWidget {
   final ClassEvaluationsState state;
   final ClassEvaluationsCubit cubit;
 
-  const CourseLevelHero({super.key, required this.state, required this.cubit});
+  final DirectionGestures? gestures;
+
+  const CourseLevelHero({
+    super.key,
+    required this.state,
+    required this.cubit,
+    this.gestures,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +57,13 @@ class CourseLevelHero extends StatelessWidget {
             CoursHeroMeta(Icons.block_rounded, l10n.crsEvStoppedShort),
         ],
       ],
+      action: gestures == null || data == null || data.stopped
+          ? null
+          : DirectionButton(
+              label: l10n.crsEvNew,
+              icon: Icons.add_rounded,
+              onPressed: (context) => gestures!.create(context, data.courseId),
+            ),
       blocks: [
         if (data != null)
           HeroTabs<CourseTab>(

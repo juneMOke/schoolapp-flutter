@@ -212,7 +212,10 @@ const TableSchema evaluationTable = TableSchema(
       cadre_rejection_code TEXT,
       annonce_pending TEXT,
       annonce_updated_at INTEGER,
-      annonce_rejection_code TEXT
+      annonce_rejection_code TEXT,
+      direction_gesture TEXT,
+      direction_by TEXT,
+      direction_at TEXT
     )
   ''',
   createIndexSql: [
@@ -267,6 +270,7 @@ const TableSchema noteEvaluationTable = TableSchema(
       rejection_reason TEXT,
       commentaire TEXT,
       motif_correction TEXT,
+      max_points REAL,
       UNIQUE (evaluation_id, student_id)
     )
   ''',

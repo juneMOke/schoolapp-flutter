@@ -107,8 +107,10 @@ void main() {
   late List<List<SujetQuestion>> writtenSubjects;
   late EvaluationsCubit cubit;
   late Map<String, (StatutNote, double?)> notes;
+  late Map<String, String> refusals;
   void Function()? onSent;
   var ids = 0;
+  var pulls = 0;
 
   setUpAll(() {
     registerFallbackValue(
@@ -133,6 +135,8 @@ void main() {
     created = [];
     writtenSubjects = [];
     notes = {};
+    refusals = {};
+    pulls = 0;
     onSent = null;
     ids = 0;
     when(
@@ -166,6 +170,7 @@ void main() {
             middleName: 'ILUNGA',
             statut: notes['s$i']?.$1,
             pointsObtenus: notes['s$i']?.$2,
+            rejectionReason: refusals['s$i'],
           ),
       ]),
     );
@@ -219,7 +224,10 @@ void main() {
     final all = courses ?? suiviCourses;
     cubit = EvaluationsCubit(
       read: () async => Right(all),
-      pull: () async => null,
+      pull: () async {
+        pulls++;
+        return null;
+      },
       schoolToday: () => suiviToday,
       mainResource: 'x',
     )..emit(suiviReady.copyWith(courses: all, evaluationId: id, step: step));
@@ -355,6 +363,25 @@ void main() {
         [('s0', 7.5)],
       );
       expect(saved.single.motifCorrection, isNull);
+    });
+
+    testWidgets('maximum changé : le refus se lit, la note se retape', (
+      tester,
+    ) async {
+      notes = {'s0': (StatutNote.notee, 7)};
+      refusals = {'s0': 'MAX_CHANGED'};
+      await open(tester, host('e3'));
+      expect(find.text('Le maximum a changé : 7 à ressaisir'), findsOneWidget);
+      expect(find.textContaining("1 note n'a pas été prise"), findsOneWidget);
+      // Le nouveau maximum se tire aussitôt, une seule fois.
+      expect(pulls, 1);
+      expect(tester.widget<TextField>(field(0)).controller?.text, isEmpty);
+      // La même note se retape.
+      await tester.enterText(field(0), '7');
+      await settle(tester);
+      await tap(tester, find.text('Enregistrer'));
+      expect([for (final r in saved) r.pointsObtenus], [7]);
+      expect(pulls, 1);
     });
 
     testWidgets('corriger une note publiée demande un motif', (tester) async {
@@ -580,6 +607,18 @@ void main() {
         }
         await tester.pumpWidget(const SizedBox());
       }
+      refusals = {'s0': 'MAX_CHANGED', 's1': 'PERIODE_CLOSE'};
+      await CaptureBench.pump(
+        tester,
+        host('e3', step: EvaluationStep.notes),
+        size: size,
+        textScale: scale,
+      );
+      await settle(tester);
+      expect(tester.takeException(), isNull, reason: '$name refusees');
+      await CaptureBench.shoot(tester, 'ev_${name}_refusees');
+      await tester.pumpWidget(const SizedBox());
+      refusals = {};
       for (final (shot, label) in [
         ('bareme', 'Date et barème'),
         ('donner', 'Donner à une autre classe'),

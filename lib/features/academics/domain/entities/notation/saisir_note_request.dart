@@ -27,12 +27,17 @@ class SaisirNoteRequest extends Equatable {
   /// Pourquoi une note déjà publiée change ; `null` hors correction.
   final String? motifCorrection;
 
+  /// Le maximum affiché à la saisie : si la direction l'a changé depuis, le
+  /// serveur refuse la note au lieu de la lire sur un autre barème.
+  final double? maxPoints;
+
   const SaisirNoteRequest._({
     required this.studentId,
     required this.statut,
     this.pointsObtenus,
     this.commentaire,
     this.motifCorrection,
+    this.maxPoints,
   });
 
   /// Construit la requête pour [statut], en appliquant les invariants ci-dessus.
@@ -42,6 +47,7 @@ class SaisirNoteRequest extends Equatable {
     double? pointsObtenus,
     String? commentaire,
     String? motifCorrection,
+    double? maxPoints,
   }) {
     if (studentId.isEmpty) {
       throw ArgumentError.value(
@@ -65,6 +71,7 @@ class SaisirNoteRequest extends Equatable {
           pointsObtenus: pointsObtenus,
           commentaire: commentaire,
           motifCorrection: motifCorrection,
+          maxPoints: maxPoints,
         );
       case StatutNote.absentJustifie:
       case StatutNote.absentNonJustifie:
@@ -75,6 +82,7 @@ class SaisirNoteRequest extends Equatable {
           statut: statut,
           commentaire: commentaire,
           motifCorrection: motifCorrection,
+          maxPoints: maxPoints,
         );
       case StatutNote.unknown:
         throw ArgumentError.value(
@@ -92,5 +100,6 @@ class SaisirNoteRequest extends Equatable {
     statut,
     commentaire,
     motifCorrection,
+    maxPoints,
   ];
 }

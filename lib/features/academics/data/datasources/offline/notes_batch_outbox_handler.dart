@@ -10,6 +10,8 @@ import 'package:school_app_flutter/core/offline/sync_engine.dart'
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/academics_local_data_source.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/academics_notes_sync_api.dart';
+import 'package:school_app_flutter/features/academics/data/datasources/offline/sujet/evaluation_sujet_outbox_handler.dart'
+    show kEvaluationSujetAggregateType;
 import 'package:school_app_flutter/features/academics/data/models/offline/notes_batch_push_models.dart';
 import 'package:school_app_flutter/features/academics/data/repositories/offline/notes_offline_repository_impl.dart'
     show kNotesBatchAggregateType;
@@ -104,11 +106,15 @@ class NotesBatchOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
       final ficheAhead = await outbox?.hasOlderPending(
         entryId: entry.id,
         aggregateId: entry.aggregateId,
-        types: {EvaluationGesture.cadre.aggregateType},
+        types: {
+          EvaluationGesture.cadre.aggregateType,
+          // Le barème part avec le sujet : les notes le suivent.
+          kEvaluationSujetAggregateType,
+        },
       );
       if (ficheAhead ?? false) {
         return const OutboxDispatchResult.blocked(
-          'La fiche de l’évaluation part avant ses notes',
+          'La fiche et le sujet partent avant les notes',
         );
       }
 

@@ -234,7 +234,9 @@ class _ClassCardState extends State<_ClassCard> {
       children: [
         if (_days.isNotEmpty) ...[
           Text(
-            l10n.crsNwNextDays(ClassroomIdentity.inText(_course.className)),
+            (_plan.byDirection ? l10n.crsDirNextDays : l10n.crsNwNextDays)(
+              ClassroomIdentity.inText(_course.className),
+            ),
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -263,7 +265,7 @@ class _ClassCardState extends State<_ClassCard> {
             label: _days.isEmpty ? l10n.crsNwPickDate : l10n.crsNwOtherDate,
             placeholder: l10n.evalCreateFieldDateHint,
             value: proposed ? null : date,
-            firstDate: DateTime(_plan.today.year - 1),
+            firstDate: _plan.firstDay,
             lastDate: DateTime(_plan.today.year + 1, 12, 31),
             initialPickerDate: _plan.today,
             onChanged: (day) => _plan.setDate(_course, day),
@@ -273,7 +275,6 @@ class _ClassCardState extends State<_ClassCard> {
         if (issue != null && (widget.showIssues || date != null))
           CreationIssue(switch (issue) {
             ClassIssue.dateMissing => l10n.crsNwDateMissing,
-            ClassIssue.dayFull => l10n.crsNwDayFull,
             ClassIssue.examTaken => l10n.crsNwExamTaken,
             ClassIssue.examNone => l10n.crsNwExamNone,
           }),

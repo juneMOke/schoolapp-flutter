@@ -23,6 +23,9 @@ class EvaluationWizard extends StatefulWidget {
   final String title;
   final CourseDays days;
   final bool busy;
+
+  /// Un envoi resté sans réponse : on le renvoie tel quel, ou on ferme.
+  final bool frozen;
   final List<Widget> actions;
 
   const EvaluationWizard({
@@ -32,6 +35,7 @@ class EvaluationWizard extends StatefulWidget {
     required this.days,
     required this.busy,
     required this.actions,
+    this.frozen = false,
   });
 
   @override
@@ -103,7 +107,7 @@ class _EvaluationWizardState extends State<EvaluationWizard> {
         ),
         // Un enregistrement commencé ne change plus : on le termine.
         body: AbsorbPointer(
-          absorbing: widget.busy,
+          absorbing: widget.busy || widget.frozen,
           child: EtStepSwitcher(
             stepKey: _step,
             forward: _forward,

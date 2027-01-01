@@ -2127,7 +2127,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get evalRejectionExamNotAllowed => 'Rejected: exam not allowed';
 
   @override
-  String get evalRejectionMaxReached => 'Rejected: cap reached';
+  String get evalRejectionMaxReached =>
+      'Rejected: this course already has its exam for this term';
 
   @override
   String get evalRejectionGeneric => 'Rejected by the server';
@@ -50641,10 +50642,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crsNwDateMissing => 'Choose the day of the test.';
 
   @override
-  String get crsNwDayFull =>
-      'This class already has its maximum number of evaluations that day.';
-
-  @override
   String get crsNwExamTaken => 'This class already has its exam.';
 
   @override
@@ -51212,7 +51209,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crsEdReasonMax =>
-      'the maximum number of tests is reached for this day or period.';
+      'this course already has its exam for this term.';
 
   @override
   String get crsEdReasonChapter => 'a chapter does not belong to this course.';
@@ -54174,4 +54171,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oevOffline => 'Offline. Assessments are read online.';
+
+  @override
+  String crsEdMarkToRetype(String points) {
+    return 'The maximum changed: $points to enter again';
+  }
+
+  @override
+  String crsEdMarksToRetype(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count marks were not taken: management changed the maximum. Enter them again.',
+      one:
+          '$count mark was not taken: management changed the maximum. Enter it again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteRejectionMaxChanged =>
+      'The maximum has changed: enter the mark again';
+
+  @override
+  String get crsDirPill => 'By the school office';
+
+  @override
+  String get crsDirSomeone => 'The school office';
+
+  @override
+  String crsDirCreated(String by, String date) {
+    return '$by created this evaluation on $date.';
+  }
+
+  @override
+  String crsDirModified(String by, String date) {
+    return '$by changed this evaluation on $date.';
+  }
+
+  @override
+  String crsDirAnnounced(String by, String date) {
+    return '$by announced this evaluation to parents on $date.';
+  }
+
+  @override
+  String crsDirDrafted(String by, String date) {
+    return '$by moved this evaluation back to draft on $date.';
+  }
+
+  @override
+  String crsDirNextDays(String classe) {
+    return 'Next days of this course with $classe';
+  }
+
+  @override
+  String get crsDirEdit => 'Edit';
+
+  @override
+  String get crsDirBackToDraft => 'Back to draft';
+
+  @override
+  String get crsDirBackToDraftDone =>
+      'Evaluation back to draft: parents no longer see it.';
+
+  @override
+  String get crsDirNeedsSubject => 'Complete the subject first, then announce.';
+
+  @override
+  String get crsDirNotReady =>
+      'The assistant did not open. Check your connection and try again.';
+
+  @override
+  String get crsDirNoAnswer =>
+      'No answer from the server: we cannot tell whether it was saved. Try again, nothing will be created twice.';
+
+  @override
+  String get crsDirNoRight => 'You are not allowed to change evaluations.';
+
+  @override
+  String get crsDirRetry => 'Try again';
+
+  @override
+  String get crsDirReasonExamTaken =>
+      'this course already has its exam for this term, perhaps still a draft with the teacher.';
+
+  @override
+  String get crsDirGone => 'This evaluation or course no longer exists.';
+
+  @override
+  String crsDirRefused(String reason) {
+    return 'Refused: $reason';
+  }
+
+  @override
+  String crsDirRefusedFor(String classe, String reason) {
+    return 'Refused for $classe: $reason';
+  }
+
+  @override
+  String get crsDirReasonChanged =>
+      'the evaluation has changed in the meantime. Close, read it again, then retry.';
+
+  @override
+  String get crsDirReasonPast => 'the date has already passed.';
 }

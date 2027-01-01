@@ -72,6 +72,7 @@ class TrackedEvaluationReader {
           cadreRejectionCode: row.cadreRejectionCode,
           annonceRejectionCode: row.annonceRejectionCode,
           coursArrete: stopped,
+          direction: row.direction,
           statuts: {
             for (final n in notes[row.id] ?? const <NoteEvaluationRow>[])
               n.studentId: StatutNoteX.fromApiValue(n.statut),

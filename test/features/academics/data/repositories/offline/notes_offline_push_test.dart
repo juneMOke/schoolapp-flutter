@@ -279,4 +279,74 @@ void main() {
       expect(result.outcome, OutboxDispatchOutcome.retry);
     });
   });
+
+  group('le maximum vu à la saisie', () {
+    Future<Map<String, dynamic>> sent() async {
+      final entry = (await outbox.pendingAll()).single;
+      return NotesBatchPushRequestModel.fromJsonString(
+        entry.payload,
+      ).notes.single.toJson();
+    }
+
+    test('part avec la note, et un commentaire seul le garde', () async {
+      await insertEval('SYNCED');
+      await repo.saveNotes(
+        evaluationId: 'ev-1',
+        notes: const [
+          NoteSaveInput(
+            studentId: 's1',
+            statut: 'NOTEE',
+            pointsObtenus: 12,
+            maxPoints: 20,
+          ),
+        ],
+      );
+      expect((await sent())['maxPoints'], 20);
+      await repo.saveNotes(
+        evaluationId: 'ev-1',
+        notes: const [
+          NoteSaveInput(
+            studentId: 's1',
+            statut: 'NOTEE',
+            pointsObtenus: 12,
+            commentaire: 'Bien',
+          ),
+        ],
+      );
+      expect(await sent(), containsPair('maxPoints', 20));
+      expect(await sent(), containsPair('commentaire', 'Bien'));
+    });
+
+    test('un sujet en attente part avant les notes', () async {
+      await insertEval('SYNCED');
+      await outbox.enqueue(
+        const OutboxEntry(
+          id: 'sujet',
+          aggregateType: 'ACADEMICS_EVALUATION_SUJET',
+          aggregateId: 'ev-1',
+          operation: OutboxOperation.upsert,
+          payload: '{}',
+          createdAt: 500,
+        ),
+      );
+      await repo.saveNotes(
+        evaluationId: 'ev-1',
+        notes: const [
+          NoteSaveInput(studentId: 's1', statut: 'NOTEE', pointsObtenus: 12),
+        ],
+      );
+      final entry = (await outbox.pendingAll()).firstWhere(
+        (e) => e.aggregateType == 'ACADEMICS_NOTES_BATCH',
+      );
+      final result = await NotesBatchOutboxHandler(
+        syncApi: syncApi,
+        localDataSource: local,
+        requiredAuth: auth,
+        currentUser: CurrentUserContext()..set('teacher-uid'),
+        outbox: outbox,
+      ).dispatch(entry);
+      expect(result.outcome, OutboxDispatchOutcome.blocked);
+      verifyNever(() => syncApi.submitNotes(any(), any()));
+    });
+  });
 }

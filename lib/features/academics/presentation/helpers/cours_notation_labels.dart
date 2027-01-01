@@ -63,6 +63,7 @@ String noteRejectionLabel(AppLocalizations l10n, String reason) =>
       'PERIODE_CLOSE' => l10n.noteRejectionPeriodeClose,
       'COURS_STOPPED' => l10n.noteRejectionStopped,
       'NO_EXAM' => l10n.noteRejectionNoExam,
+      'MAX_CHANGED' => l10n.noteRejectionMaxChanged,
       'EVALUATION_CONTEXT_UNAVAILABLE' => l10n.noteRejectionContextUnavailable,
       'INVALID_NOTE_POINTS_MISSING' => l10n.noteRejectionPointsMissing,
       'INVALID_NOTE_POINTS_OUT_OF_RANGE' => l10n.noteRejectionPointsOutOfRange,
