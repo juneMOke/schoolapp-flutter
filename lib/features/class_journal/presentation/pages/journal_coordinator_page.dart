@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_holding.dart';
+import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_calendar.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/widgets/states/journal_states.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_teachers_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_direction_page.dart';
@@ -13,7 +15,9 @@ import 'package:school_app_flutter/features/course_programme/presentation/widget
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
 
 /// Le journal de classe selon qui regarde :
-/// - la direction (`teacher.read`) : le journal d'un professeur, lu en ligne,
+/// - qui vise les journaux (`academics.journal.review`) est mené au Journal des
+///   enseignants, à la semaine demandée ;
+/// - sans ce droit, la direction (`teacher.read`) : le journal d'un professeur, lu en ligne,
 ///   en lecture seule. Elle détient aussi `academics.programme.write`
 ///   (gabarit `FULL_SCHOOL_ACCESS`) : c'est `teacher.read`, absent du gabarit
 ///   `TEACHER`, qui la distingue ;
@@ -25,6 +29,13 @@ class JournalCoordinatorPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PermissionHoldingBuilder(
+    requires: const [Perm.academicsJournalReview],
+    builder: (context, review) => review == PermissionHolding.granted
+        ? const _ToTeacherJournals()
+        : _reader(),
+  );
+
+  Widget _reader() => PermissionHoldingBuilder(
     requires: const [Perm.teacherRead],
     builder: (context, read) {
       if (read == PermissionHolding.granted) {
@@ -45,6 +56,32 @@ class JournalCoordinatorPage extends StatelessWidget {
       );
     },
   );
+}
+
+/// Un passage : l'écran d'arrivée remplace celui-ci.
+class _ToTeacherJournals extends StatefulWidget {
+  const _ToTeacherJournals();
+
+  @override
+  State<_ToTeacherJournals> createState() => _ToTeacherJournalsState();
+}
+
+class _ToTeacherJournalsState extends State<_ToTeacherJournals> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      CoursNavigation.openTeacherJournals(
+        context,
+        day: CoursNavigation.requestedDay(context),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      const AppPageBackground(child: JournalSkeleton());
 }
 
 class _OwnJournal extends StatelessWidget {
