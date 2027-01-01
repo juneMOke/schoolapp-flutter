@@ -61,4 +61,15 @@ class ClassCoursesRepositoryImpl implements ClassCoursesRepository {
       'version': course.version,
     },
   );
+
+  @override
+  Future<Either<Failure, ClassCourse>> setStopped(
+    ClassCourse course, {
+    required bool stopped,
+  }) => _call(
+    'PUT',
+    AppConstants.academicsCourseStopEndpoint(course.id),
+    ClassCoursesWire.course,
+    body: {'arrete': stopped, 'version': course.version},
+  );
 }

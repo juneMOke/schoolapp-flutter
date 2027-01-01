@@ -52,7 +52,7 @@ class ClassCoursesHero extends StatelessWidget {
       ],
       blocks: [
         if (classes.length > 1) _choices(context, l10n, classes),
-        if (data != null && data.active.isNotEmpty) _figures(context, l10n),
+        if (data != null && data.all.isNotEmpty) _figures(context, l10n),
       ],
     );
   }

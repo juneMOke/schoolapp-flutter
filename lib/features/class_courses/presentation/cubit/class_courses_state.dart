@@ -55,6 +55,13 @@ class ClassCoursesState extends Equatable {
       ) ??
       const [];
 
+  /// Les cours arrêtés, sous la liste complète.
+  List<ClassCourse> get stopped => [
+    if (view == CoursesView.all)
+      for (final c in data?.all ?? const <ClassCourse>[])
+        if (c.stopped) c,
+  ];
+
   ClassCoursesState copyWith({
     List<TimetableClassOption>? classes,
     String? Function()? classroomId,

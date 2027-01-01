@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/course_state.dart';
 import 'package:school_app_flutter/features/class_courses/domain/entities/class_courses.dart';
 import 'package:school_app_flutter/features/class_courses/domain/repositories/class_courses_repository.dart';
@@ -36,6 +37,15 @@ abstract final class ClassCourseLabels {
     return '${day.substring(0, 3)} ${session.start}';
   }
 
+  /// « Arrêté le 5 janvier », au jour de l'école.
+  static String? stopped(BuildContext context, ClassCourse course) =>
+      switch (course.stoppedAt) {
+        final at? => AppLocalizations.of(
+          context,
+        )!.occStoppedOn(TimetableDates.day(context, SchoolTime.today(at))),
+        null => null,
+      };
+
   static String programme(AppLocalizations l10n, ClassCourse course) => [
     l10n.occChapters(course.chapters),
     if (course.chapters > 0)
@@ -49,6 +59,7 @@ abstract final class ClassCourseLabels {
         CourseRefusal.changed => l10n.occErrChanged,
         CourseRefusal.teacher => l10n.occErrTeacher,
         CourseRefusal.hours => l10n.occErrHours,
+        CourseRefusal.closing => l10n.occErrClosing,
         _ => switch (CourseErrorType.of(failure)) {
           CourseErrorType.network => l10n.occErrOffline,
           CourseErrorType.forbidden => l10n.occErrForbidden,

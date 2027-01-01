@@ -2331,6 +2331,8 @@ class AppConstants {
       '/api/v1/academics/cours/$courseId/enseignants';
   static String academicsCourseAssignmentEndpoint(String courseId) =>
       '/api/v1/academics/cours/$courseId/affectation';
+  static String academicsCourseStopEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/arret';
 
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';

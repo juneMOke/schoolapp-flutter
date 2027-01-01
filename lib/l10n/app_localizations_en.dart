@@ -51926,6 +51926,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String get occEmptyHint => 'This class’s grid has no course.';
 
   @override
+  String get occStop => 'Stop';
+
+  @override
+  String get occResume => 'Resume';
+
+  @override
+  String occStopTitle(String name) {
+    return 'Stop $name?';
+  }
+
+  @override
+  String occResumeTitle(String name) {
+    return 'Resume $name?';
+  }
+
+  @override
+  String get occStopNotice =>
+      'A course is never deleted: its marks and assessments are kept, and you can resume it.';
+
+  @override
+  String occStopSessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sessions leave the timetable',
+      one: '$n session leaves the timetable',
+      zero: '$n sessions leave the timetable',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occStopTeacher(String name) {
+    return '$name can still read the marks';
+  }
+
+  @override
+  String get occStopMarked =>
+      'Periods and exams already marked still count in the report card';
+
+  @override
+  String get occStopUnmarked =>
+      'Those without any mark leave the calculation, for the whole class';
+
+  @override
+  String get occStopSealed => 'Report cards already closed do not change';
+
+  @override
+  String get occResumeCounts =>
+      'All its periods count in the report card again';
+
+  @override
+  String get occResumeSessions =>
+      'Its sessions have to be placed in the timetable again';
+
+  @override
+  String get occStopConfirm => 'Stop the course';
+
+  @override
+  String get occResumeConfirm => 'Resume the course';
+
+  @override
+  String occStoppedDone(String name) {
+    return '$name is stopped, its marks are kept';
+  }
+
+  @override
+  String occResumedDone(String name) {
+    return '$name resumes';
+  }
+
+  @override
+  String get occStoppedTitle => 'Stopped courses';
+
+  @override
+  String get occStoppedHint => 'Their marks and assessments are kept.';
+
+  @override
+  String occStoppedOn(String date) {
+    return 'Stopped on $date';
+  }
+
+  @override
+  String occKept(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n assessments kept',
+      one: '$n assessment kept',
+      zero: 'No assessment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occAllStopped => 'All of this class’s courses are stopped.';
+
+  @override
+  String get occErrClosing =>
+      'Report cards are being closed for this class. Try again once it is done.';
+
+  @override
   String get tjnEyebrow => 'Class journals';
 
   @override

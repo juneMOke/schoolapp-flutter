@@ -52453,6 +52453,108 @@ class AppLocalizationsFr extends AppLocalizations {
       'La grille de cette classe ne contient aucun cours.';
 
   @override
+  String get occStop => 'Arrêter';
+
+  @override
+  String get occResume => 'Reprendre';
+
+  @override
+  String occStopTitle(String name) {
+    return 'Arrêter $name ?';
+  }
+
+  @override
+  String occResumeTitle(String name) {
+    return 'Reprendre $name ?';
+  }
+
+  @override
+  String get occStopNotice =>
+      'Un cours n’est jamais supprimé : ses notes et ses évaluations sont gardées, et vous pourrez le reprendre.';
+
+  @override
+  String occStopSessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n séances quittent l’emploi du temps',
+      one: '$n séance quitte l’emploi du temps',
+      zero: '$n séance quitte l’emploi du temps',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occStopTeacher(String name) {
+    return '$name garde les notes en lecture';
+  }
+
+  @override
+  String get occStopMarked =>
+      'Les périodes et les examens déjà notés comptent encore au bulletin';
+
+  @override
+  String get occStopUnmarked =>
+      'Ceux sans aucune note sortent du calcul, pour toute la classe';
+
+  @override
+  String get occStopSealed => 'Les bulletins déjà clôturés ne changent pas';
+
+  @override
+  String get occResumeCounts =>
+      'Toutes ses périodes comptent de nouveau au bulletin';
+
+  @override
+  String get occResumeSessions =>
+      'Ses séances sont à replacer dans l’emploi du temps';
+
+  @override
+  String get occStopConfirm => 'Arrêter le cours';
+
+  @override
+  String get occResumeConfirm => 'Reprendre le cours';
+
+  @override
+  String occStoppedDone(String name) {
+    return '$name est arrêté, ses notes sont gardées';
+  }
+
+  @override
+  String occResumedDone(String name) {
+    return '$name reprend';
+  }
+
+  @override
+  String get occStoppedTitle => 'Cours arrêtés';
+
+  @override
+  String get occStoppedHint => 'Leurs notes et leurs évaluations sont gardées.';
+
+  @override
+  String occStoppedOn(String date) {
+    return 'Arrêté le $date';
+  }
+
+  @override
+  String occKept(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n évaluations gardées',
+      one: '$n évaluation gardée',
+      zero: 'Aucune évaluation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occAllStopped => 'Tous les cours de cette classe sont arrêtés.';
+
+  @override
+  String get occErrClosing =>
+      'Une clôture de bulletins est en cours pour cette classe. Réessayez quand elle est finie.';
+
+  @override
   String get tjnEyebrow => 'Journaux de classe';
 
   @override

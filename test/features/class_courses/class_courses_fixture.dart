@@ -29,6 +29,7 @@ Map<String, Object?> ccCourse(
   List<Map<String, String>> sessions = const [],
   int exam = 40,
   int version = 3,
+  String? stoppedAt,
 }) => {
   'id': id,
   'version': version,
@@ -40,7 +41,7 @@ Map<String, Object?> ccCourse(
   'bareme': {'periode': 20, 'examen': exam},
   'programme': {'chapitres': 4, 'pourcentage': 58},
   'evaluations': 5,
-  'arreteLe': null,
+  'arreteLe': stoppedAt,
 };
 
 Map<String, String> ccSession(String day, String start) => {
