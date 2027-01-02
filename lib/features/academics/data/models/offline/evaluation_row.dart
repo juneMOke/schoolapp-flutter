@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/direction_touch.dart';
 import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/suivi/evaluation_gesture_models.dart';
@@ -69,6 +70,9 @@ class EvaluationRow extends Equatable {
   final String? cadreRejectionCode;
   final String? annonceRejectionCode;
 
+  /// Le dernier geste de la direction, tel que le serveur l'a dit.
+  final DirectionTouch? direction;
+
   const EvaluationRow({
     required this.id,
     required this.coursId,
@@ -93,6 +97,7 @@ class EvaluationRow extends Equatable {
     this.annoncePending = false,
     this.cadreRejectionCode,
     this.annonceRejectionCode,
+    this.direction,
   });
 
   static int? _asIntOrNull(Object? v) {
@@ -176,6 +181,11 @@ class EvaluationRow extends Equatable {
     annoncePending: annoncePending,
     cadreRejectionCode: map['cadre_rejection_code'] as String?,
     annonceRejectionCode: map['annonce_rejection_code'] as String?,
+    direction: DirectionTouch.of(
+      gesture: map['direction_gesture'],
+      by: map['direction_by'],
+      at: map['direction_at'],
+    ),
   );
 
   Map<String, Object?> toMap() => <String, Object?>{
@@ -198,6 +208,9 @@ class EvaluationRow extends Equatable {
     'annonce_le': annonceLe,
     'source_evaluation_id': sourceEvaluationId,
     'variante': variante ? 1 : 0,
+    'direction_gesture': direction?.gesture.apiValue,
+    'direction_by': direction?.by,
+    'direction_at': direction?.at.toUtc().toIso8601String(),
   };
 
   SyncState get syncState => SyncState.fromDbValue(syncStatus);
@@ -239,5 +252,6 @@ class EvaluationRow extends Equatable {
     annoncePending,
     cadreRejectionCode,
     annonceRejectionCode,
+    direction,
   ];
 }

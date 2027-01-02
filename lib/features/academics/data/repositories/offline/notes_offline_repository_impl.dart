@@ -28,12 +28,16 @@ class NoteSaveInput {
   /// Exigé par l'écran quand la note change après publication.
   final String? motifCorrection;
 
+  /// Le maximum affiché à la saisie.
+  final double? maxPoints;
+
   const NoteSaveInput({
     required this.studentId,
     required this.statut,
     this.pointsObtenus,
     this.commentaire,
     this.motifCorrection,
+    this.maxPoints,
   });
 }
 
@@ -82,6 +86,7 @@ class NotesOfflineRepositoryImpl {
               statut: n.statut,
               commentaire: n.commentaire,
               motifCorrection: n.motifCorrection,
+              maxPoints: n.maxPoints,
               updatedAt: nowMs,
             ),
           )

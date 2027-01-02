@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/controls/eteelo_filter_chip.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
 import 'package:school_app_flutter/features/class_evaluations/data/class_evaluations_wire.dart';
+import 'package:school_app_flutter/features/class_evaluations/data/evaluation_writes_wire.dart';
 import 'package:school_app_flutter/features/class_evaluations/domain/repositories/class_evaluations_repository.dart';
 import 'package:school_app_flutter/features/class_evaluations/presentation/cubit/class_evaluations_cubit.dart';
 import 'package:school_app_flutter/features/class_evaluations/presentation/pages/class_evaluations_page.dart';
@@ -271,10 +273,98 @@ Map<String, dynamic> ceSheetPage({bool graded = true, bool published = true}) =>
       'suivante': graded ? 'e9' : null,
     };
 
+/// Ce que l'assistant de la direction reçoit : deux classes, la période 1 est
+/// clôturée et n'y est pas.
+Map<String, dynamic> cePreparation() => {
+  'aujourdhui': '2027-01-12',
+  'cours': [
+    for (final (id, room, name) in const [
+      ('c1', 'k1', '7e CTEB A'),
+      ('c2', 'k2', '7e CTEB B'),
+    ])
+      {
+        'id': id,
+        'branche': 'Algèbre',
+        'classe': {'id': room, 'nom': name, 'effectif': 18},
+        'enseignant': {'id': 't1', 'nom': 'Ilunga Mpiana', 'sexe': 'M'},
+        'maxPeriode': 20,
+        'maxExamen': 40,
+        'maxParJour': 20,
+        'jours': ['2027-01-14', '2027-01-19', '2027-01-21'],
+        'periodes': [
+          {
+            'id': 'p2',
+            'periodeScolaireId': 's1',
+            'ordre': 2,
+            'libelle': 'Période 2',
+            'examen': false,
+            'debut': '2026-11-16',
+            'fin': '2027-02-06',
+            'evaluations': [
+              if (id == 'c1') ...[
+                {'id': 'e2', 'type': 'DEVOIR', 'date': '2027-01-08'},
+                {'id': 'e9', 'type': 'DEVOIR', 'date': '2027-01-14'},
+              ],
+            ],
+          },
+          {
+            'id': 's1',
+            'periodeScolaireId': 's1',
+            'ordre': 1,
+            'libelle': 'Examen 1',
+            'examen': true,
+            'debut': '2026-09-07',
+            'fin': '2027-02-13',
+            'evaluations': <Object>[],
+          },
+        ],
+        'chapitres': [
+          {'id': 'h1-$id', 'titre': 'Équations'},
+          {'id': 'h2-$id', 'titre': 'Fractions'},
+        ],
+      },
+  ],
+};
+
+/// L'évaluation à venir, avec ou sans sujet, telle que la direction la modifie.
+Map<String, dynamic> ceEditable({
+  bool draft = false,
+  bool subject = true,
+  int version = 4,
+}) => {
+  ...ceSheetPage(graded: false),
+  'version': version,
+  'modifiable': true,
+  'brouillon': draft,
+  'sousPeriodeId': 'p2',
+  'maxPoints': 20,
+  'modeRemise': 'EN_LIGNE',
+  'heureLimite': '18:00',
+  'depotTardifPermis': true,
+  'chapitres': [
+    {'id': 'h1-c1', 'titre': 'Équations'},
+  ],
+  'direction': {
+    'par': 'Mbuyi Kalala',
+    'le': '2027-01-10T08:00:00Z',
+    'geste': 'CREATION',
+  },
+  'questions': [
+    if (subject) {'id': 'q1', 'ordre': 1, 'enonce': 'Résoudre.', 'points': 20},
+  ],
+};
+
+/// Un jour proposé par l'assistant ; la page derrière montre aussi des dates.
+Finder ceDay(String day) => find.descendant(
+  of: find.byType(EteeloFilterChip),
+  matching: find.textContaining(day),
+);
+
 /// La page sur un serveur simulé, le 12 janvier 2027.
 class CeBench {
   late EvaluationsRepository repository;
   late ClassEvaluationsCubit cubit;
+  int _ids = 0;
 
   void serve({Map<String, dynamic>? classroom}) {
     repository = EvaluationsRepository();
@@ -291,9 +381,16 @@ class CeBench {
         ),
       ),
     );
+    _ids = 0;
+    when(
+      () => repository.preparation(any(), semesters: any(named: 'semesters')),
+    ).thenAnswer(
+      (_) async => Right(EvaluationWritesWire.preparation(cePreparation())),
+    );
     cubit = ClassEvaluationsCubit(
       repository: repository,
       classes: () async => ccClasses,
+      newId: () => 'n${++_ids}',
     );
   }
 
@@ -301,13 +398,17 @@ class CeBench {
     WidgetTester tester, {
     Size size = const Size(1280, 1400),
     double scale = 1,
+    bool manage = false,
   }) async {
     addTearDown(cubit.close);
     final auth = _Auth();
     when(() => auth.state).thenReturn(
-      const AuthState(
+      AuthState(
         status: AuthStatus.authenticated,
-        permissions: ['academics.evaluation.review'],
+        permissions: [
+          'academics.evaluation.review',
+          if (manage) 'academics.evaluation.manage',
+        ],
       ),
     );
     await CaptureBench.pump(

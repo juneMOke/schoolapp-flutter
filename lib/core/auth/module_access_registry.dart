@@ -342,6 +342,12 @@ const ModuleAccess kAnnouncementTemplateWriteAccess = ModuleAccess([
   Perm.communicationTemplateWrite,
 ]);
 
+/// Créer, modifier ou annoncer une évaluation sur le cours d'un enseignant :
+/// la direction et la direction des études.
+const ModuleAccess kEvaluationDirectionAccess = ModuleAccess([
+  Perm.academicsEvaluationManage,
+]);
+
 /// Publier le sujet, le corrigé ou les notes d'une évaluation aux parents :
 /// l'enseignant du cours, ou la direction pour toute l'école.
 const ModuleAccess kEvaluationPublishAccess = ModuleAccess([
@@ -407,6 +413,7 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
   'créer une évaluation / saisir des notes': ModuleAccess([
     Perm.academicsGradeWrite,
   ]),
+  'créer une évaluation pour un enseignant': kEvaluationDirectionAccess,
   'publier une évaluation aux parents': kEvaluationPublishAccess,
   'répartir ou affecter des élèves': kClassroomAssignAccess,
   'désigner le titulaire d\'une classe': kHomeroomTeacherWriteAccess,

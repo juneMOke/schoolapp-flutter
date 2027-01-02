@@ -1,4 +1,7 @@
+import 'package:dartz/dartz.dart' show Right;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/class_evaluations/data/class_evaluations_wire.dart';
 import 'package:school_app_flutter/features/class_evaluations/presentation/cubit/class_evaluations_cubit.dart';
 
 import '../../helpers/capture_bench.dart';
@@ -19,7 +22,7 @@ void main() {
       }
 
       bench.serve();
-      await bench.show(tester, size: size, scale: scale);
+      await bench.show(tester, size: size, scale: scale, manage: true);
       await check('1_cours');
       await bench.tap(tester, find.text('Algèbre'));
       await check('2_apercu_cours');
@@ -49,6 +52,28 @@ void main() {
       await tester.pumpAndSettle();
       bench.cubit.showSheetTab(SheetTab.results);
       await check('c_sans_note');
+
+      // Les gestes de la direction, et l'assistant étape par étape.
+      when(() => bench.repository.evaluation('e9')).thenAnswer(
+        (_) async => Right(ClassEvaluationsWire.evaluation(ceEditable())),
+      );
+      await bench.cubit.load();
+      await check('d_modifiable');
+      await bench.tap(tester, find.text('Modifier'));
+      await check('e_modifier');
+      await bench.tap(tester, find.text('Annuler'));
+      bench.cubit.back();
+      await check('f_nouvelle');
+      await bench.tap(tester, find.text('Nouvelle évaluation'));
+      await bench.tap(tester, find.text('7e CTEB B'));
+      await check('g_epreuve');
+      for (final day in [0, 1]) {
+        await bench.tap(tester, ceDay('14 janv').at(day));
+      }
+      for (final step in ['h_programme', 'i_sujet', 'j_verification']) {
+        await bench.tap(tester, find.text('Continuer'));
+        await check(step);
+      }
       await bench.close(tester);
     });
   }

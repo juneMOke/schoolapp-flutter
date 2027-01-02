@@ -1,5 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:school_app_flutter/features/class_evaluations/domain/entities/evaluation_writes.dart';
+import 'package:school_app_flutter/features/class_evaluations/data/evaluation_writes_wire.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/network/online_guard.dart';
@@ -19,34 +21,78 @@ class ClassEvaluationsRepositoryImpl implements ClassEvaluationsRepository {
   }) : _dio = dio,
        _extras = extras;
 
-  Future<Either<Failure, T>> _read<T>(
+  Future<Either<Failure, T>> _call<T>(
     String path,
-    T Function(Object? body) read,
-  ) => guardOnline(() async {
-    final response = await _dio.get<Object?>(
+    T Function(Object? body) read, {
+    String method = 'GET',
+    Object? body,
+  }) => guardOnline(() async {
+    final response = await _dio.request<Object?>(
       path,
-      options: Options(extra: _extras),
+      data: body,
+      options: Options(method: method, extra: _extras),
     );
     return read(response.data);
   });
 
   @override
   Future<Either<Failure, ClassEvaluations>> classroom(String classroomId) =>
-      _read(
+      _call(
         AppConstants.academicsClassEvaluationsEndpoint(classroomId),
         ClassEvaluationsWire.classroom,
       );
 
   @override
-  Future<Either<Failure, CourseEvaluations>> course(String courseId) => _read(
+  Future<Either<Failure, CourseEvaluations>> course(String courseId) => _call(
     AppConstants.academicsCourseEvaluationsFollowUpEndpoint(courseId),
     ClassEvaluationsWire.course,
   );
 
   @override
   Future<Either<Failure, EvaluationSheet>> evaluation(String evaluationId) =>
-      _read(
+      _call(
         AppConstants.academicsEvaluationFollowUpEndpoint(evaluationId),
         ClassEvaluationsWire.evaluation,
       );
+
+  @override
+  Future<Either<Failure, EvaluationPreparation>> preparation(
+    String courseId, {
+    required int semesters,
+  }) => _call(
+    AppConstants.academicsEvaluationPreparationEndpoint(courseId),
+    (body) => EvaluationWritesWire.preparation(body, semesters: semesters),
+  );
+
+  @override
+  Future<Either<Failure, List<EvaluationSheet>>> create(
+    List<NewEvaluation> evaluations,
+  ) => _call(
+    AppConstants.academicsDirectionEvaluationsEndpoint,
+    EvaluationWritesWire.created,
+    method: 'POST',
+    body: EvaluationWritesWire.creation(evaluations),
+  );
+
+  @override
+  Future<Either<Failure, EvaluationSheet>> save(
+    EvaluationSheet sheet,
+    EvaluationChange change,
+  ) => _call(
+    AppConstants.academicsDirectionEvaluationEndpoint(sheet.line.id),
+    ClassEvaluationsWire.evaluation,
+    method: 'PUT',
+    body: EvaluationWritesWire.change(sheet.version, change),
+  );
+
+  @override
+  Future<Either<Failure, EvaluationSheet>> announce(
+    EvaluationSheet sheet, {
+    required bool announced,
+  }) => _call(
+    AppConstants.academicsDirectionAnnouncementEndpoint(sheet.line.id),
+    ClassEvaluationsWire.evaluation,
+    method: 'PUT',
+    body: {'version': sheet.version, 'annoncee': announced},
+  );
 }

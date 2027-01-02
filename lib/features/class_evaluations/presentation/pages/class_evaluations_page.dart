@@ -102,6 +102,7 @@ class _ClassEvaluationsPageState extends State<ClassEvaluationsPage> {
                       state: state,
                       cubit: _cubit,
                       today: widget.now(),
+                      online: online,
                     ),
                   ],
                 ),

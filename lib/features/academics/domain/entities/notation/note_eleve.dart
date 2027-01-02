@@ -40,6 +40,10 @@ class NoteEleve extends Equatable {
     this.commentaire,
   });
 
+  /// La direction a changé le maximum depuis la saisie : ces points ne valent
+  /// plus rien, la note se retape.
+  bool get toRetype => rejectionReason == 'MAX_CHANGED';
+
   @override
   List<Object?> get props => [
     studentId,

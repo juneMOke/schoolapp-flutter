@@ -3335,7 +3335,7 @@ abstract class AppLocalizations {
   /// No description provided for @evalRejectionMaxReached.
   ///
   /// In en, this message translates to:
-  /// **'Rejected: cap reached'**
+  /// **'Rejected: this course already has its exam for this term'**
   String get evalRejectionMaxReached;
 
   /// No description provided for @evalRejectionGeneric.
@@ -74555,12 +74555,6 @@ abstract class AppLocalizations {
   /// **'Choose the day of the test.'**
   String get crsNwDateMissing;
 
-  /// No description provided for @crsNwDayFull.
-  ///
-  /// In en, this message translates to:
-  /// **'This class already has its maximum number of evaluations that day.'**
-  String get crsNwDayFull;
-
   /// No description provided for @crsNwExamTaken.
   ///
   /// In en, this message translates to:
@@ -75404,7 +75398,7 @@ abstract class AppLocalizations {
   /// No description provided for @crsEdReasonMax.
   ///
   /// In en, this message translates to:
-  /// **'the maximum number of tests is reached for this day or period.'**
+  /// **'this course already has its exam for this term.'**
   String get crsEdReasonMax;
 
   /// No description provided for @crsEdReasonChapter.
@@ -79798,6 +79792,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline. Assessments are read online.'**
   String get oevOffline;
+
+  /// No description provided for @crsEdMarkToRetype.
+  ///
+  /// In en, this message translates to:
+  /// **'The maximum changed: {points} to enter again'**
+  String crsEdMarkToRetype(String points);
+
+  /// No description provided for @crsEdMarksToRetype.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} mark was not taken: management changed the maximum. Enter it again.} other{{count} marks were not taken: management changed the maximum. Enter them again.}}'**
+  String crsEdMarksToRetype(int count);
+
+  /// No description provided for @noteRejectionMaxChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The maximum has changed: enter the mark again'**
+  String get noteRejectionMaxChanged;
+
+  /// No description provided for @crsDirPill.
+  ///
+  /// In en, this message translates to:
+  /// **'By the school office'**
+  String get crsDirPill;
+
+  /// No description provided for @crsDirSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'The school office'**
+  String get crsDirSomeone;
+
+  /// No description provided for @crsDirCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{by} created this evaluation on {date}.'**
+  String crsDirCreated(String by, String date);
+
+  /// No description provided for @crsDirModified.
+  ///
+  /// In en, this message translates to:
+  /// **'{by} changed this evaluation on {date}.'**
+  String crsDirModified(String by, String date);
+
+  /// No description provided for @crsDirAnnounced.
+  ///
+  /// In en, this message translates to:
+  /// **'{by} announced this evaluation to parents on {date}.'**
+  String crsDirAnnounced(String by, String date);
+
+  /// No description provided for @crsDirDrafted.
+  ///
+  /// In en, this message translates to:
+  /// **'{by} moved this evaluation back to draft on {date}.'**
+  String crsDirDrafted(String by, String date);
+
+  /// No description provided for @crsDirNextDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Next days of this course with {classe}'**
+  String crsDirNextDays(String classe);
+
+  /// No description provided for @crsDirEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get crsDirEdit;
+
+  /// No description provided for @crsDirBackToDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to draft'**
+  String get crsDirBackToDraft;
+
+  /// No description provided for @crsDirBackToDraftDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation back to draft: parents no longer see it.'**
+  String get crsDirBackToDraftDone;
+
+  /// No description provided for @crsDirNeedsSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the subject first, then announce.'**
+  String get crsDirNeedsSubject;
+
+  /// No description provided for @crsDirNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant did not open. Check your connection and try again.'**
+  String get crsDirNotReady;
+
+  /// No description provided for @crsDirNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server: we cannot tell whether it was saved. Try again, nothing will be created twice.'**
+  String get crsDirNoAnswer;
+
+  /// No description provided for @crsDirNoRight.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to change evaluations.'**
+  String get crsDirNoRight;
+
+  /// No description provided for @crsDirRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get crsDirRetry;
+
+  /// No description provided for @crsDirReasonExamTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'this course already has its exam for this term, perhaps still a draft with the teacher.'**
+  String get crsDirReasonExamTaken;
+
+  /// No description provided for @crsDirGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This evaluation or course no longer exists.'**
+  String get crsDirGone;
+
+  /// No description provided for @crsDirRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: {reason}'**
+  String crsDirRefused(String reason);
+
+  /// No description provided for @crsDirRefusedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused for {classe}: {reason}'**
+  String crsDirRefusedFor(String classe, String reason);
+
+  /// No description provided for @crsDirReasonChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'the evaluation has changed in the meantime. Close, read it again, then retry.'**
+  String get crsDirReasonChanged;
+
+  /// No description provided for @crsDirReasonPast.
+  ///
+  /// In en, this message translates to:
+  /// **'the date has already passed.'**
+  String get crsDirReasonPast;
 }
 
 class _AppLocalizationsDelegate

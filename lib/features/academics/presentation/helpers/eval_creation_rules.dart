@@ -75,42 +75,12 @@ class EvalCreationRules {
   bool get isTargetClosed =>
       isExamen ? isPeriodeClosed : isPeriodeClosed || isSousPeriodeClosed;
 
-  /// Plafond EXAMEN de la période (`maxExamenParPeriodeScolaire`, bundle) —
-  /// un seul créneau examen par période, donc « atteint » dès qu'un examen
-  /// existe. Plafond absent (bundle pas encore pullé) ou branche sans examen
-  /// (déjà grisée par [disabledTypes]) → pas de blocage local, le backstop
-  /// serveur reste le dernier rempart.
-  bool get _examenPlafondReached {
-    final plafonds = detail.plafonds;
-    final maxExamen = plafonds?.maxExamenParPeriodeScolaire;
-    if (plafonds == null || maxExamen == null || plafonds.sansExamen) {
-      return false;
-    }
-    final existing = periode?.examen != null ? 1 : 0;
-    return existing >= maxExamen;
+  /// Un seul examen par cours et par semestre ; interrogations et devoirs n'ont
+  /// pas de limite. Un examen que le serveur a refusé n'existe pas pour lui.
+  bool get isExamTaken {
+    final exam = periode?.examen;
+    return isExamen && exam != null && exam.rejectionCode == null;
   }
-
-  /// Plafond journalier (`maxJournalierParSousPeriode`, bundle) — évaluations
-  /// journalières déjà présentes dans la sous-période, à la date choisie.
-  bool get _journalierPlafondReached {
-    final maxJournalier = detail.plafonds?.maxJournalierParSousPeriode;
-    final day = date;
-    final sp = sousPeriode;
-    if (maxJournalier == null || day == null || sp == null) return false;
-    final target = DateTime.utc(day.year, day.month, day.day);
-    var count = 0;
-    for (final groupe in sp.evaluationsParType) {
-      for (final ev in groupe.evaluations) {
-        if (DateTime.utc(ev.date.year, ev.date.month, ev.date.day) == target) {
-          count++;
-        }
-      }
-    }
-    return count >= maxJournalier;
-  }
-
-  bool get isPlafondReached =>
-      isExamen ? _examenPlafondReached : _journalierPlafondReached;
 
   /// Type EXAMEN grisé si la branche n'a pas d'examen
   /// (`maxExamenParPeriodeScolaire` à 0, ou `null` avant la bascule du barème),
@@ -139,7 +109,7 @@ class EvalCreationRules {
   /// La cible accepte une évaluation de ce type.
   bool get isTargetOpen =>
       !isTargetClosed &&
-      !isPlafondReached &&
+      !isExamTaken &&
       !isExamenAbsent &&
       !disabledTypes.contains(type);
 }

@@ -218,6 +218,14 @@ class EvaluationStagePills extends StatelessWidget {
           )
         else
           _stage(l10n, stage),
+        // À découvrir tant que l'épreuve n'est pas passée.
+        if (eval.direction != null && days >= 0 && !eval.isLocked)
+          EteeloTonePill(
+            icon: Icons.account_balance_outlined,
+            label: l10n.crsDirPill,
+            ink: AppColors.bleuArdoise,
+            soft: AppColors.bleuArdoiseSoft,
+          ),
         if (soon)
           EteeloTonePill(
             icon: Icons.schedule_rounded,

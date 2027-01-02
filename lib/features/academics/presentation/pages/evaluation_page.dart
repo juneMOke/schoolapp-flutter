@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluation/direction_notice.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
@@ -123,6 +124,9 @@ class _EvaluationViewState extends State<_EvaluationView>
   );
   void Function()? _unwatch;
 
+  /// Les notes refusées pour un maximum changé, déjà vues.
+  Set<String> _toRetype = const {};
+
   EvaluationPage get _page => widget.page;
   EvaluationStep get _step => _page.step ?? _opened;
 
@@ -167,6 +171,20 @@ class _EvaluationViewState extends State<_EvaluationView>
   void dispose() {
     _unwatch?.call();
     super.dispose();
+  }
+
+  /// Un maximum changé par la direction : il se tire tout de suite, sinon la
+  /// note se retaperait sur l'ancien.
+  void _onGrid(BuildContext context, SaisieNotesState state) {
+    onMarksState(context, state);
+    if (state.gridStatus != SaisieNotesGridStatus.loaded) return;
+    final ids = {
+      for (final row in state.rows)
+        if (row.note.toRetype) row.studentId,
+    };
+    final news = ids.difference(_toRetype).isNotEmpty;
+    _toRetype = ids;
+    if (news) unawaited(context.read<EvaluationsCubit>().load());
   }
 
   void _readPublication() {
@@ -219,7 +237,7 @@ class _EvaluationViewState extends State<_EvaluationView>
           BlocListener<SaisieNotesBloc, SaisieNotesState>(
             listenWhen: (a, b) =>
                 a.gridStatus != b.gridStatus || a.rows != b.rows,
-            listener: onMarksState,
+            listener: _onGrid,
           ),
           BlocListener<EvalDetailBloc, EvalDetailState>(
             listenWhen: (a, b) => a.sujetSave != b.sujetSave,
@@ -290,6 +308,9 @@ class _EvaluationViewState extends State<_EvaluationView>
                 EteeloNotice.warning(
                   AppLocalizations.of(context)!.crsEvStopped,
                 ),
+              if (evaluation.direction case final touch?
+                  when evaluation.publications.notes == null)
+                DirectionNotice(touch: touch),
               if (EvaluationRefusals.any(evaluation))
                 EvaluationRefusals(
                   eval: evaluation,

@@ -455,6 +455,32 @@ Future<void> migrateTenantDatabase(
   if (upTo(226)) {
     await _stoppedCourses(db);
   }
+  if (upTo(227)) {
+    await _directionEvaluations(db);
+  }
+}
+
+/// v227 — Cours v2, la direction crée et modifie une évaluation : la note part
+/// avec le maximum vu à la saisie, et l'évaluation dit ce que la direction y a
+/// fait. Une version d'avant a pu la tirer sans le savoir : elles se re-tirent.
+Future<void> _directionEvaluations(DatabaseExecutor db) async {
+  await _addColumnIfTable(db, 'note_evaluation', 'max_points', type: 'REAL');
+  for (final column in const [
+    'direction_gesture',
+    'direction_by',
+    'direction_at',
+  ]) {
+    await _addColumnIfTable(db, 'evaluation', column);
+  }
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isNotEmpty) {
+    await db.execute(
+      'UPDATE sync_meta SET cursor = NULL '
+      "WHERE resource LIKE 'academics\\_evaluations%' ESCAPE '\\'",
+    );
+  }
 }
 
 /// v226 — Cours v2, « Arrêter un cours ». Une version d'avant a pu tirer un

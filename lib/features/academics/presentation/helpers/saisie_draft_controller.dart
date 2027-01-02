@@ -197,6 +197,8 @@ class SaisieDraftController extends ChangeNotifier {
   }
 
   DraftEntry _entryFromNote(NoteEleve note) => switch (note.statut) {
+    // Un 12 sur 20 ne doit pas repartir en 12 sur 40 : la case se vide.
+    _ when note.toRetype => const DraftEntry(),
     StatutNote.notee => DraftEntry(
       raw: note.pointsObtenus == null ? '' : formatNoteRaw(note.pointsObtenus!),
     ),

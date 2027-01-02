@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/class_evaluations/domain/entities/evaluation_sheet.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/features/class_evaluations/presentation/widgets/writes/direction_gestures.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/cours_notation_labels.dart';
@@ -16,12 +19,14 @@ class SheetHero extends StatelessWidget {
   final ClassEvaluationsState state;
   final ClassEvaluationsCubit cubit;
   final DateTime today;
+  final DirectionGestures? gestures;
 
   const SheetHero({
     super.key,
     required this.state,
     required this.cubit,
     required this.today,
+    this.gestures,
   });
 
   @override
@@ -73,27 +78,10 @@ class SheetHero extends StatelessWidget {
             ),
           ),
       ],
-      action: data.previousId == null && data.nextId == null
-          ? null
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: AppSpacing.sm,
-              children: [
-                _arrow(
-                  Icons.chevron_left_rounded,
-                  l10n.oevPreviousOne,
-                  data.previousId,
-                  data.courseId,
-                ),
-                _arrow(
-                  Icons.chevron_right_rounded,
-                  l10n.oevNextOne,
-                  data.nextId,
-                  data.courseId,
-                ),
-              ],
-            ),
+      action: _arrows(l10n, data),
       blocks: [
+        if (gestures case final gestures? when data.editable)
+          _gestures(l10n, data, gestures),
         HeroTabs<SheetTab>(
           selected: state.shownSheetTab,
           onSelected: cubit.showSheetTab,
@@ -102,6 +90,54 @@ class SheetHero extends StatelessWidget {
             (SheetTab.results, l10n.oevResults),
             (SheetTab.marks, l10n.crsEvColMarks),
           ],
+        ),
+      ],
+    );
+  }
+
+  Widget? _arrows(AppLocalizations l10n, EvaluationSheet data) =>
+      data.previousId == null && data.nextId == null
+      ? null
+      : Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.sm,
+          children: [
+            _arrow(
+              Icons.chevron_left_rounded,
+              l10n.oevPreviousOne,
+              data.previousId,
+              data.courseId,
+            ),
+            _arrow(
+              Icons.chevron_right_rounded,
+              l10n.oevNextOne,
+              data.nextId,
+              data.courseId,
+            ),
+          ],
+        );
+
+  Widget _gestures(
+    AppLocalizations l10n,
+    EvaluationSheet data,
+    DirectionGestures gestures,
+  ) {
+    final draft = data.line.draft;
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: [
+        DirectionButton(
+          label: l10n.crsDirEdit,
+          icon: Icons.edit_outlined,
+          tone: KubaButtonTone.secondary,
+          onPressed: (context) => gestures.edit(context, data),
+        ),
+        DirectionButton(
+          label: draft ? l10n.crsNwAnnounce : l10n.crsDirBackToDraft,
+          icon: draft ? Icons.campaign_outlined : Icons.visibility_off_outlined,
+          tone: draft ? KubaButtonTone.primary : KubaButtonTone.secondary,
+          onPressed: (context) => gestures.announce(context, data),
         ),
       ],
     );

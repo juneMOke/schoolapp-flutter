@@ -1342,7 +1342,9 @@ class AppConstants {
   //
   // v226 (2027-01-01) : Cours v2 — un cours arrêté garde ses notes en lecture
   // (`ref_cours.arrete_le`) ; les cours se re-tirent. Palier d'école.
-  static const int offlineDbSchemaVersion = 226;
+  // v227 (2027-01-01) : Cours v2 — la direction crée et modifie une évaluation :
+  // `note_evaluation.max_points`, `evaluation.direction_*`. Palier d'école.
+  static const int offlineDbSchemaVersion = 227;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2345,6 +2347,17 @@ class AppConstants {
       '/api/v1/academics/cours/$courseId/evaluations/suivi';
   static String academicsEvaluationFollowUpEndpoint(String evaluationId) =>
       '/api/v1/academics/evaluations/$evaluationId/suivi';
+
+  /// Les gestes de la direction (`academics.evaluation.manage`) : ce que
+  /// l'assistant doit savoir, créer, modifier, annoncer.
+  static String academicsEvaluationPreparationEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/evaluations/preparation';
+  static const String academicsDirectionEvaluationsEndpoint =
+      '/api/v1/academics/evaluations/direction';
+  static String academicsDirectionEvaluationEndpoint(String evaluationId) =>
+      '/api/v1/academics/evaluations/$evaluationId/direction';
+  static String academicsDirectionAnnouncementEndpoint(String evaluationId) =>
+      '/api/v1/academics/evaluations/$evaluationId/direction/annonce';
 
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';

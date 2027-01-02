@@ -110,6 +110,9 @@ const _directionEtudes = <String>[
   'academics.referential.read',
   'academics.referential.write',
   'academics.grade.seal',
+  // Cours v2, vague 3 : suivre les évaluations d'une classe, et en préparer.
+  'academics.evaluation.review',
+  'academics.evaluation.manage',
   // Le tableau de bord Résultats (contrat RTB §1.1) : lire, et clôturer
   // avec le sceau et l'éditique déjà semés. Rouvrir reste à la direction.
   'academics.stats.read',
