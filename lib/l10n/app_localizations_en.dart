@@ -50826,6 +50826,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crsEdStepPublish => 'Publishing';
 
   @override
+  String get crsEdNotWritten => 'The questions have not been written yet.';
+
+  @override
   String get crsEdToWrite => 'To write';
 
   @override
@@ -53846,4 +53849,329 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get crsChRefused =>
       'The school could not receive one of your changes to this chapter. Please redo it.';
+
+  @override
+  String get subMenuClassEvaluations => 'Assessments';
+
+  @override
+  String get oevEyebrow => 'A class\'s assessments';
+
+  @override
+  String oevGraded(int graded, int total) {
+    return '$graded of $total assessments marked';
+  }
+
+  @override
+  String oevGradedOf(int graded, int total) {
+    return '$graded of $total assessments';
+  }
+
+  @override
+  String get oevInDifficulty => 'Struggling students';
+
+  @override
+  String get oevInDifficultyHint =>
+      'Below 50%, a drop of 15 points or more, or two unexcused absences from assessments.';
+
+  @override
+  String oevCoursesTitle(String classe) {
+    return 'Courses of $classe';
+  }
+
+  @override
+  String get oevCoursesHint => 'Courses to watch come first.';
+
+  @override
+  String get oevColGraded => 'Marked';
+
+  @override
+  String get oevColFlagged => 'To watch';
+
+  @override
+  String get oevOpen => 'Open';
+
+  @override
+  String get oevClose => 'Close';
+
+  @override
+  String get oevNoTeacher => 'No teacher';
+
+  @override
+  String get oevNothing => 'Nothing to report';
+
+  @override
+  String oevFlagged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students to watch',
+      one: '$count student to watch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oevStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '$count student',
+      zero: 'No students',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oevCoursesToWatch(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses to watch',
+      one: '$count course to watch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oevGradedCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count marked courses',
+      one: '$count marked course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oevManyCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '$count student',
+    );
+    return 'In three courses or more · $_temp0';
+  }
+
+  @override
+  String oevFewCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '$count student',
+    );
+    return 'In one or two courses · $_temp0';
+  }
+
+  @override
+  String oevMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String get oevReasonBelow => 'below 50%';
+
+  @override
+  String oevReasonDrop(int points) {
+    return 'down $points points';
+  }
+
+  @override
+  String oevReasonAbsences(int count) {
+    return '$count unexcused absences';
+  }
+
+  @override
+  String oevDelta(String delta, int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: 'points',
+      one: 'point',
+    );
+    return '$delta $_temp0';
+  }
+
+  @override
+  String get oevNotPublished => 'Marks not published';
+
+  @override
+  String get oevAwaited => 'Marks awaited';
+
+  @override
+  String get oevUpcomingTitle => 'Upcoming assessments';
+
+  @override
+  String get oevUpcomingHint => 'All courses, the nearest first.';
+
+  @override
+  String get oevNoneComing => 'No assessment planned.';
+
+  @override
+  String get oevLatest => 'Latest marks';
+
+  @override
+  String get oevNoMarks => 'No marks yet.';
+
+  @override
+  String get oevNobody => 'No student to report.';
+
+  @override
+  String get oevNoneHint =>
+      'Teachers have not planned any assessment for this class yet.';
+
+  @override
+  String get oevNoneInCourse =>
+      'The teacher has not planned any for this course yet.';
+
+  @override
+  String get oevNoStudentTitle => 'No students in this class';
+
+  @override
+  String get oevNoStudentHint =>
+      'Assessments can be followed once students are enrolled.';
+
+  @override
+  String get oevBack => 'Assessments';
+
+  @override
+  String oevBackToClass(String classe) {
+    return 'Assessments of $classe';
+  }
+
+  @override
+  String oevBackToCourse(String cours, String classe) {
+    return 'Assessments in $cours, $classe';
+  }
+
+  @override
+  String get oevTabs => 'Choose the section';
+
+  @override
+  String get oevTrend => 'Trend';
+
+  @override
+  String get oevStudentsTab => 'Students';
+
+  @override
+  String get oevCurrent => 'In progress';
+
+  @override
+  String get oevClosed => 'Closed';
+
+  @override
+  String get oevTrendTitle => 'Marks over time';
+
+  @override
+  String get oevTrendHint =>
+      'Class average at each assessment. Tap a point to see which one.';
+
+  @override
+  String oevTrendSpoken(int count, String average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assessments',
+      one: '$count assessment',
+    );
+    return 'Chart of $_temp0, latest average $average';
+  }
+
+  @override
+  String get oevCompare => 'Compare with a student';
+
+  @override
+  String get oevNobodyElse => 'None';
+
+  @override
+  String get oevLegendClass => 'Class average';
+
+  @override
+  String get oevLegendHalf => 'Dotted line: 50%';
+
+  @override
+  String oevSortFlagged(int count) {
+    return 'Flagged ($count)';
+  }
+
+  @override
+  String oevFollow(String name) {
+    return 'Follow $name on the chart';
+  }
+
+  @override
+  String get oevPreviousOne => 'Previous assessment';
+
+  @override
+  String get oevNextOne => 'Next assessment';
+
+  @override
+  String get oevResults => 'Results';
+
+  @override
+  String get oevDistribution => 'Distribution of marks';
+
+  @override
+  String get oevDistributionHint => 'Number of students per 10% band.';
+
+  @override
+  String get oevRange => 'Range';
+
+  @override
+  String get oevInYear => 'Over the year';
+
+  @override
+  String get oevInYearHint => 'Tap a point to open the assessment.';
+
+  @override
+  String oevBucketSpoken(String students, int low, int high) {
+    return '$students between $low and $high%';
+  }
+
+  @override
+  String oevTakesPlace(String date) {
+    return 'The assessment takes place on $date.';
+  }
+
+  @override
+  String get oevNotEntered => 'The teacher has not entered any marks yet.';
+
+  @override
+  String get oevMarksTitle => 'Students\' marks';
+
+  @override
+  String oevCompared(String evaluation) {
+    return 'The difference is measured against “$evaluation”.';
+  }
+
+  @override
+  String oevAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String oevBelow(int count) {
+    return 'Below 50% ($count)';
+  }
+
+  @override
+  String get oevNobodyBelow => 'No student below 50%.';
+
+  @override
+  String get oevByMark => 'Sort by mark';
+
+  @override
+  String get oevExcused => 'Excused absence';
+
+  @override
+  String get oevUnexcused => 'Unexcused absence';
+
+  @override
+  String get oevPending => 'Awaiting a make-up';
+
+  @override
+  String get oevOffline => 'Offline. Assessments are read online.';
 }

@@ -270,6 +270,11 @@ enum Perm {
   // Journal des enseignants : lire la semaine de tous, viser, remarquer,
   // relancer. La direction et le conseiller pédagogique, en ligne.
   academicsJournalReview('academics.journal.review'),
+  // Évaluations d'une classe : lire celles de tous les cours ; `manage` crée,
+  // modifie et annonce une épreuve à venir sur le cours d'un enseignant. La
+  // direction et le conseiller pédagogique, en ligne.
+  academicsEvaluationReview('academics.evaluation.review'),
+  academicsEvaluationManage('academics.evaluation.manage'),
   // Publier aux parents le sujet, le corrigé ou les notes d'une évaluation
   // (WhatsApp) : l'enseignant pour son cours ; `academics.publication.manage`
   // pour la direction, sur tout cours de l'école (sans garde de propriété).

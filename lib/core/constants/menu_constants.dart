@@ -160,6 +160,7 @@ class MenuConstants {
   /// Orga pédagogique ▸ Cours : les cours d'une classe, leur enseignant et
   /// leurs heures.
   static const String classCoursesId = 'op-cours';
+  static const String classEvaluationsId = 'op-eval';
 
   /// Orga pédagogique ▸ Journal des enseignants : la semaine de chacun, ses
   /// séances remplies et les journées à viser.
