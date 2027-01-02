@@ -30,7 +30,7 @@ class _SyncPlanApi implements SyncPlanApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/api/v1/sync/plan',
+            '/api/v1/sync/plan?catalogVersion=2',
             queryParameters: queryParameters,
             data: _data,
           )
