@@ -1510,7 +1510,15 @@ class AppConstants {
   /// sans aucune permission reçoit 200 et le socle : le plan n'est jamais vide.
   /// **Aucun ETag** délibérément — un bump de `userVersion` efface la session au
   /// lieu de déclencher une relecture.
-  static const String syncPlanEndpoint = '/api/v1/sync/plan';
+  ///
+  /// L'application y déclare le catalogue de flux qu'elle sait lire : sans cette
+  /// déclaration, le serveur la prend pour une v1 et tait les flux plus récents.
+  static const String syncPlanEndpoint =
+      '/api/v1/sync/plan?catalogVersion=$syncCatalogVersion';
+
+  /// La version du catalogue de flux que ce client sait tirer. À avancer avec
+  /// celle du serveur, dans la livraison qui apporte les nouveaux flux.
+  static const int syncCatalogVersion = 2;
 
   /// Pull du socle référentiel (années, cycles, niveaux, tarifs, titres de
   /// sections) — **toujours 200, sans ETag** : le socle repart en entier à
