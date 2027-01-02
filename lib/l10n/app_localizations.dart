@@ -7052,6 +7052,18 @@ abstract class AppLocalizations {
   /// **'part payment'**
   String get finCollectDeposit;
 
+  /// No description provided for @finCollectDepositLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit: {amount} will remain on this instalment.'**
+  String finCollectDepositLeft(String amount);
+
+  /// No description provided for @finCollectDepositLeftFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit: {amount} will remain on this fee.'**
+  String finCollectDepositLeftFee(String amount);
+
   /// No description provided for @finCollectOutOf.
   ///
   /// In en, this message translates to:

@@ -111,6 +111,49 @@ void main() {
     );
   });
 
+  testWidgets('un acompte dit ce qu’il restera, « Tout » l’efface', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    // La scolarité ne propose que sa part échue : 80 \$ sur 240 \$.
+    expect(spaced('Acompte : il restera 160 \$ sur ce frais.'), findsOneWidget);
+
+    await t.enterText(find.byType(TextField).last, '25');
+    await t.pumpAndSettle();
+    expect(
+      spaced('Acompte : il restera 15 \$ sur cette tranche.'),
+      findsOneWidget,
+    );
+    final all = find.ancestor(
+      of: spaced('Tout : 40 \$'),
+      matching: find.byType(OutlinedButton),
+    );
+    bool? chosen() => t
+        .widget<Semantics>(
+          find.ancestor(of: all, matching: find.byType(Semantics)).first,
+        )
+        .properties
+        .selected;
+    expect(chosen(), isFalse);
+
+    await t.tap(all);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await t.pumpAndSettle();
+    expect(chosen(), isTrue);
+    expect(find.textContaining('sur cette tranche'), findsNothing);
+  });
+
+  testWidgets('un montant refusé n’est pas un acompte', (t) async {
+    final h = CollectHarness();
+    addTearDown(h.dispose);
+    await h.pump(t, window: wide);
+    for (final typed in ['0', '245']) {
+      await t.enterText(find.byType(TextField).first, typed);
+      await t.pumpAndSettle();
+      expect(find.textContaining('sur ce frais'), findsNothing);
+    }
+  });
+
   testWidgets('un montant illisible ne vaut jamais « Tout »', (t) async {
     final h = CollectHarness();
     addTearDown(h.dispose);

@@ -26,6 +26,9 @@ class CollectAmountField extends StatefulWidget {
   /// « Tout : 80 $ » ou « Tout » : remet le reste.
   final String? allLabel;
   final VoidCallback? onAll;
+
+  /// Le montant vaut déjà tout le reste : « Tout » paraît choisi.
+  final bool allSelected;
   final ValueChanged<int?> onChanged;
   final bool readOnly;
 
@@ -41,6 +44,7 @@ class CollectAmountField extends StatefulWidget {
     required this.onChanged,
     this.allLabel,
     this.onAll,
+    this.allSelected = false,
     this.readOnly = false,
     this.ink = AppColors.financeInk,
     this.fill = AppColors.surfaceRaised,
@@ -87,6 +91,7 @@ class _CollectAmountFieldState extends State<CollectAmountField> {
         widget.label,
         action: widget.allLabel,
         onAction: widget.onAll,
+        selected: widget.allSelected,
       ),
       _box(context),
     ],

@@ -48,6 +48,7 @@ class CollectConversion extends StatelessWidget {
       cents: outcome?.allocationCents ?? 0,
       fill: AppColors.finCollectFieldTint,
       allLabel: l10n.finCollectAllShort,
+      allSelected: outcome?.settles ?? false,
       onAll: () => onTyped(null, CollectDriver.value),
       onChanged: (c) => onTyped(c, CollectDriver.value),
     );
