@@ -4400,6 +4400,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectDeposit => 'part payment';
 
   @override
+  String finCollectDepositLeft(String amount) {
+    return 'Deposit: $amount will remain on this instalment.';
+  }
+
+  @override
+  String finCollectDepositLeftFee(String amount) {
+    return 'Deposit: $amount will remain on this fee.';
+  }
+
+  @override
   String finCollectOutOf(String amount) {
     return 'out of $amount';
   }

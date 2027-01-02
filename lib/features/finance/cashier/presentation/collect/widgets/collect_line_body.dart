@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/finance/cashier/presentation/collect
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_amount_field.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_conversion.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_currency_switch.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_deposit_note.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_field_label.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_resize.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_split.dart';
@@ -81,6 +82,10 @@ class CollectLineBody extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               _field(l10n),
             ],
+            if (outcome case final o? when CollectDepositNote.shows(o)) ...[
+              const SizedBox(height: AppSpacing.md),
+              CollectDepositNote(outcome: o),
+            ],
             if (line.splits) ...[
               const SizedBox(height: AppSpacing.md),
               CollectSplit(line: line, outcome: outcome),
@@ -114,6 +119,7 @@ class CollectLineBody extends StatelessWidget {
     allLabel: l10n.finCollectAll(
       MoneyFormat.compact(Money(line.remainingCents, line.feeCurrency)),
     ),
+    allSelected: outcome?.settles ?? false,
     onAll: () => onTyped(null, CollectDriver.value),
     onChanged: (c) => onTyped(c, CollectDriver.value),
   );

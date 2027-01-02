@@ -4425,6 +4425,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get finCollectDeposit => 'acompte';
 
   @override
+  String finCollectDepositLeft(String amount) {
+    return 'Acompte : il restera $amount sur cette tranche.';
+  }
+
+  @override
+  String finCollectDepositLeftFee(String amount) {
+    return 'Acompte : il restera $amount sur ce frais.';
+  }
+
+  @override
   String finCollectOutOf(String amount) {
     return 'sur $amount';
   }
